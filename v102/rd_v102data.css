@@ -1,0 +1,5 @@
+/* 22.02 data：見せ方（No.571 商品情報を登録の入口・No.573 道筋の数え方の注） */
+.v102road { margin: 6px 0 10px; padding: 8px 12px; border-radius: 8px; background: var(--sunk, #F3F5F8); font-size: 13.5px; line-height: 1.6; color: var(--ink-2, #3b4450); overflow-wrap: anywhere; }
+.v102up-low { display: block; margin: 2px 0 6px; font-size: 13px; font-weight: 600; color: var(--rd-ink2, #5b6573); }
+.v102up-mid { overflow-wrap: anywhere; }
+.v102-rhint { display: block; margin-top: 3px; }

@@ -1,0 +1,12 @@
+/* 22.02 flow：No.580 承認を依頼する窓（アプリの中）・No.586 行の「催促する」・No.585 受信箱の概要の札 */
+.v102apr { position: fixed; inset: 0; z-index: 210; background: rgba(0, 0, 0, .45); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.v102apr-in { background: var(--bg, #fff); color: var(--ink, #1f2328); border-radius: 10px; padding: 16px 18px; max-width: 480px; width: 100%; max-height: 90vh; overflow: auto; box-shadow: 0 8px 30px rgba(0, 0, 0, .25); font-size: 14px; line-height: 1.7; box-sizing: border-box; }
+.v102apr-in h3 { margin: 0 0 6px; font-size: 16px; }
+.v102apr-in p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.v102apr-why { padding: 8px 10px; border-radius: 6px; background: var(--warn-soft, #fff8e1); font-size: 13px; }
+.v102apr-l { display: block; font-weight: 700; font-size: 13px; margin: 6px 0 4px; }
+.v102apr-in input { width: 100%; box-sizing: border-box; }
+.v102apr-err { color: var(--crit, #b5302e); font-weight: 700; font-size: 13px; margin: 6px 0 0 !important; }
+.v102apr-b { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.v33li [data-v102rem] { white-space: nowrap; }
+#well .k-tile[data-v102ix] { cursor: pointer; }

@@ -1,0 +1,9 @@
+/* 22.03 deal：見積・条件の下書きの窓の数量帯の1行（No.634） */
+.v103d-qn{grid-column:1/-1;margin:2px 0 4px;font-size:11.5px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+.v103d-qn.warn{color:var(--warn,#b45309);font-weight:600}
+/* No.633：規制の画面の該非判定の行の「結果」の選び */
+.v103d-xcr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--ink-2)}
+.v103d-xcr .sel{max-width:100%;min-width:0}
+/* No.609 の残り：PI の相手の1行 */
+.v103d-pib{margin:0 0 8px;padding:6px 10px;border-left:3px solid var(--good,#15803d);background:var(--bg-2,rgba(0,0,0,.03));font-size:12px;line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere}
+.v103d-pib.warn{border-left-color:var(--warn,#b45309)}

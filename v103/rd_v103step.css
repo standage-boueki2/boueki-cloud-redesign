@@ -1,0 +1,15 @@
+/* 22.03 step：見せ方（rd_v103step.js・logic_v2203step.js） */
+/* No.650 バイヤー表：選んだ行に印（チェックと行の対応が分かるように） */
+.v71tb tr.v103s-on > td { background: #FFF4E6; }
+.v71tb tr.v103s-on > td:first-child { box-shadow: inset 4px 0 0 var(--rd-or, #F8951D); }
+.v103s-hold { margin: 6px 0 8px; padding: 8px 12px; border-radius: 10px; background: #FFF8EC; border: 1px solid #FBD9B0; font-size: 13px; line-height: 1.6; font-weight: 600; color: #3A2A12; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.v103s-hold .btn { margin-left: auto; }
+/* No.649 準備点の規制の行：長い文でもはみ出さない */
+.v71rd.v103s-reg { white-space: normal; overflow-wrap: anywhere; }
+/* No.637・653 商品情報の ③ の下の注記 */
+.v103s-item { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #F6F8FB; border: 1px dashed #C9D3E0; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.v103s-netq { color: #44546A; }
+@media (max-width: 600px) {
+  .v103s-hold { font-size: 12.5px; }
+  .v103s-hold .btn { margin-left: 0; }
+}

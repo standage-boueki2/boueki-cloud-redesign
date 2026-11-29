@@ -1,0 +1,24 @@
+/* v22.02 text（rd_v102text.js と組）
+   No.575 パスワードを作る窓の字数（v92misc-cnt）を、窓の中のほかの注記（.v65a-note）と同じ書式に：小さい灰色の字・欄の下に1行
+   No.569 契約書関連のいちばん上の1行（法的助言ではない旨） */
+.v65a-ov .v90cnt.v92misc-cnt,
+.v65a-ov .k-v102pwcnt {
+  display: block;
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--ink-3, #8593a8);
+}
+.v65a-ov .v90cnt.v92misc-cnt.near,
+.v65a-ov .v90cnt.v92misc-cnt.v92misc-over {
+  color: #B54708;
+  font-weight: 700;
+}
+html.rd .k-v102legal,
+.k-v102legal {
+  margin: 4px 2px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3, #667085);
+}

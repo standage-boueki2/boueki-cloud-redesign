@@ -1,0 +1,154 @@
+/* 22.03 zs：引き算の美学（文字を減らす・図解を増やす・余白をとる）の見た目。
+   すべて html.zs の下だけで効く（window.V103ZS = false で層を外すと、html から zs が外れて元の見た目に戻る）。
+   色は明るい画面・暗い画面のどちらでも読めるよう、半透明の色と currentColor を使う。 */
+
+/* ───── 畳んだ説明（1行の要点＋ⓘ） ───── */
+html:not(.zs) [data-zs]{display:none!important}
+html.zs [data-zsf]:not([data-zsopen]):not([data-zsf="part"]){display:none!important}
+/* 注意・数字の入った文は元の文のまま見せ、残さない文だけ見せない（ⓘ で開く） */
+html.zs [data-zsf="part"]:not([data-zsopen]) [data-zsp]{display:none!important}
+html.zs .zs-sum[data-zs="part"]{display:inline;margin:0 0 0 2px}
+html.zs .zs-sum{display:block;margin:2px 0 6px;line-height:1.6;color:var(--k-ink2,#44546B);overflow-wrap:anywhere}
+html.zs span.zs-sum{display:inline}
+html.zs .zs-sum .zs-st[data-zst=""]{display:none}
+/* 要点と「とじる」の文字は CSS で出す（DOM の文字に入れない＝土台・ほかの層の「⚠ で始まる段」などの数えに入らない。2026-11-29 No.659） */
+html.zs .zs-sum .zs-st::before{content:attr(data-zst)}
+html.zs .zs-i .zs-il::before{content:"とじる"}
+html.zs .zs-sum.zs-on .zs-st{display:none}
+html.zs .zs-i{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:22px;height:22px;margin:0 0 0 4px;padding:0 6px;border:1px solid rgba(31,111,209,.28);border-radius:999px;background:rgba(31,111,209,.06);color:var(--k-bl,#1F6FD1);font:700 11.5px/1 inherit;vertical-align:1px;cursor:pointer}
+html.zs .zs-i:hover{background:rgba(31,111,209,.13)}
+html.zs .zs-i:focus-visible{outline:2px solid var(--k-bl,#1F6FD1);outline-offset:2px}
+html.zs .zs-i svg{width:12px;height:12px;flex:none}
+html.zs .zs-i .zs-il{display:none}
+html.zs .zs-sum.zs-on .zs-i .zs-il{display:inline}
+html.zs .zs-sum[data-zs="dup"] .zs-i{min-width:22px;padding:0 4px}
+html.zs [data-zsopen]{animation:zsIn .18s ease-out}
+@keyframes zsIn{from{opacity:.2}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.zs [data-zsopen]{animation:none}}
+
+/* 押せる部品の中の説明（ボタンの中に ⓘ は置けない）：見せずに、部品の title（マウスを乗せると出る）へ */
+html.zs [data-zsh]{display:none!important}
+
+/* ───── 余白と字（引き算の決まり 5） ───── */
+html.zs .well{line-height:1.7}
+html.zs .well p{line-height:1.7}
+html.zs .well > .rd-x,html.zs .well > section,html.zs .well > .c,html.zs .well > details,html.zs .well > div.c{margin-bottom:28px}
+html.zs .well .c,html.zs .well section.c{padding:24px 26px}
+html.zs .well .c [class="c"]{padding:16px 18px;border-color:transparent;background:rgba(31,111,209,.035);box-shadow:none}
+html.zs .well .rd-card{box-shadow:0 1px 2px rgba(19,35,59,.04)}
+html.zs .well h3{margin-bottom:14px}
+html.zs .well h4{margin:6px 0 10px}
+html.zs .well p.nn,html.zs .well .nn,html.zs .zs-sum{max-width:46em}
+html.zs .well hr{border:0;border-top:1px solid rgba(19,35,59,.07);margin:18px 0}
+html.zs .well table td,html.zs .well table th{border-color:rgba(19,35,59,.07)}
+/* 見出しの大小をはっきり */
+html.zs .well > .c > h3:first-child,html.zs .well section.c > h3:first-child{font-size:20px!important;letter-spacing:.01em}
+/* 用語の案内の行：言葉の説明は見出しの「？」にもあるので、用語集のボタンだけ小さく残す */
+html.zs p.k-termhint.k-hint2[data-zsth]{visibility:hidden;font-size:0!important;line-height:0;margin:2px 0 0!important;min-height:0}
+html.zs p.k-termhint.k-hint2[data-zsth] .k-link{visibility:visible;font-size:12px;line-height:1.6;padding:1px 9px;border:1px solid rgba(31,111,209,.25);border-radius:999px;background:rgba(31,111,209,.05)}
+html.zs p.k-termhint.k-hint2[data-zsth] .k-link::before{content:"📖 ";}
+/* 現在地バーの成長度の札：「Lv.3 中堅・一人前 90%」は札の title と読み上げに残っている */
+html.zs #rdjny .v101d-grow .v101d-grows{display:none}
+/* 版の帯：短く */
+html.zs #rdbadge.k-instrip[data-zsbd] .zs-bdt{font-weight:800}
+
+/* ───── 図（引き算の決まり 4） ───── */
+html.zs .zs-fig{margin:4px 0 22px;padding:16px 18px;border-radius:16px;background:rgba(31,111,209,.045);color:var(--k-ink,#13233B)}
+html.zs .zs-fig-h{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:800;color:var(--k-ink2,#44546B)}
+/* 番号つきアイコンの流れ */
+html.zs .zs-flow{display:flex;align-items:stretch;gap:6px;list-style:none;margin:0;padding:0}
+html.zs .zs-flow > li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.4;position:relative}
+html.zs .zs-flow > li + li::before{content:"";position:absolute;top:19px;left:calc(-50% + 22px);width:calc(100% - 44px);height:2px;background:rgba(31,111,209,.3)}
+html.zs .zs-flow .zs-fn{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid var(--k-bl,#1F6FD1);color:var(--k-bl,#1F6FD1);font-size:15px;font-weight:900}
+html.zs .zs-flow .zs-fn svg{width:18px;height:18px}
+html.zs .zs-flow > li.on .zs-fn{background:var(--k-bl,#1F6FD1);color:#fff}
+html.zs .zs-flow > li.ok .zs-fn{border-color:var(--k-gr,#14995A);color:var(--k-gr,#14995A)}
+html.zs .zs-flow small{display:block;font-weight:600;color:var(--k-ink3,#7D8BA0);font-size:11.5px}
+/* 書類の関係（矢印） */
+html.zs .zs-docmap{display:grid;grid-template-columns:1fr auto 1fr auto 1.3fr auto 1fr;align-items:center;gap:6px}
+html.zs .zs-docmap .zs-dn{padding:10px 8px;border-radius:12px;background:#fff;border:1px solid rgba(31,111,209,.25);text-align:center;font-size:12.5px;font-weight:800;line-height:1.35}
+html.zs .zs-docmap .zs-dn small{display:block;font-weight:600;font-size:11px;color:var(--k-ink3,#7D8BA0)}
+html.zs .zs-docmap .zs-dpair{display:flex;flex-direction:column;gap:6px}
+html.zs .zs-docmap .zs-da{color:var(--k-bl,#1F6FD1);display:flex;align-items:center;justify-content:center}
+html.zs .zs-docmap .zs-da svg{width:22px;height:22px}
+/* じょうご・横棒 */
+html.zs .zs-fun{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+html.zs .zs-fun > li{display:grid;grid-template-columns:7.5em 1fr 3.5em;align-items:center;gap:10px;font-size:12.5px;font-weight:700}
+html.zs .zs-fun .zs-fb{height:14px;border-radius:7px;background:rgba(31,111,209,.10);overflow:hidden}
+html.zs .zs-fun .zs-fb i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#1F6FD1,#4C93EA);min-width:3px}
+html.zs .zs-fun > li:last-child .zs-fb i{background:linear-gradient(90deg,#F57C0F,#FF9B30)}
+html.zs .zs-fun b{text-align:right;font-variant-numeric:tabular-nums}
+html.zs .zs-mb{display:block;height:5px;margin-top:6px;border-radius:3px;background:rgba(31,111,209,.12);overflow:hidden}
+html.zs .zs-mb i{display:block;height:100%;background:var(--k-bl,#1F6FD1);border-radius:3px}
+html.zs .zs-stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:rgba(31,111,209,.08);margin:4px 0 12px}
+html.zs .zs-stack i{display:block;height:100%}
+html.zs .zs-stack i + i{box-shadow:inset 2px 0 0 rgba(255,255,255,.85)}
+html.zs .zs-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--k-ink2,#44546B);margin:0 0 4px}
+html.zs .zs-lg span{display:inline-flex;align-items:center;gap:5px}
+html.zs .zs-lg span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--zc,#1F6FD1)}
+/* リング・バー（進み具合） */
+html.zs .zs-prog{display:flex;align-items:center;gap:14px}
+html.zs .zs-ring{flex:none;width:56px;height:56px}
+html.zs .zs-ring circle{fill:none;stroke-width:7}
+html.zs .zs-ring .zs-rb{stroke:rgba(31,111,209,.13)}
+html.zs .zs-ring .zs-rf{stroke:var(--k-bl,#1F6FD1);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+html.zs .zs-ring text{font-size:15px;font-weight:900;fill:currentColor}
+html.zs .zs-pt{font-size:13px;font-weight:700;line-height:1.5}
+html.zs .zs-pt b{font-size:18px}
+html.zs .zs-bar{height:10px;border-radius:5px;background:rgba(31,111,209,.12);overflow:hidden;margin-top:6px;min-width:160px}
+html.zs .zs-bar i{display:block;height:100%;background:var(--k-gr,#14995A);border-radius:5px;min-width:2px}
+
+/* 暗い画面（OS の設定）でも読めるように */
+@media (prefers-color-scheme:dark){
+  html.zs[data-theme="dark"] .zs-flow .zs-fn,html.zs[data-theme="dark"] .zs-docmap .zs-dn{background:rgba(255,255,255,.06);color:inherit}
+  html.zs[data-theme="dark"] .zs-fig{background:rgba(120,170,255,.08)}
+}
+
+/* ───── スマホ（390px など）：横すべりを出さない ───── */
+@media (max-width:820px){
+  html.zs .well > .rd-x,html.zs .well > section,html.zs .well > .c,html.zs .well > details,html.zs .well > div.c{margin-bottom:22px}
+  html.zs .well .c,html.zs .well section.c{padding:18px 16px}
+  html.zs .zs-fig{padding:14px 12px}
+  html.zs .zs-flow{gap:2px}
+  html.zs .zs-flow > li{font-size:11px}
+  html.zs .zs-flow small{display:none}
+  html.zs .zs-flow .zs-fn{width:32px;height:32px;font-size:13px}
+  html.zs .zs-flow > li + li::before{top:16px;left:calc(-50% + 18px);width:calc(100% - 36px)}
+  html.zs .zs-docmap{grid-template-columns:1fr;gap:4px}
+  html.zs .zs-docmap .zs-da{transform:rotate(90deg);height:20px}
+  html.zs .zs-docmap .zs-dpair{flex-direction:row}
+  html.zs .zs-docmap .zs-dpair > *{flex:1 1 0}
+  html.zs .zs-fun > li{grid-template-columns:6.2em 1fr 3em;gap:6px;font-size:11.5px}
+  html.zs .zs-bar{min-width:0}
+}
+/* 前の層の 2行でたたむ文を ⓘ で開いたときは全文 */
+html.zs [data-zsf][data-zsopen][data-rdcl]{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+/* 現在地バーの説明は、バーの「？」（見方）と見出しに同じことが出ているので ⓘ も出さない */
+html.zs:not(.zs-jnyi) #rdjny .zs-sum[data-zs="dup"]{display:none!important}
+html.zs .zs-fig.zs-fig-slim{padding:0;background:none;margin:2px 0 12px;border-radius:0}
+html.zs .zs-lg span{background:none}
+/* 現在地バーの「旅程の進み…% はステップごとの数です…」は、バーの見出しと「？」（見方）に同じことが出ている → CSS だけで隠す（バーの DOM は触らない） */
+html.zs:not(.zs-jnyi) #rdjny p.v99s-jb{display:none!important}
+/* 図の文字も CSS で出す（DOM の文字に入れない＝ほかの層の数えに入らない。読み上げは図の aria-label） */
+html.zs .zs-fig [data-zt]::before{content:attr(data-zt)}
+/* 注意・数字の文を残した（part）文は、前の層の 2行でたたむのを外して全部見せる（残した文が切れないように） */
+html.zs [data-zsf="part"][data-rdcl]{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+
+/* ───── 引き算の2回目（2026-11-29 まとめ役の決め） ───── */
+/* ① はじめの設定：札1行。畳んだ形（▸）で開く。6つのボタンはそのまま */
+html.zs .k92c-flow[data-zsc]{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 12px!important;min-height:0!important}
+html.zs .k92c-flow[data-zsc] > .k92c-fl{display:none!important}
+html.zs .k92c-flow[data-zsc="shut"] > .k92c-sts{display:none!important}
+html.zs .k92c-flow[data-zsc] .k92c-st{padding:3px 8px!important;font-size:12px!important}
+html.zs .zs-ftog{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border:1px solid rgba(31,111,209,.28);border-radius:999px;background:rgba(31,111,209,.06);color:var(--k-bl,#1F6FD1);font:700 12.5px/1.4 inherit;cursor:pointer;white-space:nowrap}
+html.zs .zs-ftog::before{content:attr(data-zt)}
+html.zs .zs-ftog::after{content:"▸";font-size:11px}
+html.zs .zs-ftog[aria-expanded="true"]::after{content:"▾"}
+html.zs .zs-ftog:focus-visible{outline:2px solid var(--k-bl,#1F6FD1);outline-offset:2px}
+/* ④ AIの読み取りの要約：見出し1行＋くわしく */
+html.zs .c[data-zsc="shut"] > :not(h3):not(.zs-ftog){display:none!important}
+html.zs .c[data-zsc] > h3{display:inline-block;margin-right:10px!important}
+/* ② 表のセルの根拠の残り（ⓘ で開く） */
+html.zs td[data-zsf="part"]:not([data-zsopen]) > [data-zsp]{display:none!important}
+html.zs td > .zs-sum[data-zsin]{display:inline;margin-left:2px}
+html.zs .k92c-flow[data-zsc="shut"]{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:14px!important}

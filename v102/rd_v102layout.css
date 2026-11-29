@@ -1,0 +1,32 @@
+/* 22.02 layout：刷新版での見せ方（No.560・567・568・572・576・582）。部品の印は .v102l-* / data-v102l-* */
+
+/* No.568 ほか：「このページでできること」などの手順の箱が狭い欄に入ると、文字が1〜2文字ずつ縦に折れていた
+   → 手順の段の幅が狭いとき（760px 未満）は、2つずつ並べ（矢印は隠す）、文字の欄が数字・アイコンの横に入らなければ下へ回す */
+html.rd #well .k-card > .k-steps{container-type:inline-size;container-name:v102ks}
+@container v102ks (max-width: 760px){
+  html.rd .k-steps > .k-step{flex:1 1 40%;flex-wrap:wrap;row-gap:6px;align-content:center}
+  html.rd .k-steps > .k-arr{display:none}
+  html.rd .k-steps > .k-step > :not(.k-sn):not(.k-si){flex:1 1 7em;min-width:0;overflow-wrap:anywhere}
+}
+html.rd #well .k-card > .k-steps{flex-wrap:wrap}
+
+/* No.568：公開範囲の状況（範囲ごとのタイル） */
+html.rd .v102l-vis .k-tile .k-tl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* No.567：荷主が開く AI見積の窓のタイル（物流会社側の明細の画面には当てない＝荷主の窓で JS が付ける印だけ） */
+html.rd .v102l-qship .k-tile .k-tl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.rd .v102l-qship .k-tile.v102l-ok .k-ti{color:var(--k-gr,#1E9E5A);background:var(--rd-good-soft,#E8F6EE)}
+html.rd .v102l-qship .k-tile .k-tn.v102l-route{font-size:20px;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+
+/* No.572：商品情報の上の段：写真・名前を上にそろえる */
+html.rd .v102l-itop{align-items:start!important}
+html.rd .v102l-itop > :first-child,html.rd .v102l-itop > :nth-child(2){align-self:start}
+
+/* No.576：「あとで」にした提案の小さい帯 */
+html.rd .v102l-later{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 14px;border:1px dashed #CFE0F5;border-radius:12px;background:#F7FAFE;font-size:13.5px;color:var(--rd-ink2,#4A5B72)}
+html.rd .v102l-later > span{flex:1 1 220px;min-width:0}
+html.rd .v102l-later button{border:1px solid #CFE0F5;background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;color:var(--rd-bl,#0064BF);cursor:pointer;min-height:32px}
+html.rd .v102l-later button:hover{border-color:var(--rd-bl,#0064BF)}
+
+/* No.582：「このページの内容」の札は1行で、長いときは「…」（全文は札の説明に） */
+html.rd #uxsec .uxsc{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

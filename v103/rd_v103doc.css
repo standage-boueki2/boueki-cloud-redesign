@@ -1,0 +1,9 @@
+/* 22.03 doc：文面の窓の知らせ（No.652）・営業資料の画面の完成度の説明（No.620） */
+.v103d-x{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:6px 0;padding:8px 10px;border-radius:var(--r2,8px);border:1px solid var(--line,#d9dde3);background:var(--surface-2,#f6f8fa);font-size:var(--fs-sm,14px);line-height:1.55;overflow-wrap:anywhere}
+.v103d-x[data-v103doc-x="left"]{border-color:var(--warn,#c77700);background:var(--warn-soft,#fff6e5)}
+.v103d-x b{white-space:nowrap}
+.v103d-x span{min-width:0;flex:1 1 240px}
+.v103d-note{margin:6px 0 0;color:var(--ink-2,#444);font-size:var(--fs-sm,14px);line-height:1.6;overflow-wrap:anywhere}
+/* 11/29 続き：販売先国の分析（No.657）の「AI にもう一度考えさせる」 */
+.v103d-note .v103d-again{margin-left:4px;padding:2px 0;background:none;border:0;color:var(--bl,#1a5fb4);text-decoration:underline;cursor:pointer;font:inherit;font-size:inherit}
+.v103d-note .v103d-again[disabled]{color:var(--ink-3,#777);text-decoration:none;cursor:default}

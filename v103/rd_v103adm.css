@@ -1,0 +1,33 @@
+/* 22.03 分野 adm の見せ方（rd_v103adm.js が足す部品） */
+.k-hs.v103adm-hid, #v100admCumNote.v103adm-hid { display: none !important; }
+.v103adm-act7 { margin: 8px 0 4px; padding: 8px 12px; border: 1px solid var(--line, #dde3ea); border-radius: 10px; background: var(--surface-2, #f7f9fb); font-size: 12.5px; line-height: 1.7; }
+.v103adm-act7 > summary { cursor: pointer; font-weight: 600; }
+.v103adm-act7 ul, .v103adm-kpiwhy ul { margin: 6px 0 4px; padding-left: 18px; }
+.v103adm-act7 small { color: var(--ink-3, #6b7b93); margin-left: 4px; }
+.v103adm-note, .v103adm-act7 .v103adm-note { font-size: 12px; color: var(--ink-2, #44546a); line-height: 1.7; margin: 4px 0; }
+.v103adm-kpiwhy { margin: 6px 0 10px; padding: 8px 12px; border-left: 3px solid var(--line-2, #c9d2dc); font-size: 12.5px; line-height: 1.7; }
+.v103adm-kpiwhy p { margin: 2px 0; }
+.v103adm-kpiwhy .w { color: var(--ink-2, #44546a); }
+.v103adm-tot { display: block; font-size: 10.5px; color: var(--ink-3, #6b7b93); }
+.v103adm-first { display: block; font-size: 11px; color: var(--ink-3, #6b7b93); line-height: 1.6; margin-top: 2px; }
+.v103adm-spk { font-size: 11px; color: var(--ink-3, #6b7b93); line-height: 1.6; margin: 4px 0 0; max-width: 520px; }
+.v103adm-ver { margin: 12px 0 0; font-size: 11px; color: var(--ink-3, #6b7b93); text-align: center; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .v103adm-act7, .v103adm-kpiwhy { font-size: 12px; } }
+/* 第16回 7章：操作の記録（CSV）・STANDAGE の担当への割り当て */
+.v103adm-csvst { margin: 8px 0 2px; padding: 6px 10px; border-radius: 8px; background: var(--good-bg, #eaf7ef); color: var(--good, #1f7a45); font-size: 12.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.v103adm-csvst.none { background: var(--surface-2, #f7f9fb); color: var(--ink-2, #44546a); }
+.v103adm-logcap { margin: 4px 0 6px; }
+.v103adm-logt td small.v103adm-op { color: var(--ink-3, #6b7b93); font-size: 10.5px; }
+.v103adm-norec { color: var(--ink-3, #6b7b93); font-style: italic; }
+.v103adm-kd { display: block; font-size: 10.5px; color: var(--ink-3, #6b7b93); line-height: 1.5; }
+.v103adm-fsbox { margin: 4px 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2, #f7f9fb); font-size: 12.5px; line-height: 1.7; }
+.v103adm-fsbox dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
+.v103adm-fsbox dt { font-weight: 600; color: var(--ink-2, #44546a); }
+.v103adm-fsbox dd { margin: 0; overflow-wrap: anywhere; }
+.v103adm-fsbox dd small { display: block; color: var(--ink-3, #6b7b93); font-size: 11px; }
+.v103adm-fsto { display: inline-block; margin: 0 6px 2px 0; padding: 1px 8px; border-radius: 999px; background: var(--surface, #fff); border: 1px solid var(--line, #dde3ea); }
+.v103adm-fshow > summary { cursor: pointer; color: var(--bl, #2b6cb0); font-size: 11.5px; }
+.v103adm-fshow p { margin: 4px 0 0; font-size: 11.5px; color: var(--ink-2, #44546a); }
+@media (max-width: 600px) { .v103adm-fsbox dl { grid-template-columns: 1fr; gap: 2px; } .v103adm-fsbox dt { margin-top: 6px; } }
+/* 割り当ての一覧：スマホで列が細くなり1行がとても高くなる → 表に最小の幅を付け、枠の中で横に動かす（元の overflow-x:auto の枠） */
+@media (max-width: 600px) { #v61fs .v61fs-tb { min-width: 680px; } }
