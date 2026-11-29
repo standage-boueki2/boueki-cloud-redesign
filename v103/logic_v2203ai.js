@@ -182,11 +182,26 @@ if (typeof render === "function") {
   const __r103ai = render;
   render = function () { try { v103aiApplyTables(); } catch (e) { /* 無視 */ } return __r103ai.apply(this, arguments); };
 }
-/* llmAsk：GPT-6.x・Gemini 4・Opus 5.5 は思考を止められず、答えが遅くなることがある＝待ち時間の上限を、呼ぶ側が決めていないときだけ 60 秒に（前は Claude 45 秒・ほか 25 秒） */
+/* llmAsk：GPT-6.x・Gemini 4・Opus 5.5 は思考を止められず、答えが遅くなることがある＝待ち時間の上限を、呼ぶ側が決めていないときだけ延ばす。
+   11/29 22.03.2：一律 60 秒にしたら、Gemini が混んでいる（503・時間切れ）とき、ほかの AI に回るまで 60 秒待つようになった（本番で 73 秒）。
+   → 社ごとに：新しいモデルに替えた社だけ 60 秒。モデルを替えていない社（Gemini を戻している間）は元のまま（Claude 45 秒・ほか 25 秒） */
+function v103aiTimeoutFor(opts) {
+  opts = opts || {};
+  let prov = opts.prov;
+  if (!prov && typeof llmRoute === "function") {
+    try {
+      const wantWeb = !!(opts.forceWeb || ((typeof WEBON !== "undefined" && WEBON && (typeof webPerm !== "function" || webPerm())) && !opts.noWeb));
+      const RT = llmRoute({ att: opts.att, needWeb: wantWeb && !opts.noWeb, task: opts.task, model: opts.model, planTier: opts.planTier });
+      prov = RT && RT.prov;
+    } catch (e) { prov = ""; }
+  }
+  return (prov && V103AI_PROV_ON[prov]) ? 60000 : 0;
+}
+window.v103aiTimeoutFor = v103aiTimeoutFor;
 if (typeof llmAsk === "function") {
   const __la103ai = llmAsk;
   llmAsk = function (q, maxTok, opts) { // eslint-disable-line no-global-assign
-    try { if (v103aiOn() && !(opts && opts.timeout)) opts = Object.assign({}, opts || {}, { timeout: 60000 }); } catch (e) { V103AI.n.err++; }
+    try { if (v103aiOn() && !(opts && opts.timeout)) { const T = v103aiTimeoutFor(opts); if (T) opts = Object.assign({}, opts || {}, { timeout: T }); } } catch (e) { V103AI.n.err++; }
     return __la103ai.call(this, q, maxTok, opts);
   };
 }
