@@ -11,7 +11,9 @@
 /* 社ごとの切り替え（11/29 大森さん「ChatGPT と Gemini も最新モデルに切り替えて」＝3社とも入れる）。調べた結果：tmp\qa103\ai\MODELS.md
    同期サーバー経由では、許可の一覧に無い名前はサーバーが管理者の選んだモデル（無ければ上位の既定 gpt-5.6・gemini-3.8-flash）に置き換える＝止まらない。
    新しい名前を許可に足すのは、管理コンソールの「AI のモデル（11/29 最新に）」のボタン（air_conf の allow）。足すまでは今のモデルで答える */
-const V103AI_PROV_ON = { anthropic: true, openai: true, gemini: true };
+/* 11/29 16時台（22.03.1）：Gemini 4 は本番の Gemini のキーで使えなかった（gemini-4-neon＝429「利用枠を超えた・プランと支払いを確かめて」＝有料の枠が要る／gemini-4-hydrogen＝503「需要が多い」）。
+   → Gemini だけ元のモデル（上位 gemini-3.8-flash・標準 gemini-3.6-flash）に戻す。Google の AI Studio のプロジェクトに有料の枠を付けたら true に戻し、管理コンソールで許可する */
+const V103AI_PROV_ON = { anthropic: true, openai: true, gemini: false };
 const V103AI_CFG = {
   pro: { anthropic: "claude-opus-5-5", openai: "gpt-6.2-astra", gemini: "gemini-4-neon" },
   std: { anthropic: "claude-sonnet-5-5", openai: "gpt-6.2-sol", gemini: "gemini-4-hydrogen" },
@@ -218,9 +220,10 @@ function v103aiCardSec() {
   const NM = { anthropic: "Claude", openai: "ChatGPT", gemini: "Gemini" };
   const M = v103aiMissing(), keys = Object.keys(M.miss);
   const rows = ["anthropic", "openai", "gemini"].filter((p) => V103AI_PROV_ON[p]).map((p) => `<li><b>${NM[p]}</b>：上位 ${E(V103AI_CFG.pro[p])}／標準 ${E(V103AI_CFG.std[p])} ${M.miss[p] ? `<span class="p lo" style="font-size:10.5px">サーバー未許可 ${M.miss[p].length}</span>` : `<span class="p on" style="font-size:10.5px">使えます</span>`}</li>`).join("");
+  const gmNote = V103AI_PROV_ON.gemini ? "" : `<li><b>Gemini</b>：今のモデルのまま（Gemini 4 は Google の有料の枠が要る） <span class="p lo" style="font-size:10.5px">未切り替え</span></li>`;
   return `<div id="v103aiSec" style="margin-top:10px;padding:10px 12px;border:1px solid var(--line,#e3e6ea);border-radius:10px" data-noi18n data-ai18n-skip>
 <div style="font-weight:700;font-size:13px">AI のモデル（11/29 最新に）</div>
-<ul style="margin:6px 0 0 18px;padding:0;font-size:12px;line-height:1.7">${rows}</ul>
+<ul style="margin:6px 0 0 18px;padding:0;font-size:12px;line-height:1.7">${rows}${gmNote}</ul>
 ${keys.length ? `<p class="nn" style="margin:6px 0 0;font-size:12px">未許可のモデルは、許可するまで今のモデルで答えます。</p><button type="button" class="btn" data-v103aiallow style="margin-top:6px">新しいモデルを許可する</button>` : `<p class="nn" style="margin:6px 0 0;font-size:12px">新しいモデルは同期サーバーで使えます。</p>`}
 </div>`;
 }
