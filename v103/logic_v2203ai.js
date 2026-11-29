@@ -31,7 +31,10 @@ const V103AI_CFG = {
   room: { low: 1500, medium: 4000, high: 8000 },
   bigTok: 1500,
   webTool: { type: "web_search_20260209", name: "web_search", max_uses: 5 },
-  webToolModels: /^claude-(opus-(4-[6-9]|5)|sonnet-(4-6|5)|fable|mythos)/
+  /* 11/29 17時台（22.03.3）：新しい版 20260209 は Claude がコード実行の中から検索を呼び、同じ検索を2回するなどで1回の答えの上限（max_uses 5）を使い切り、
+     規制の追加調査で「検索の利用回数の上限に達し、確認できたのは1件だけ」と答えた（再現：古い版＝検索2回・17秒・税関の公式 PDF まで／新しい版＝検索5回・34秒）。
+     → どのモデルでも替えない（直接の経路と同じ web_search_20250305 のまま）。新しい版に戻すときは下の正規表現を元に戻し、max_uses も見直す。控え tmp\qa103\ai\search_cap_1129 */
+  webToolModels: /^$/   /* 元：/^claude-(opus-(4-[6-9]|5)|sonnet-(4-6|5)|fable|mythos)/ */
 };
 const V103AI = { on: true, n: { body: 0, effort: 0, tool: 0, err: 0 }, last: null, before: null };
 window.V103AI_CFG = V103AI_CFG;
