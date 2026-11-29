@@ -1,0 +1,19 @@
+/* 22.04 prog：見せ方（rd_v104prog.js・logic_v2204prog.js） */
+/* No.615・631 STEP 03 の箱：内訳（なぜその数か）と、分母が変わったときの1行 */
+.v104p-brk { margin: 2px 0 6px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2, #4a5563); overflow-wrap: anywhere; }
+.v104p-brk b { color: var(--ink, #1f2328); font-weight: 700; margin-right: 6px; }
+.v104p-chg { margin: 0 0 8px; padding: 6px 10px; border-radius: 6px; border-left: 4px solid var(--warn, #9a6700); background: var(--warn-soft, #fff8e1); font-size: 12.5px; line-height: 1.6; overflow-wrap: anywhere; }
+/* No.655 済みにした行の根拠 */
+.v104p-evl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; font-size: 12px; }
+.v104p-ev { color: var(--warn, #9a6700); overflow-wrap: anywhere; }
+.v104p-ev.ok { color: var(--good, #1a7f37); }
+.v104p-evb { font-size: 12px; padding: 2px 10px; min-height: 28px; }
+.v104p-dlgn { margin: 4px 0 6px; }
+/* No.636・675 販売先国の画面：確定済みのときの案内と「比べる」ボタン */
+[data-v104p-cty] .v104p-cmp { margin-top: 12px; }
+/* No.649 準備点の札 */
+.v71rd.v104p-reg { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .v104p-brk, .v104p-chg { font-size: 12px; }
+  .v104p-evl { flex-basis: 100%; }
+}

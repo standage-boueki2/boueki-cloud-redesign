@@ -1,0 +1,16 @@
+/* 22.04 deal：見積・PI・書類の見せ方（rd_v104deal.js） */
+.v104d-pi{margin:6px 0 8px;padding:8px 11px;border-radius:var(--r2,8px);background:var(--surface-2,#f4f6f9);border:1px solid var(--line,#dde3ea);font-size:12px;line-height:1.7;color:var(--ink-2,#3b4652)}
+.v104d-pi.warn{background:var(--warn-soft,#fff4e5);border-color:var(--warn,#b86e00);color:var(--ink,#1d2733)}
+.v104d-pi b{color:var(--ink,#1d2733)}
+.v104d-pi .btn{margin-left:6px;font-size:11.5px;padding:3px 10px;vertical-align:baseline}
+[data-v104-deal-pi] + [data-v103-deal-pib]{display:none}
+.v104d-note{margin:6px 0 0;font-size:11.5px;line-height:1.7;color:var(--ink-2,#3b4652)}
+.v104d-note.warn{color:var(--warn,#b86e00)}
+.v104d-xcc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;padding:7px 9px;border-radius:var(--r2,8px);background:var(--warn-soft,#fff4e5);border:1px solid var(--warn,#b86e00);font-size:12px;line-height:1.6}
+.v104d-xcc > span{flex:1 1 100%;color:var(--ink,#1d2733)}
+.v104d-xcc .btn{font-size:11.5px;padding:3px 10px}
+.v104d-xci{margin:8px 0 4px;padding:8px 10px;border-radius:var(--r2,8px);border:1px dashed var(--line,#dde3ea);font-size:12px;line-height:1.7;color:var(--ink-2,#3b4652)}
+.v104d-xci b{color:var(--ink,#1d2733)}
+.v104d-xci .btn{margin-left:6px;font-size:11.5px;padding:3px 10px}
+.v104d-cal{margin:6px 0 0;font-size:11px;line-height:1.6;color:var(--ink-3,#66717d)}
+@media (max-width:760px){.v104d-pi .btn,.v104d-xci .btn{margin:6px 0 0;display:inline-block}}
