@@ -1,0 +1,7 @@
+/* 22.06 fwd（物流会社の画面）の見せ方。No.625：他社の見積をもとにした B/L の容積の金額は「参考」（貴社の下書きの色にしない） */
+.v105fbl.v106fref { border-left-color: var(--rd-muted, #8a8a8a); background: rgba(128, 128, 128, .07); }
+.v105fbl.v106fref .v105ftag { background: var(--rd-muted, #6b6b6b); }
+.v105fbl.v106fref .v105fbld b { color: inherit; }
+.v105fvol.v106fref, .v105fblr.v106fref { color: var(--rd-muted, #6b6b6b); }
+.v106fnoown { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: .78em; font-weight: 700; border: 1px solid var(--rd-muted, #8a8a8a); color: var(--rd-muted, #555); white-space: nowrap; }
+[data-v106h] { display: none !important; }

@@ -1,0 +1,8 @@
+/* 22.06 item の見せ方（rd_v106item.js と組）：No.712 ヒアリングの終わりの「価格の有効期限」の箱・No.714 「確認中」 */
+.v106i-pxend{margin:0 0 10px;padding:10px 12px;border:1px solid var(--or,#e8833a);border-radius:10px;background:var(--or-soft,#fff4ec)}
+.v106i-pxend .v106i-pxh{margin:0 0 6px;font-size:13px;line-height:1.5}
+.v106i-pxend .v83pxask{margin:0;padding:0;border:0;background:transparent}
+.v106i-pxend input[type=date]{max-width:100%}
+.v106i-pxn{display:inline-block}
+.v106i-chk{font-size:.86em;font-weight:700;color:var(--ink-3,#6b6b6b);white-space:nowrap}
+@media (max-width:600px){.v106i-pxend{padding:9px 10px}.v106i-pxend .v92prod-qd{display:flex;flex-wrap:wrap;gap:4px}}

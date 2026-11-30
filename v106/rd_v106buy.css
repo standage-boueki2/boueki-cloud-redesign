@@ -1,0 +1,7 @@
+/* 22.06 buy：定型の文の札（No.710）。AI の案と見分けがつくよう、灰色の点線の枠・左に太い線 */
+.v106b-tpl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0;padding:8px 12px;border:1.5px dashed #8A94A6;border-left:5px solid #5B6475;border-radius:10px;background:#F3F4F7;color:#2C3B52;font-size:13.5px;line-height:1.5;max-width:100%;box-sizing:border-box}
+.v106b-tpl .v106b-tg{font-weight:800;color:#2C3B52}
+.v106b-tpl .v106b-why{color:#4A5568;min-width:0;overflow-wrap:anywhere}
+.v106b-tpl .v106b-re{margin-left:auto;padding:4px 12px;font-size:13px;white-space:nowrap}
+.v106b-tpl .v106b-re:disabled{opacity:.55}
+@media (max-width:600px){.v106b-tpl{font-size:13px}.v106b-tpl .v106b-re{margin-left:0;width:100%}}

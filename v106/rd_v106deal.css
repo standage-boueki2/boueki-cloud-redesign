@@ -1,0 +1,9 @@
+/* 22.06 deal：日付の欄（打てる欄＋📅）・下書きの窓と PI の1行 */
+.v106d-date { max-width: 11em; }
+.v106d-calb { padding: 2px 8px; margin-left: 4px; }
+.v106d-cal { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.v106d-st { display: block; font-size: 12px; margin-top: 3px; color: var(--ink-2, #444); }
+.v106d-bad { border-color: #c62828 !important; }
+.v106d-air, .v106d-piair { margin: 4px 0; font-size: 12px; }
+.v106d-seller { margin: 6px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.v106d-corp { margin-left: 6px; }

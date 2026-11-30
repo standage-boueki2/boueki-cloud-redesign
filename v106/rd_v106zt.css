@@ -1,0 +1,56 @@
+/* 22.06 zt：見える文字の半減の見た目。すべて html.z6 の下だけで効く（window.V106ZT = false で html から z6 が外れて元に戻る） */
+
+/* ───── zt が足した部品（層を外したときは出さない） ───── */
+html:not(.z6) [data-z6]{display:none!important}
+/* zt が出す文字は ::before で（DOM の文字に入れない＝ほかの層の数え・試験の innerText に入らない） */
+html.z6 [data-z6t]::before{content:attr(data-z6t)}
+
+/* ───── 畳んだもの（ⓘ で開く）・押せる部品の中の補足（title へ）・ボタンの（…）（title へ） ───── */
+html.z6 [data-z6f]:not([data-z6open]){display:none!important}
+html.z6 [data-z6s],html.z6 [data-z6h]{display:none!important}
+html.z6 .zs-st[data-z6zh]{display:none!important}
+html.z6 [data-z6open]{animation:z6In .18s ease-out}
+@keyframes z6In{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.z6 [data-z6open]{animation:none}}
+html.z6 .z6-i{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:22px;height:22px;margin:2px 0 2px 4px;padding:0 5px;border:1px solid rgba(31,111,209,.28);border-radius:999px;background:rgba(31,111,209,.06);color:var(--k-bl,#1F6FD1);font:700 11.5px/1 inherit;vertical-align:1px;cursor:pointer}
+html.z6 div>.z6-i:not(.z6-in),html.z6 section>.z6-i:not(.z6-in),html.z6 li>.z6-i:not(.z6-in){display:flex;width:max-content}
+html.z6 .z6-i:hover{background:rgba(31,111,209,.13)}
+html.z6 .z6-i:focus-visible{outline:2px solid var(--k-bl,#1F6FD1);outline-offset:2px}
+html.z6 .z6-i svg{flex:none}
+html.z6 .z6-i .z6-il{display:none}
+html.z6 .z6-i.z6-on .z6-il{display:inline}
+html.z6 .z6-i.z6-on .z6-il::before{content:"とじる"}
+html.z6 td>.z6-i{margin-left:0}
+
+/* ───── 今日の1手（各画面の先頭・大きなボタン1つ＋1行） ───── */
+html.z6 .z6-one{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:6px 0 22px;padding:14px 18px;border-radius:16px;background:linear-gradient(90deg,rgba(31,111,209,.10),rgba(31,111,209,.03));border:1px solid rgba(31,111,209,.22)}
+html.z6 .z6-one-l{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 220px}
+html.z6 .z6-one-l>span:first-child{font:700 12.5px/1.3 inherit;letter-spacing:.06em;color:var(--k-bl,#1F6FD1)}
+html.z6 .z6-one-s{font:700 15px/1.4 inherit;color:var(--k-ink,#1B2738);overflow-wrap:anywhere}
+html.z6 .z6-one-b{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--k-bl,#1F6FD1);color:#fff;font:700 16px/1.35 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(31,111,209,.28);text-align:left;max-width:100%}
+html.z6 .z6-one-b:hover{filter:brightness(1.07)}
+html.z6 .z6-one-b:focus-visible{outline:3px solid rgba(31,111,209,.45);outline-offset:3px}
+html.z6 .z6-one-b>span{overflow-wrap:anywhere}
+@media (max-width:600px){
+  html.z6 .z6-one{padding:12px 14px;margin:4px 0 16px}
+  html.z6 .z6-one-b{width:100%;justify-content:space-between;font-size:15.5px;padding:10px 16px}
+}
+
+/* ───── 上の帯（補助の文字は title へ） ───── */
+html.z6.z6-chrome #uxsearch kbd{display:none!important}
+html.z6.z6-chrome .k-dens .k-dl{display:none!important}
+html.z6.z6-chrome #ux32dens .ux32dl{display:none!important}
+
+/* ───── 現在地バーを短く（番号・いまここ・％）。各ステップの名前と数は title（今のアプリのまま）に全文 ───── */
+html.z6.z6-jny #rdjny .k-jny-tt b,html.z6.z6-jny #rdjny .k-jny-pl{display:none!important}
+html.z6.z6-jny #rdjny .v99s-all,html.z6.z6-jny #rdjny .v101d-grows{display:none!important}
+html.z6.z6-jny #rdjny .k-jny-end{display:none!important}
+html.z6.z6-jny #rdjny .k-jny-nm,html.z6.z6-jny #rdjny .k-jny-cnt,html.z6.z6-jny #rdjny .k-jny-gapb{display:none!important}
+html.z6.z6-jny #rdjny .k-jny-st{min-height:0}
+html.z6.z6-jny #rdjny .k-jny-st.gap .k-jny-no{color:#C2410C}
+html.z6.z6-jny #rdjny .k-jny-st.gap .k-jny-ring{box-shadow:0 0 0 2px rgba(234,88,12,.45)}
+/* 今日の1手が同じ行き先を大きく出しているので、バーの「抜けを埋める」は見出しの文字だけ（行き先の文は title） */
+html.z6.z6-jny.z6-has1 #rdjny .k-jny-nxt{display:none!important}
+
+/* 第2弾（11/30）：ボタン等の見える文字を短く（D6・削った部分は DOM に残し見せないだけ） */
+html.z6 [data-z6b]{display:none!important}
