@@ -1,0 +1,39 @@
+/* 22.05 分野 adm の見た目（第18回 UAT：最終利用の出どころ・人数の内訳・台帳に載る前の記録・補った棒） */
+/* 708：どの記録の時刻か */
+.v105adm-lastsrc { display: block; margin-top: 2px; font-size: 10px; line-height: 1.5; color: var(--ink-3); font-weight: 400; }
+#v103admAct7 li .v105adm-lastsrc { display: inline; margin-left: 4px; }
+.v105adm-lastmk { margin-left: 6px; padding: 0 6px; border-radius: 9px; background: var(--or-soft, rgba(230, 110, 0, .12)); color: var(--or, #c25e00); font-size: 10.5px; white-space: nowrap; }
+.v70adm-tl .v105adm-lastrow time { color: var(--ink); font-weight: 700; }
+/* 667：台帳に載る前の記録（同じ時系列に並べない） */
+.v105adm-tlpre { margin-top: 10px; padding: 8px 10px; border: 1px dashed var(--line-2, #d7dce4); border-radius: 8px; background: var(--surface-2, rgba(0, 0, 0, .02)); }
+.v105adm-tlpre .lbl { margin: 0 0 4px; }
+.v105adm-tlpre-l { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; }
+.v105adm-tlpre-l > div { display: grid; grid-template-columns: 118px 1fr; gap: 8px; padding: 3px 0; color: var(--ink-2); }
+.v105adm-tlpre-l time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.v105adm-tlprenote { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: var(--ink-2); }
+@media (max-width: 600px) { .v105adm-tlpre-l > div { grid-template-columns: 1fr; gap: 0; } }
+/* 646：人数の内訳（バナーとメンバー管理に同じ表） */
+.v105adm-ppl { margin: 8px 0 6px; max-width: 100%; overflow-x: auto; }
+.v105adm-ppl table { border-collapse: collapse; font-size: 11.5px; line-height: 1.5; min-width: 0; width: auto; }
+.v105adm-ppl caption { text-align: left; font-weight: 700; font-size: 11.5px; padding: 0 0 4px; color: var(--ink); }
+.v105adm-ppl th, .v105adm-ppl td { padding: 3px 8px; border-bottom: 1px solid var(--line, #e3e7ee); text-align: right; white-space: nowrap; }
+.v105adm-ppl th[scope="row"] { text-align: left; font-weight: 400; color: var(--ink-2); white-space: normal; min-width: 150px; }
+.v105adm-ppl thead th { font-weight: 600; color: var(--ink-3); font-size: 10.5px; white-space: normal !important; max-width: 130px; min-width: 64px; overflow-wrap: anywhere; vertical-align: bottom; }
+.v105adm-ppl tr.lv2 th[scope="row"] { padding-left: 20px; }
+.v105adm-ppl tr.lv3 th[scope="row"] { padding-left: 34px; }
+.v105adm-ppl tr[data-v105ppl="not"] td, .v105adm-ppl tr[data-v105ppl="not"] th { background: rgba(255, 196, 0, .10); }
+.v105adm-pplnote { margin: 4px 0 0 !important; font-size: 10.5px !important; line-height: 1.6; color: var(--ink-3); }
+#admmem.v105adm-memb h3 #v90memBasis { display: none; }
+.v105adm-membasis { font-size: 11px; font-weight: 400; color: var(--ink-3); }
+/* 667：詳細の「初回利用」は1行（22.03・22.04 の長い注記は時系列の下に1回だけ出す） */
+dd.v105adm-firstdd > .v103adm-first { display: none; }
+.v105adm-first { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.6; color: var(--ink-3); }
+/* 524 の同じ種類：同期中は数字（概要）のタイル・母数の行・内訳に途中の数を出さない（同期が終わると元どおり） */
+body.v105adm-wait #admkpi .kpi:has(.v801ld) .kv:not(.v801ld),
+body.v105adm-wait #admkpi .kpi:has(.v801ld) .kd,
+body.v105adm-wait #admkpi .kpi .kv.v801ld:has(small),
+body.v105adm-wait #v103p403u, body.v105adm-wait #v103p403s,
+body.v105adm-wait #v103admAct7, body.v105adm-wait #v103admKpiWhy, body.v105adm-wait #v104admNearKpi { display: none !important; }
+body.v105adm-wait #admkpi .kpi:has(.kv.v801ld small) .lbl::after { content: "　読み込み中…"; color: var(--ink-3); font-weight: 400; }
+/* 668：補った棒の日 */
+.v105adm-gap { margin: 4px 0 0; padding: 4px 8px; border-left: 3px solid var(--or, #c25e00); font-size: 11px; line-height: 1.6; color: var(--ink); background: rgba(230, 110, 0, .06); }

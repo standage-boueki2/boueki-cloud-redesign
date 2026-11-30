@@ -1,0 +1,6 @@
+/* 22.05 deal：見積・PI の見せ方（rd_v105deal.js） */
+.v105d-pi{margin:8px 0;padding:8px 11px;border:1px solid var(--line,#d7dbe0);border-radius:10px;background:var(--surface-2,#f6f7f9);font-size:12.5px;line-height:1.7;overflow-wrap:anywhere;word-break:normal}
+.v105d-pi.on{border-color:var(--ok,#2e7d32);background:var(--ok-soft,#eef7ee)}
+.v105d-topin{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--ink-2,#555);overflow-wrap:anywhere}
+#dO.v105d-hit{outline:3px solid var(--or,#f08c00);outline-offset:4px;transition:outline-color .6s}
+@media (max-width:600px){.v105d-pi{font-size:12px;padding:7px 9px}}

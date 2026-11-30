@@ -1,0 +1,7 @@
+/* 22.05 item：追加ヒアリングの答えを商品情報に入れた知らせ（チャット）と、AIの気づきの箱の一覧 */
+.v105xa { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: var(--good-soft, #eef8f1); color: var(--ink, #1f2328); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.v105xa[data-v105xa="none"] { background: var(--line-soft, #f3f4f6); color: var(--ink-2, #4b5563); }
+.v105xabox { margin-top: 10px; padding: 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.v105xabox ul { margin: 4px 0 0; padding-left: 18px; }
+.v105xabox .v105was { color: var(--ink-3, #6b7280); margin-left: 4px; }
+.v105phna { display: block; margin-top: 4px; font-size: 11px; color: var(--warn, #9a3412); overflow-wrap: anywhere; }

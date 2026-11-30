@@ -1,0 +1,14 @@
+/* 22.05 prog の見せ方（rd_v105prog.js と組）
+   No.704 販売先国の「評価の配点」の凡例：22.03 zs の「[data-zt]::before に文字」と「.zs-lg span::before は 10px の色の印」が同じ ::before を取り合い、
+   文字が 10px の枠に入って折り返し・重なっていた → 色の印は ::before、文字は ::after に分ける（詳しさの順位を上げる） */
+html.zs .zs-fig .zs-lg span[data-zt]::before { content: ""; width: 10px; height: 10px; min-width: 10px; flex: 0 0 10px; border-radius: 3px; background: var(--zc, #1F6FD1); display: inline-block; }
+html.zs .zs-fig .zs-lg span[data-zt]::after { content: attr(data-zt); white-space: nowrap; line-height: 1.4; }
+html.zs .zs-fig .zs-lg span[data-zt] { display: inline-flex; align-items: center; gap: 5px; min-height: 18px; }
+html.zs .zs-fig .zs-lg { row-gap: 6px; column-gap: 16px; }
+/* STEP 07・STEP 03 の数え方の1行、関税率の出どころ */
+.v105p-s7, .v105p-s37, .v105p-duty { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.7; color: var(--k-ink2, #44546B); overflow-wrap: anywhere; }
+.v105p-duty a { color: var(--k-blue, #1F6FD1); }
+.v105p-keys { margin: 8px 0 4px; font-size: 12px; color: var(--k-ink3, #5d6b7c); }
+.k-jny-cnt[data-v105p="pend"] { white-space: nowrap; font-size: 11px; }
+/* 根拠メモ（全文）は折り返して全部見せる */
+#well [data-zskeep] { overflow-wrap: anywhere; }

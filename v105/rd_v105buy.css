@@ -1,0 +1,22 @@
+/* 22.05 buy：刷新版での見せ方（rd_v105buy.js） */
+#v71ob .v105b-pb { display: block; font-size: 11px; line-height: 1.35; color: var(--k-ink3, #667085); font-weight: 400; white-space: normal; margin-top: 2px; max-width: 9.5em; }
+#v71ob .v105b-indx { display: block; font-weight: 400; margin-top: 2px; }
+#v71ob .v105b-cnt { margin: 6px 0 4px; font-size: 12.5px; line-height: 1.5; color: var(--k-ink2, #344054); background: var(--k-bg2, #f6f7f9); border-radius: 8px; padding: 6px 10px; overflow-wrap: anywhere; }
+#v71ob .v105b-chk { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; }
+#v71ob .v105b-chk > span { flex: 1 1 320px; min-width: 0; overflow-wrap: anywhere; }
+#v71ob .v105b-cap { display: block; flex-basis: 100%; color: var(--k-ink1, #1d2939); background: #fff7e6; border: 1px solid #f5d38a; border-radius: 8px; padding: 6px 10px; line-height: 1.5; }
+.v105b-dwnav { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 6px 0 10px; }
+.v105b-dwnav .btn { white-space: normal; text-align: left; line-height: 1.35; max-width: 100%; overflow-wrap: anywhere; }
+.v105b-dwnav .v105b-dwpos { font-size: 12px; color: var(--k-ink3, #667085); }
+.v105b-src { display: block; margin: 4px 0; }
+.v105b-srci { display: block; overflow-wrap: anywhere; }
+.v105b-srci > b { font-weight: 600; margin-right: 6px; }
+@media (max-width: 600px) {
+  #v71ob .v105b-pb { max-width: none; }
+  .v105b-dwnav { flex-direction: column; align-items: stretch; }
+  /* まとめ役 11/30（No.701 のスマホ）：全部の層を入れると相手の列が 48px まで縮み、行が 700px 超に伸びて、行の縦の真ん中にあるチェックが表の枠（380px）の外に出ていた。
+     相手の列に最小の幅を付け、チェックと「見込み」の列は行の上にそろえる（行が長くても、行の頭を見せればすぐ押せる） */
+  #v71ob table.v71tb tr[data-v71row] > td:nth-child(3) { min-width: 9.5em; }
+  #v71ob table.v71tb tr[data-v71row] > td:nth-child(1),
+  #v71ob table.v71tb tr[data-v71row] > td:nth-child(2) { vertical-align: top; }
+}
