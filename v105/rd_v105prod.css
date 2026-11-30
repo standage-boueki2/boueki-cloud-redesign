@@ -1,0 +1,2 @@
+/* 22.05 prod：本番（トライアル URL）では「刷新版（社内確認用…）」の札を出さない（rd_v105prod.js が html に v105prod を付ける） */
+html.v105prod #rdbadge, html.v105prod .k-lgver { display: none !important; }
