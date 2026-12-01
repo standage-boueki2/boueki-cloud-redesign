@@ -1,0 +1,25 @@
+/* （21時 zt：ここにあった回り道〔[data-rdcl] の付いた消した文が見えたまま〕は、エンジン〔rd_v107zu.css〕で直ったので外した＝まとめ役の許可） */
+
+/* スマホ（820px 以下）の「🧭 AI商社マンからの提案」のカードは、22.03 の v92 が「くわしく見る ▾」で畳み、4つのボタン（目標を入れる・目標と道筋を見る・あとで・今は要らない）も隠していた。
+   畳む記号は一切なくす（大森さん 12/1）→ エンジンが効いているとき（html.z7u）は、ボタンの行と題を全部見せ、「くわしく見る ▾／たたむ ▴」を出さない。辞書で消した行（data-z7ud）は消したまま */
+html.z7u .v88prop.v92mfold > .v88row:not([data-z7ud]):not([data-z7ue]){display:flex!important}
+html.z7u .v88prop.v92mfold .v88prop-t{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important}
+html.z7u .v88prop .v92mfb{display:none!important}
+
+/* ▶（details）で、中身が説明だけのもの・同じ一覧がほかにあるものは、エンジンが効いているとき丸ごと隠す。
+   エンジン（20:37 の版）は summary（部品）を含む箱の辞書の drop を断るので、中身（summary 以外）は辞書で消し（ヘルプへ）、残る見出し（summary）ごとここで隠す。
+   ・回数とトークン使用量の数え方（v95ai-how）・社外のAIに送る情報について（v56askdata）・この物差しの決め方（v73how）＝ヘルプ（❔）の「この画面の説明」に移した
+   ・これまでの相談（l211hist）＝同じ一覧は「🕘 履歴」のボタン（22.06.1 でも閉じていて中は見えていなかった）
+   ・決め1：window.V107ZUA_DROPOLD = true のときだけ、案件の画面の「これまでのダッシュボード」（rd-old）も隠す */
+/* （21時 zt：v95ai-how・v56askdata・v73how は、エンジンが「見出し〔summary〕以外が全部消えた ▶ は丸ごと隠す」ようになったので、ここからは外した＝まとめ役の許可。
+   l211hist〔これまでの相談〕は辞書の行が無い〔中に押せる行がある〕ので、ここで隠したまま） */
+html.z7u details.l211hist{display:none!important}
+/* 22.07 まとめ役：rd-old は営業資料の「詳しい点検（納品レベルチェック）」にも付くので、案件の画面のもの（k-oldb）だけに絞る */
+html.z7u.zua-dropold details.rd-old.k-oldb{display:none!important}
+
+/* 「その他の操作」（details.ux32more・上の帯の右）は、エンジンが開いたままにするので、浮く窓（position:absolute）のままだと下の「AI商社マンからの提案」のボタンに重なる（20:5x の写真）。
+   エンジンが効いているときは、浮かせずに帯の中で横に並べる（ボタン2つ：＋ 新しい商品を登録・データを持ち出す） */
+html.z7u .ph .ux32more[open]>.rw{position:static!important;flex-direction:row!important;min-width:0!important;box-shadow:none!important;padding:0!important;border:0!important;background:none!important;margin-top:6px!important}
+/* 開いたままの「その他の操作」の見出しの「▴」（押すと畳む印）を出さず、押しても畳まない（畳む記号は一切なくす） */
+html.z7u details.ux211more[open]>summary::after{content:none!important}
+html.z7u details.ux211more[open]>summary{pointer-events:none;cursor:default}

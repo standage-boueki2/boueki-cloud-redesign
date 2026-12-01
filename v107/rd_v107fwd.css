@@ -1,0 +1,3 @@
+/* 22.07 fwd：明細の「状況」の行が ⓘ だけにならないように出す、貴社の目の状況（短い1語） */
+.v107fst{font-weight:700;margin-right:4px;white-space:normal}
+.v107fst.mid{color:var(--warn,#b45309)}

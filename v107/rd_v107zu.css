@@ -1,0 +1,55 @@
+/* 22.07 zu エンジンの見た目。html.z7u（エンジンが効いているとき）の下だけ。V107ZU.sw = false で z7u が外れて元に戻る */
+
+/* ───── ① 畳む記号を全部なくす（文は見せる） ───── */
+/* 22.03 zs：畳んだ文を見せ、「1行の要点＋ⓘ」（.zs-sum）を出さない。part の隠す部分（data-zsp）も見せる。押せる部品の中の説明（data-zsh＝title へ）はそのまま */
+html.z7u.zs [data-zsf][data-zsf][data-zsf]{display:revert!important}
+html.z7u.zs [data-zsf][data-zsf] [data-zsp][data-zsp]{display:revert!important}
+html.z7u .zs-sum,html.z7u .zs-i,html.z7u [data-zsi2]{display:none!important}
+/* 22.06 zt・22.07 zt：ⓘ を出さない・畳んだ所を見せる（押せる部品の中の説明 data-z6s・ボタンの（…）data-z6h・D6 の短い名前 data-z6b はそのまま） */
+html.z7u .z6-i,html.z7u .z7-i{display:none!important}
+html.z7u.z6 [data-z6f][data-z6f]:not([data-z6open]){display:revert!important}
+html.z7u.z7 [data-z7f][data-z7f]:not([data-z7open]){display:revert!important}
+/* 前の層の「2行でたたむ＋続きを読む」：全文を見せ、「続きを読む」を出さない */
+html.z7u [data-rdcl][data-rdcl]:not([data-z7ud]):not([data-z7ue]){display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;max-height:none!important}
+html.z7u [data-z7uh]{display:none!important}
+
+/* ───── ② 辞書：消した文・空になった箱・言い直した文 ───── */
+/* 消した塊・空の箱・一部・元の文：ほかの「見せる」決まり（zs・zt の畳みを見せる・2行でたたむを開く）より必ず強く（zuc の報告 17:2x） */
+html.z7u.z7u [data-z7ud][data-z7ud][data-z7ud][data-z7ud][data-z7ud],html.z7u.z7u [data-z7ue][data-z7ue][data-z7ue][data-z7ue][data-z7ue]{display:none!important}
+/* part／partRe の印（data-z7up）は、中に新しい文字が入っている（元の文字はエンジンの中に覚えている）＝隠さない（zub の報告 21時：20:20 の版で part の新しい文字が見えなかった） */
+html.z7u.z7u [data-z7uo][data-z7uo][data-z7uo][data-z7uo][data-z7uo]{display:none!important}
+html:not(.z7u) [data-z7ut]{display:none!important}
+
+/* ───── ④ AI商社マンの提案：ボタンに 💡 と数（文字は CSS で出す＝画面の文字の数えに入らない） ───── */
+html.z7u [data-z7utip]::after{content:"💡" attr(data-z7utip);display:inline-flex;align-items:center;margin-left:6px;padding:0 7px;border-radius:999px;background:#FFF4D6;color:#8A5A00;font:800 12px/20px inherit;vertical-align:1px}
+html.z7u .z7u-tips{margin:0 0 18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(242,108,11,.28);background:rgba(255,196,128,.12)}
+html.z7u .z7u-tips h3{margin:0 0 10px!important;font-size:15px!important}
+html.z7u .z7u-tips .z7u-tl{display:flex;flex-wrap:wrap;gap:8px}
+html.z7u .z7u-tips button{border:1px solid rgba(242,108,11,.35);background:#fff;border-radius:999px;padding:7px 14px;font:700 13.5px/1.4 inherit;color:#8A3B00;cursor:pointer;text-align:left;max-width:100%}
+html.z7u .z7u-tips button:hover{background:#FFF1E4}
+html.z7u .z7u-tips button:focus-visible{outline:2px solid #1F6FD1;outline-offset:2px}
+html:not(.z7u) .z7u-tips,html:not(.z7u) .z7u-help{display:none!important}
+
+/* ───── ⑤ ヘルプ：この画面の説明 ───── */
+html.z7u .z7u-help{margin:0 0 14px;padding:14px 16px;border-radius:14px;background:rgba(31,111,209,.05);border:1px solid rgba(31,111,209,.18)}
+html.z7u .z7u-help h3{margin:0 0 8px!important;font-size:15px!important}
+html.z7u .z7u-help dl{margin:0}
+html.z7u .z7u-help dt{font-weight:800;margin:8px 0 2px}
+html.z7u .z7u-help dd{margin:0;line-height:1.7}
+
+@media (prefers-color-scheme:dark){
+  html.z7u:not([data-theme=light]) .z7u-tips button{background:#2A2F38;color:#FFD6B0}
+}
+/* 開いた形にした details：▶／▼ の印を出さない（とじられない＝中身を隠さない） */
+html.z7u details[data-z7udo] > summary{list-style:none;cursor:default}
+html.z7u details[data-z7udo] > summary::-webkit-details-marker{display:none}
+html.z7u details[data-z7udo] > summary::marker{content:""}
+/* 管理「重要なお知らせ・対応が必要な項目」の行：1行で切らず全文（短くするのは辞書で）＝zue の頼み 6 */
+html.z7u .k-rows .k-row,html.z7u .k-rows .k-row *{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;-webkit-line-clamp:unset!important;max-height:none!important}
+/* 画面の下の注記（#ft）は ID の決まり（html.rd #ft{display:…!important}）があるので、消すときは ID つきで */
+html.z7u.z7u #ft[data-z7ud],html.z7u.z7u #ft [data-z7ud][data-z7ud]{display:none!important}
+/* スマホ（820px 以下）の「🧭 AI商社マンからの提案」のカード（22.03 v92 の .v92mfold「くわしく見る ▾」で中のボタン4つと題を隠す）を開いた形に。
+   「くわしく見る ▾／たたむ ▴」は出さない。辞書で消した行（data-z7ud）は消したまま（zua の rd_v107zua.css と同じ決まりをエンジンにも＝21時） */
+html.z7u .v88prop.v92mfold > .v88row:not([data-z7ud]):not([data-z7ue]){display:flex!important}
+html.z7u .v88prop.v92mfold .v88prop-t{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important}
+html.z7u .v88prop .v92mfb{display:none!important}

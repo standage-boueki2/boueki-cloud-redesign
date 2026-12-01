@@ -1,0 +1,37 @@
+/* 22.07 ai の見せ方（rd_v107ai.js と組）：No.709 残りの1行・見本の窓／No.714 AI確認中の札／No.725 終わったときの「見る」 */
+.v107ai-rem{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 2px;font-size:12.5px;line-height:1.55;color:var(--ink-2,#2a3b54)}
+.v107ai-rem b{font-weight:700;overflow-wrap:anywhere;min-width:0}
+.v107ai-rem .v107ai-demo{font-size:12px;min-height:30px;padding:4px 10px;white-space:nowrap}
+.v107ai-dk{margin:4px 0 10px}
+.v107ai-pre{margin:8px 0}
+.v107ai-adm{margin:8px 0 0;font-size:12.5px;line-height:1.6;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.v107ai-m[data-st="near"] .v96ai-mv b{color:#b45309}
+.v107ai-m[data-st="hit"] .v96ai-mv b{color:#b91c1c}
+.v107ai-dm{max-width:100%;overflow-wrap:anywhere}
+.v107ai-dm h3{margin:0 0 6px;font-size:16px}
+.v107ai-dm h4{margin:14px 0 4px;font-size:13.5px;line-height:1.5}
+.v107ai-dm .v107ai-dml{margin:8px 0 3px;font-size:12px;font-weight:700;color:var(--ink-3,#5a6b82)}
+.v107ai-dm .v107ai-dmnow{margin:6px 0;padding:6px 8px;border-radius:8px;background:var(--bg-2,#f4f6f9);font-size:12.5px;line-height:1.55}
+.v107ai-dm [data-v107smp]{border:1px dashed var(--line,#c9d2de);border-radius:10px;padding:22px 6px 6px;margin:0 0 4px;position:relative;max-width:100%;overflow:hidden}
+.v107ai-dm [data-v107smp]::before{content:"見本";position:absolute;top:4px;right:6px;font-size:10.5px;font-weight:700;color:#fff;background:#6b7a90;border-radius:6px;padding:1px 6px;z-index:1}
+html[lang="en"] .v107ai-dm [data-v107smp]::before{content:"Sample"}
+.v107ai-dm .v100ai-bar{position:static!important;margin:0!important;max-width:100%}
+.v107ai-dm .v100ai-pre{border:0;padding:4px 2px;margin:0}
+.v107ai-dm button[disabled]{opacity:.55;cursor:default}
+.v107ai-dm .v107ai-btns{margin-top:12px;display:flex;justify-content:flex-end}
+.v107ai-dm .v90g-q{margin:0}
+#v107aiChk{display:inline-flex;align-items:center;margin:0 6px 0 auto;font-size:12px;font-weight:700;white-space:nowrap;border-radius:999px;padding:2px 10px}
+#v107aiChk.v107ai-on{background:#fff4e5;color:#9a4a00;border:1px solid #f0b46a}
+#v107aiChk.v107ai-done{background:#e9f7ee;color:#17663a;border:1px solid #93d1a9}
+#aiThink.v107ai-done .atm{display:block!important}
+#aiThink .v107ai-go{margin-top:6px;font-size:12px;min-height:30px;padding:4px 10px}
+@media (max-width:600px){
+  .v107ai-rem{font-size:12px}
+  #v107aiChk{margin:4px 0 0;order:3}
+}
+@media (prefers-reduced-motion:no-preference){#v107aiChk.v107ai-on{animation:v107aiPulse 1.4s ease-in-out infinite}}
+@keyframes v107aiPulse{0%,100%{opacity:1}50%{opacity:.6}}
+.v107ai-chk2{display:flex;justify-content:flex-end;margin:4px 0 6px;font-size:12px;font-weight:700}
+.v107ai-chk2::before{content:"";flex:1}
+.v107ai-chk2.v107ai-on{color:#9a4a00}
+.v107ai-chk2.v107ai-done{color:#17663a}

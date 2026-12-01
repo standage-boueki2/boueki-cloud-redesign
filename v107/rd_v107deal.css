@@ -1,0 +1,19 @@
+/* 22.07 deal：建値の1行・送れない理由の箱・MOQ の注意 */
+.v107d-tn { margin: 6px 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2, #3a3a3a); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.v107d-tb { padding: 3px 10px; font-size: 12px; }
+.v107d-was { display: block; font-size: 11.5px; color: var(--ink-2, #555); }
+.v107d-gate { margin: 8px 0; padding: 10px 12px; border: 1px solid #e0a3a3; border-radius: 8px; background: #fff7f7; color: #222; }
+.v107d-gate > b { display: block; color: #b42318; margin-bottom: 6px; }
+.v107d-gl { margin: 0 0 6px 1.2em; padding: 0; }
+.v107d-gl > li { margin: 6px 0; line-height: 1.55; }
+.v107d-gt { font-weight: 700; }
+.v107d-gb { margin-left: 6px; padding: 3px 10px; font-size: 12px; }
+.v107d-gw { display: block; font-size: 12.5px; color: #444; }
+.v107d-gn { margin: 4px 0 0; font-size: 12px; color: #555; }
+.v107d-moq { margin: 4px 0; font-size: 12.5px; color: #9a3412; }
+.v107d-lic { display: block; margin-top: 3px; font-size: 12px; color: #1e6b3a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .v107d-gate { background: #2a1414; color: #eee; border-color: #7a3b3b; }
+  :root:not([data-theme="light"]) .v107d-gw, :root:not([data-theme="light"]) .v107d-gn { color: #ccc; }
+}
+@media (max-width: 600px) { .v107d-gb, .v107d-tb { display: inline-block; margin: 4px 0 0; } }

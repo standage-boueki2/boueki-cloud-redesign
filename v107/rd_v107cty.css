@@ -1,0 +1,66 @@
+/* 22.07 cty：販売先国の総評・理由の全文／推奨の1行／規制のまとめ表・国別レポート・印刷／輸入時の税の内訳（rd_v107cty.js） */
+/* おすすめのカードの理由：3行で切らない（No.692） */
+.k-tiles p.v107c-full[title]{display:block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:unset!important;overflow:visible!important;max-height:none!important}
+/* 推奨の1行・総評の1行 */
+.v107c-rn{display:block;margin-top:4px;font-size:11.5px;line-height:1.55;font-weight:700;color:#9A4A00}
+.v107c-sn{display:block;margin-top:6px;padding:6px 8px;border-radius:8px;background:#FFF4E8;font-size:12px;line-height:1.6;font-weight:700;color:#9A4A00}
+.v107c-cn{margin:0 0 8px;font-size:12px;line-height:1.55;font-weight:700;color:#9A4A00}
+.v107c-pt{display:inline}
+/* 規制のまとめ表 */
+.v107c-sum{margin-bottom:11px}
+.v107c-h3{margin:0 0 4px}
+.v107c-mu{display:block;color:var(--ink-3,#5B6B80);font-size:11.5px;line-height:1.6;margin-top:2px}
+.v107c-tw{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.v107c-st{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55}
+.v107c-st th,.v107c-st td{border:1px solid var(--line,#DDE5EE);padding:6px 7px;vertical-align:top;text-align:left}
+.v107c-st th{background:var(--surface-2,#F4F8FD);font-weight:800;white-space:nowrap}
+.v107c-st td b{font-weight:800}
+.v107c-pl{display:inline-block;margin:1px 2px 1px 0;padding:1px 7px;border-radius:999px;border:1px solid var(--line,#DDE5EE);font-size:11px;line-height:1.6;background:#fff}
+.v107c-pl.ok{border-color:#9AD3B0;background:#ECF8F0;color:#12643A}
+.v107c-pl.ng{border-color:#F3C08A;background:#FFF4E8;color:#8A4300}
+.v107c-pl.hi{border-color:#9DB9E6;background:#EEF4FD;color:#1F4F99}
+.v107c-act{margin-top:9px;gap:6px;flex-wrap:wrap}
+.v107c-rb{white-space:nowrap}
+/* 国別レポート */
+.v107c-rep h3{margin:0 0 4px}
+.v107c-rs{margin-top:12px}
+.v107c-rs h4{margin:0 0 4px;font-size:13.5px;font-weight:800}
+.v107c-rs ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.7}
+.v107c-ai{white-space:pre-wrap;font-size:12px;line-height:1.75;padding:8px 10px;border:1px solid var(--line,#DDE5EE);border-radius:8px;background:var(--surface-2,#F7FAFD)}
+/* 輸入時の税の内訳 */
+.v107c-tax{margin-top:8px;padding:8px 10px;border:1px solid var(--line,#DDE5EE);border-radius:8px;background:#fff}
+.v107c-th{margin:0 0 4px;font-weight:800;font-size:12.5px}
+
+.v107c-taxw{margin-top:8px}
+.v107c-x{margin-top:4px;font-size:11.5px;line-height:1.5;font-weight:700;color:#1F4F99}
+/* スマホ（390px）：まとめ表は1国ずつのカードに */
+@media (max-width:640px){
+  .v107c-st thead{display:none}
+  .v107c-st,.v107c-st tbody,.v107c-st tr,.v107c-st td{display:block;width:auto}
+  .v107c-st tr{border:1px solid var(--line,#DDE5EE);border-radius:10px;margin-bottom:8px;padding:4px 0;background:#fff}
+  .v107c-st td{border:0;border-bottom:1px dashed var(--line,#DDE5EE);padding:5px 9px;overflow-wrap:anywhere}
+  .v107c-st td:last-child{border-bottom:0}
+  .v107c-st td[data-v107l]::before{content:attr(data-v107l);display:block;font-size:10.5px;font-weight:800;color:var(--ink-3,#5B6B80)}
+  .v107c-tw{overflow-x:visible}
+}
+/* 印刷・PDF：まとめ表か国別レポートだけを刷る */
+#v107cPrint{display:none}
+@media print{
+  html.v107c-printing body>*:not(#v107cPrint){display:none!important}
+  html.v107c-printing #v107cPrint{display:block!important;padding:0 6mm;color:#000;background:#fff}
+  html.v107c-printing #v107cPrint .v107c-st thead{display:table-header-group}
+  html.v107c-printing #v107cPrint .v107c-st,html.v107c-printing #v107cPrint .v107c-st tbody{display:table;width:100%}
+  html.v107c-printing #v107cPrint .v107c-st tr{display:table-row;page-break-inside:avoid}
+  html.v107c-printing #v107cPrint .v107c-st td{display:table-cell}
+  html.v107c-printing #v107cPrint .v107c-st td::before{content:none}
+  html.v107c-printing #v107cPrint .v107c-rs{page-break-inside:avoid}
+}
+/* 22.07 cty 追記：税の内訳は番号を重ねない（行の頭に ①② を書く）・まとめ表の列の幅 */
+.v107c-tax ul.v107c-tl{margin:0;padding-left:4px;list-style:none;font-size:12px;line-height:1.7}
+@media (min-width:641px){
+  .v107c-st{min-width:980px}
+  .v107c-st td{min-width:84px}
+  .v107c-st td:nth-child(8){min-width:170px}
+  .v107c-st td:nth-child(9){min-width:110px}
+}
+@media print{html.v107c-printing #v107cPrint .v107c-st{min-width:0;font-size:10.5px}html.v107c-printing #v107cPrint .v107c-st td{min-width:0}}

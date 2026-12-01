@@ -1,0 +1,31 @@
+/* 22.07 zt の見た目。html.z7（この層が効いているとき）の下だけで効く（V107ZT.sw = false で z7 が外れて 22.06.1 に戻る） */
+
+/* ② D7（data-zskeep の長い注記）の2文目から：この層の ⓘ（.z7-i）で開く・とじる */
+html.z7 [data-z7f]:not([data-z7open]){display:none!important}
+html.z7 [data-z7open]{animation:z7In .18s ease-out}
+@keyframes z7In{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.z7 [data-z7open]{animation:none}}
+html:not(.z7) .z7-i{display:none!important}
+/* 22.06 zt の ⓘ と同じ形（html.z6 の決まりが効かないときのため最小限） */
+html.z7 .z7-i{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:22px;height:22px;margin:2px 0 2px 4px;padding:0 5px;border:1px solid rgba(31,111,209,.28);border-radius:999px;background:rgba(31,111,209,.06);color:var(--k-bl,#1F6FD1);font:700 11.5px/1 inherit;vertical-align:1px;cursor:pointer;max-width:max-content}
+html.z7 .z7-i .z6-il{display:none}
+html.z7 .z7-i.z6-on .z6-il{display:inline}
+html.z7 .z7-i:focus-visible{outline:2px solid var(--k-bl,#1F6FD1);outline-offset:2px}
+
+/* ③ 用語のやさしい説明：控えめな下線（細い点線）。押す・指を置くと説明の窓 */
+html.z7 .k7-term{border-bottom:1px dotted rgba(70,90,120,.7);cursor:help;text-decoration:none;color:inherit;background:none;padding:0}
+html.z7 .k7-term:hover{border-bottom-color:var(--k-bl,#1F6FD1);background:rgba(31,111,209,.06)}
+html.z7 .k7-term:focus-visible{outline:2px solid var(--k-bl,#1F6FD1);outline-offset:2px}
+html.z7 .k7-term.z7-rep{border-bottom:0}
+/* 今のアプリの用語の印（.k-term）も同じ控えめな下線に（「？」の丸は出さない）。同じ画面の2回目からは下線なし（押せば説明は出る）。切り替え V107ZT.opt.termCalm */
+html.z7.z7t .k-term{border-bottom:1px dotted rgba(70,90,120,.7)!important;background:none!important;padding:0!important}
+html.z7.z7t .k-term::after{content:none!important;display:none!important}
+html.z7.z7t .k-term.k-t2,html.z7.z7t .k-term.z7-rep{border-bottom:0!important}
+html.z7.z7t .k-term:hover{border-bottom-color:var(--k-bl,#1F6FD1)!important;background:rgba(31,111,209,.06)!important}
+#k7-tp{position:fixed;z-index:2147483000;box-sizing:border-box;padding:12px 14px;border-radius:12px;background:#fff;color:#1B2738;border:1px solid rgba(31,111,209,.25);box-shadow:0 8px 24px rgba(20,40,80,.18);font:400 13.5px/1.6 "Noto Sans JP",system-ui,sans-serif;max-width:calc(100vw - 24px)}
+#k7-tp b{display:block;margin:0 0 4px;font-weight:800;font-size:14px;color:var(--k-bl,#1F6FD1);overflow-wrap:anywhere}
+#k7-tp p{margin:0;overflow-wrap:anywhere}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) #k7-tp{background:#1E2633;color:#E8EEF7;border-color:rgba(120,160,230,.35)}}
+/* 12/1 15時：「？」の印は大森さんが認めた形（決め1 は取りやめ・opt.termCalm の既定 false）→ この層の印も今のアプリの印と同じ見た目（オレンジの点線＋？） */
+html.z7:not(.z7t) .k7-term{border-bottom:2px dotted #F08A1C;cursor:help;text-decoration:none;background:linear-gradient(transparent 60%,rgba(255,196,128,.32) 60%);border-radius:2px;padding:0 1px;color:inherit}
+html.z7:not(.z7t) .k7-term::after{content:"?";display:inline-grid;place-items:center;width:15px;height:15px;margin-left:2px;border-radius:50%;background:#F26C0B;color:#fff;font:900 10px/1 "Noto Sans JP",sans-serif;vertical-align:2px}

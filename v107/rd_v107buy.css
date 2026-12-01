@@ -1,0 +1,11 @@
+/* 22.07 buy：AIバイヤー開拓の欄を光らせる（「AI でバイヤー候補を探す」を押したとき）・次の一手の札 */
+.v107b-hit{outline:3px solid #F08C1E;outline-offset:4px;border-radius:12px;transition:outline-color .6s}
+#rdjny [data-jnynext][data-v107zero] .k-jny-nxl{background:#1F6FEB;color:#fff}
+/* No.723：同じ名前・品番の別の会社の商品／英文社名が別の会社のもの */
+.v107b-twin{margin:4px 0 0;font-size:12.5px;color:#8A4B00;font-weight:700;overflow-wrap:anywhere}
+.v107b-coen{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;padding:10px 14px;border:1.5px solid #F0B35C;border-left:5px solid #D97706;border-radius:12px;background:#FFF7EA;color:#5A3300;font-size:14px;line-height:1.55;box-sizing:border-box;max-width:100%}
+.v107b-coen .v107b-coent{margin:0;flex:1 1 320px;min-width:0;overflow-wrap:anywhere;font-weight:700}
+.v107b-coen .v107b-coenf{display:flex;gap:8px;flex:1 1 280px;min-width:0}
+.v107b-coen input{flex:1 1 auto;min-width:0}
+@media (max-width:600px){.v107b-coen .v107b-coenf{flex-direction:column}.v107b-coen .v107b-coenf .btn{width:100%}}
+.k-v90smp.v107b-off{display:none!important}
