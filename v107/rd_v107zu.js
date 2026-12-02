@@ -105,7 +105,7 @@
   /* ───── ② 辞書 ───── */
   // 触らない所：AI の答え・やりとりの本文・PI／CI／PL／営業資料の中身・入力欄・外国語の欄・data-noterm・表・現在地バー・今日の1手・図・押せる部品
   const SKIP = "script,style,template,textarea,input,select,option,button,a,svg,code,pre,iframe,table,[contenteditable=''],[contenteditable='true'],[data-noterm],"
-    + "#rdjny,.z6-one,.zs-fig,.zs-sum,[data-z6],.z7u-tips,.z7u-help,.z7u-winbar,[data-z7ush],.z7u-winhd,caption[data-z7uwcap],#k-tp,#k7-tp,"
+    + "#rdjny,.z6-one,.v107o-one,.zs-fig,.zs-sum,[data-z6],.z7u-tips,.z7u-help,.z7u-winbar,[data-z7ush],.z7u-winhd,caption[data-z7uwcap],#k-tp,#k7-tp,"
     + "[class*=chat],[class*=bubble],[class*=ai-ans],[class*=aians],.k-aiund,[role=log],[class*=msgbody],[class*=mbody],[class*=thread],[class*=dmsg],.msg,.k-tl,.k-cdmsgs,.growlog,"
     + "#dO,.doc,#dk3pv,#v1prev,#v33rqpv,.k-slide,.dk3,.k-dkprev,.v85dk-prev,.k-cover";
   const INTSEL = "button,a,input,select,textarea,summary,[role=button],[role=tab],[role=link],[role=checkbox],[data-onclick],[onclick]";
@@ -153,8 +153,8 @@
   const scrOk = (x, k) => !x.scr || x.scr === "*" || x.scr === k || (Array.isArray(x.scr) && x.scr.includes(k)) || (typeof x.scr === "string" && x.scr.endsWith("*") && k.indexOf(x.scr.slice(0, -1)) === 0);
   function noteApplied(x, k) {
     API.applied[x.id || "?"] = (API.applied[x.id || "?"] || 0) + 1;
-    if (x.tip && OPT.tips) { const t = API.tips[k] || (API.tips[k] = new Map()); t.set(x.id || x.tip, { tip: x.tip, ask: x.ask || x.tip, id: x.id }); }
-    if (x.help && OPT.help) { const h = API.helps[k] || (API.helps[k] = new Map()); h.set(x.id || x.help, { title: x.help, text: x.ja || x.part || "" }); }
+    if (x.tip && OPT.tips) { const t = API.tips[k] || (API.tips[k] = new Map()); t.set((x.g || "") + ":" + (x.id || x.tip), { tip: x.tip, ask: x.ask || x.tip, id: x.id }); }
+    if (x.help && OPT.help) { const h = API.helps[k] || (API.helps[k] = new Map()); h.set((x.g || "") + ":" + (x.id || x.help), { title: x.help, text: x.ja || x.part || "" }); }
   }
   // 押せる部品（▶ の見出し summary は除く・もう消した所の中は除く）・絵があるか
   const ctlIn = (el, withImg) => { for (const x of el.querySelectorAll(INTSEL + (withImg ? ",img,canvas,video,.zs-fig" : ""))) { if (x.tagName === "SUMMARY" || x.closest("[data-z7ud],[data-z7ue]")) continue; return true; } return false; };

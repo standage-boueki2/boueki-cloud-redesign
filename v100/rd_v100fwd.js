@@ -590,18 +590,19 @@
      値が同じ書き直しだけを、物流会社の画面のあいだ飛ばす（見た目・値は変わらない。違う値の書き込みは今までどおり。V100FWD_NOOP.on=false で止められる） */
   try {
     const NG = window.V100FWD_NOOP = window.V100FWD_NOOP || { on: true, n: 0 };
+    // 22.08（遅さの直し）：NG.all = true（logic_v2208perf.js が入れる）なら、荷主・管理者の画面でも同じく飛ばす
     const DTL = DOMTokenList.prototype, ad = DTL.add, rm = DTL.remove, tg = DTL.toggle;
     if (!DTL.__v100) {
       DTL.__v100 = 1;
-      DTL.add = function () { if (NG.on && fwdOn() && Array.prototype.every.call(arguments, (t) => this.contains(t))) { NG.n++; return; } return ad.apply(this, arguments); };
-      DTL.remove = function () { if (NG.on && fwdOn() && !Array.prototype.some.call(arguments, (t) => this.contains(t))) { NG.n++; return; } return rm.apply(this, arguments); };
-      DTL.toggle = function (t, f) { if (NG.on && fwdOn() && arguments.length > 1 && !!f === this.contains(t)) { NG.n++; return !!f; } return tg.apply(this, arguments); };
+      DTL.add = function () { if (NG.on && (NG.all || fwdOn()) && Array.prototype.every.call(arguments, (t) => this.contains(t))) { NG.n++; return; } return ad.apply(this, arguments); };
+      DTL.remove = function () { if (NG.on && (NG.all || fwdOn()) && !Array.prototype.some.call(arguments, (t) => this.contains(t))) { NG.n++; return; } return rm.apply(this, arguments); };
+      DTL.toggle = function (t, f) { if (NG.on && (NG.all || fwdOn()) && arguments.length > 1 && !!f === this.contains(t)) { NG.n++; return !!f; } return tg.apply(this, arguments); };
       const hd = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "hidden");
-      if (hd && hd.set && hd.get) Object.defineProperty(HTMLElement.prototype, "hidden", { configurable: true, enumerable: hd.enumerable, get: hd.get, set(v) { if (NG.on && fwdOn() && hd.get.call(this) === !!v) { NG.n++; return; } hd.set.call(this, v); } });
+      if (hd && hd.set && hd.get) Object.defineProperty(HTMLElement.prototype, "hidden", { configurable: true, enumerable: hd.enumerable, get: hd.get, set(v) { if (NG.on && (NG.all || fwdOn()) && hd.get.call(this) === !!v) { NG.n++; return; } hd.set.call(this, v); } });
       const sa = Element.prototype.setAttribute;
-      Element.prototype.setAttribute = function (n, v) { if (NG.on && fwdOn() && !/^(value|src|href|style)$/i.test(String(n)) && this.getAttribute(n) === String(v)) { NG.n++; return; } return sa.apply(this, arguments); };
+      Element.prototype.setAttribute = function (n, v) { if (NG.on && (NG.all || fwdOn()) && !/^(value|src|href|style)$/i.test(String(n)) && this.getAttribute(n) === String(v)) { NG.n++; return; } return sa.apply(this, arguments); };
       const td = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "title");
-      if (td && td.set && td.get) Object.defineProperty(HTMLElement.prototype, "title", { configurable: true, enumerable: td.enumerable, get: td.get, set(v) { if (NG.on && fwdOn() && td.get.call(this) === String(v == null ? "" : v)) { NG.n++; return; } td.set.call(this, v); } });
+      if (td && td.set && td.get) Object.defineProperty(HTMLElement.prototype, "title", { configurable: true, enumerable: td.enumerable, get: td.get, set(v) { if (NG.on && (NG.all || fwdOn()) && td.get.call(this) === String(v == null ? "" : v)) { NG.n++; return; } td.set.call(this, v); } });
     }
   } catch (e) { err("noop", e); }
 

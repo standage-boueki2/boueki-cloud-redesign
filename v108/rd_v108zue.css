@@ -1,0 +1,6 @@
+/* 22.08 zue：物流会社のステップの画面の「いまのステップ」の1行（rd_v108zue.js が出す） */
+#well > .v108zue-st { margin: 4px 0 12px; padding: 8px 12px; border-radius: var(--rd-r2, 12px); background: var(--rd-bl-soft, #EAF3FE); color: var(--rd-ink, #14233A); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+#well > .v108zue-st b { color: var(--rd-bl-deep, #0E3A75); }
+@media (max-width: 600px) { #well > .v108zue-st { font-size: 13px; padding: 6px 10px; } }
+/* 見積の明細の表（dl）：辞書で dt を消した行（荷主・仕出 → 仕向け・状況＝上のタイルと見出しと同じ）は、dd ごと隠す。V107ZU.sw=false・英語では dt の印が外れて戻る */
+html.z7u #dw dl.v99fdl2 > div.v99fdr:has(> dt[data-z7ud]) { display: none !important; }

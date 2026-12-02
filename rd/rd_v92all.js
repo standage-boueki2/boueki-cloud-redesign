@@ -1875,20 +1875,26 @@ try {
     //   前は「部品が入っているか」だけを見ていたので、荷主の「表示」（やさしい説明はアプリが隠す）と、物流会社・管理者の空の商品の切り替えが出ていた
     const shown = (k) => !k.hidden && getComputedStyle(k).display !== "none" && !(k.tagName === "SELECT" && !k.options.length);
     const on = {};
-    dd.querySelectorAll(".k-ddr").forEach((r) => { const h = r.previousElementSibling; const has = Array.from(r.children).some(shown); on[r.dataset.z] = has; r.style.display = has ? "" : "none"; if (h && h.tagName === "H4") h.style.display = has ? "" : "none"; });
+    // 22.08（遅さの直し）：前は行ごとに「読む→書く」を繰り返し、そのたびに見た目の計算をやり直していた。先に全部読んでから、変わる所だけ書く（結果は同じ）
+    const rows = Array.from(dd.querySelectorAll(".k-ddr")).map((r) => [r, Array.from(r.children).some(shown)]);
     const psw = document.getElementById("psw");
+    const pswOn = !!(psw && shown(psw));
+    const disp = (el, v) => { if (el && el.style.display !== v) el.style.display = v; };
+    rows.forEach(([r, has]) => { const h = r.previousElementSibling; on[r.dataset.z] = has; disp(r, has ? "" : "none"); if (h && h.tagName === "H4") disp(h, has ? "" : "none"); });
     const ha = dd.querySelector('[data-z="a"]'); const h4a = ha && ha.previousElementSibling;
-    if (h4a && h4a.tagName === "H4") { const t = psw && shown(psw) ? "表示している会社・商品（切り替え）" : "表示している会社"; if (h4a.textContent !== t) h4a.textContent = t; }
+    if (h4a && h4a.tagName === "H4") { const t = pswOn ? "表示している会社・商品（切り替え）" : "表示している会社"; if (h4a.textContent !== t) h4a.textContent = t; }
     const note = dd.querySelector(".k-ddnote");
     if (note) {
-      const parts = [on.a && psw && shown(psw) ? "会社・商品の切り替え" : "", on.b ? "新しい会社の商品の登録" : "", on.c ? "やさしい説明" : "", on.d ? "ログアウト" : ""].filter(Boolean);
+      const parts = [on.a && pswOn ? "会社・商品の切り替え" : "", on.b ? "新しい会社の商品の登録" : "", on.c ? "やさしい説明" : "", on.d ? "ログアウト" : ""].filter(Boolean);
       const t = parts.length ? `このボタンの中に、${parts.join("、")}があります。` : "";
       if (note.textContent !== t) note.textContent = t;
-      note.style.display = t ? "" : "none";
+      disp(note, t ? "" : "none");
     }
     const S = RD.G("SES") || {};
     const nm = S.t === "admin" ? "STANDAGE 管理者" : RD.coName() || "会社・商品";
-    co.innerHTML = `${I(S.t === "admin" ? "gear" : "bldg", 20)}<span>${esc(nm)}</span>${I("chev", 16)}`;
+    // 22.08：同じ中身なら書き直さない（1.5秒ごとと描き直しのたびに書き直し、見た目の計算と見張りの層を起こしていた）
+    const coH = `${I(S.t === "admin" ? "gear" : "bldg", 20)}<span>${esc(nm)}</span>${I("chev", 16)}`;
+    if (co.__v108h !== coH || co.innerHTML !== co.__v108o) { co.innerHTML = coH; co.__v108h = coH; co.__v108o = co.innerHTML; }
     const us = document.getElementById("uxsearch");
     if (us && !us.dataset.k) { us.dataset.k = "1"; const t = Array.from(us.childNodes).find((n) => n.nodeType === 3 && /検索/.test(n.textContent)); if (t) t.textContent = "案件・バイヤー・国名で検索"; }
   }
@@ -2910,9 +2916,11 @@ try {
   // 長いボタンの文言を短く（全文は乗せると出る・押した先は同じ）
   //   「〇〇」で進める → 進める ／ 末尾の（説明）は隠す（数字の入った（）は数字なので残す）
   function shortBtns(w) {
-    $$("button, [role=button], a.k-link", w).forEach((b) => {
-      if (b.dataset.kfull || b.closest(".k-dd") || b.classList.contains("k-q")) return;
-      if (!b.getClientRects().length) return; // たたんだ欄の中など、見えていないボタンは見えたときに（全文を見えている文字で取るため）
+    // 22.08（遅さの直し）：前はボタンごとに「見えているか（読む）→書き換え（書く）」を繰り返し、ボタンの数だけ見た目の計算をやり直していた。
+    //   先に、まだ短くしていないボタンのうち見えているものを全部読んでから書き換える（どのボタンをどう短くするかは同じ。見えていないボタンは見えたときに）
+    const todo = $$("button, [role=button], a.k-link", w).filter((b) => !(b.dataset.kfull || b.closest(".k-dd") || b.classList.contains("k-q")) && b.getClientRects().length);
+    todo.forEach((b) => {
+      if (b.dataset.kfull) return;
       const tn = Array.from(b.childNodes).filter((x) => x.nodeType === 3 && x.nodeValue.trim());
       if (tn.length !== 1 || b.querySelector("span:not(.k-paren):not([aria-hidden]), b, small, strong")) { b.dataset.kfull = ""; return; } // 飾りの絵文字（aria-hidden）はよい
       const cl = b.cloneNode(true); cl.querySelectorAll("[aria-hidden], svg").forEach((x) => x.remove());
@@ -2973,8 +2981,9 @@ try {
     let s = $(".rd-bdg", b);
     if (!n) { if (s) s.remove(); return; }
     if (!s) { s = document.createElement("span"); s.className = "rd-bdg"; b.appendChild(s); }
+    if (s.dataset.v92 === "1") return; // 22.08：範囲の数は v92goal が受け持つ（取り合いをやめる）
     if (s.textContent !== String(n)) s.textContent = String(n);
-    s.title = "要対応（相手の返信に、まだ返していない案件）";
+    if (!s.title) s.title = "要対応（相手の返信に、まだ返していない案件）";
   }
 
   /* ───────── いまどこ（押せるパンくず）・次は ───────── */
@@ -6109,10 +6118,11 @@ try {
     let changed = false;
     $$(".k-ddr", dd).forEach((r) => {
       if (r.style.display !== "none") return;
-      // 隠したままでは中の部品が「見えていない」と数えられる → いちど出してから、中の部品そのものを確かめる
-      r.style.display = "";
+      // 22.08（遅さの直し）：前は隠した行をいちど出して（書く）確かめ（読む）、また隠していた＝0.9秒ごとに見た目の計算のやり直し。
+      //   shown は子の getComputedStyle の display を見るので、親が隠れていても値は同じ＝出さずに確かめる
       const has = Array.from(r.children).some(shown);
-      if (!has) { r.style.display = "none"; return; }
+      if (!has) return;
+      r.style.display = "";
       const h = r.previousElementSibling;
       if (h && h.tagName === "H4") h.style.display = "";
       changed = true;

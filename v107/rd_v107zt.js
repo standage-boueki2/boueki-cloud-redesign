@@ -252,7 +252,7 @@
   /* ───── ③ 用語のやさしい説明 ───── */
   function lang() { try { const s = D.getElementById("lang"); const v = (s && s.value) || (typeof I18N !== "undefined" && I18N && I18N.lang) || "ja"; return /^en/.test(v) ? "en" : /^zh/.test(v) ? "zh" : /^es/.test(v) ? "es" : "ja"; } catch (e) { return "ja"; } } // eslint-disable-line no-undef
   const isAdm = () => { const S = ses(); return !!(S && S.t === "admin"); };
-  const TSKIP = "script,style,textarea,input,select,option,button,a,code,pre,abbr,svg,summary,label,h1,iframe,[contenteditable=''],[contenteditable='true'],.k-term,.tm,.v54term,.k7-term,[role=button],[role=tab],[data-onclick],[data-kact],.k-tag,.bb,[lang]:not([lang^=ja]),#k-tp,#k7-tp,[data-z6],.z6-one,.zs-sum,.zs-fig,#rdjny,[data-noterm],"
+  const TSKIP = "[role=status],script,style,textarea,input,select,option,button,a,code,pre,abbr,svg,summary,label,h1,iframe,[contenteditable=''],[contenteditable='true'],.k-term,.tm,.v54term,.k7-term,[role=button],[role=tab],[data-onclick],[data-kact],.k-tag,.bb,[lang]:not([lang^=ja]),#k-tp,#k7-tp,[data-z6],.z6-one,.zs-sum,.zs-fig,#rdjny,[data-noterm],"
     + "#dO,.doc,#dk3pv,#v1prev,#v33rqpv,.k-slide,.dk3,.k-dkprev,.v85dk-prev,.k-cover,[class*=chat],[class*=bubble],[class*=ai-ans],[class*=aians],.k-aiund,[role=log],[class*=msgbody],[class*=mbody],[class*=thread],[class*=dmsg],.msg,.growlog";
   const ESC = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
   const KANA = /[぀-ヿ]/;
