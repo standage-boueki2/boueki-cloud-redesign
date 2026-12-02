@@ -35,7 +35,7 @@
     { id: "d01", re: "^STEP 07 の項目 \\d+＝", to: "" },
     { id: "d02", re: "^HS コード・仕向国・輸送・建値・支払と商品の印から、要る船積書類を判断しました", to: "", help: "書類の一覧は、HS コード・仕向国・輸送・建値・支払と商品の印から判断している（判断の表の日付つき）。要確認のものは輸入者・物流会社・発行機関に確かめる。" },
     { id: "d03", re: "^仕向国：.+（案件の国）", to: "" },
-    { id: "d04", re: "^品名・成分・HS から AI商社マンが推定しました。", to: "AI の推定です。違えば切り替えてください。" },
+    { id: "d04", re: "^品名・成分・HS から AI商社マンが推定しました。", to: "", help: "商品の印は、品名・成分・HS から AI商社マンが推定したもの。違うときは「商品の印を直す」で切り替える（木製の梱包・危険物・サンプル・中国製の部材・輸出用の処方は自分で入れる）。" },
     // まとまりの前置き（①〜④・販売前の手続き）
     { id: "d05", sel: "#v85doc .v85doc-g > p.v85doc-from", act: "drop", tip: "販売・出荷の前に要る登録・届出を、早めに始める段取りを確かめますか？", ask: "{国}向けの{商品}で、販売・出荷の前に要る登録・届出と、それぞれにかかる日数を短く教えて。" },
     // 書類の英語の名前・「販売前の手続き」の札（まとまりの見出しと同じ）
@@ -107,6 +107,35 @@
     { id: "d28", ja: "AI に接続すると、AI商社マンが漏れの候補も確かめます（候補は人が確かめてから一覧に入れます）。", to: "" },
   ]);
 
+  /* ───── 第2段（12/2・大森さん「もう1段減らす」）：めったに直さない欄は窓へ（win）・出どころはヘルプへ（src）・長い表は Must Have の列だけ（cols） ───── */
+  add(DOC, [
+    // 窓へ：商品の印（チェック欄 22）・書類ごとの「不要にする」（理由の選択と確定のボタン）・書類を足す・判断の前提の欄・EPA の一覧・国の注意・この案件で使う書類の一覧（上と同じ）
+    { id: "w01", sel: "#v85doc details.v85doc-flags > .v85doc-fl", act: "win", label: "商品の印を直す" },
+    { id: "w02", sel: "#v85doc .v85doc-more > .v85doc-rb", act: "win", label: "不要にする" },
+    { id: "w03", sel: "#v85doc details.v85doc-add", act: "win", label: "書類を足す" },
+    { id: "w04", sel: "#v85doc .v85doc-prem", act: "win", label: "前提を直す", now: "value" },
+    { id: "w05", sel: "#v85doc details.v85doc-epa", act: "win", label: "EPA を見る", now: "V107ZUD.epaNow" },
+    { id: "w06", sel: "#v85doc details.v85doc-cn", act: "win", label: "国の注意を見る", now: "V107ZUD.cnNow" },
+    { id: "w07", sel: "#sec-3 > div:not(.z7u-winbar)", act: "win", label: "一覧を見る" },
+    // 書類の行は「名前・必須／条件つき・状態・期限・下書きのボタン」だけ（大森さんの例）：条件の行・作る人は AI商社マンの提案へ
+    { id: "x06", sel: "#v85doc .v85doc-row[data-v85k] > .v85doc-rw", act: "drop", tip: "条件つきの書類が、この出荷で要るかを確かめますか？", ask: "{国}向けの{商品}の船積書類のうち、条件つき・確かめることの書類が、この出荷で要るかを、条件ごとに短く教えて。" },
+    { id: "x07", sel: "#v85doc .v85doc-row[data-v85k] > .v85doc-ri > span:first-child", act: "drop", tip: "書類ごとに、だれに頼むか（作る人）を確かめますか？", ask: "{国}向けの{商品}の船積書類を、作る人（自社・輸入者・商工会議所・通関業者・物流会社など）ごとに分けて短く教えて。" },
+    // ヘルプへ：書類ごとの出どころのリンク（先に済ませておくこと・「ほかの出どころ」も）
+    { id: "x01", sel: "#v85doc .v85doc-ri > span:has(> a), #v85doc .v85doc-more > .v85doc-ri:has(a)", act: "src" },
+  ]);
+  add([DOC, SHIP], [
+    // AI見積の履歴：仕向・見積合計・状況・開く（見出しの無い列）だけ。依頼日・依頼No は「全部の列を見る」
+    { id: "x02", sel: "#fwdhist table", act: "cols", keep: ["仕向", "見積合計", "状況", { re: "^$" }] },
+  ]);
+  // 出荷の「この手続きでやっていること」は窓にしない（AI商社マンの発言の「受注内容 → 下の手続きパネルに表示中」〔shipArtJump〕が中の stepart0 へ移るため。窓の中だと移れない）
+  add(DOC, [
+    // 見積書の上の Seller の住所の警告：下の「送れない理由」の箱と同じ（ボタン「会社名・住所を入れる」「帳票の会社設定で入れる」は残す）
+    { id: "x03", sel: "#dO > .v54sell > span", act: "drop" },
+    // 先に済ませておくことの名前の説明のかっこ
+    { id: "x04", part: "（日EU・日英の自己申告で輸出者参照番号に使う）", to: "" },
+    { id: "x05", part: "（2年ごとに更新）", to: "" },
+  ]);
+
   /* ───── 出荷を進める（ops:ship） ───── */
   add(SHIP, [
     { id: "s01", part: "手続きの流れを試せます。実際の相手が決まったら、受注内容の「お相手」を書き換えるか、「＋ 新しい案件」から始めてください。", to: "" },
@@ -136,6 +165,42 @@
     { id: "o07", ja: "「＋ 受注を登録」で下書きにできます", to: "" },
     { id: "o08", re: "^受注は、発注書を取り込むと自動で一覧に入ります。", to: "", help: "受注は、発注書を取り込むと一覧に入る。出荷の案件からは「＋ 受注を登録（案件から下書き）」で下書きを入れられる。PI・CI の下書きは「書類をつくる」で作る。" },
   ]);
+
+  /* ───── 窓のいまの値の1行（エンジンの now に渡す関数・80字まで） ───── */
+  const Z = (window.V107ZUD = window.V107ZUD || {});
+  const nz = (x) => String((x && x.textContent) || "").replace(/\s+/g, " ").trim();
+  // EPA：協定の名前だけを1行に（無ければ「EPA はありません」などの1文）
+  Z.epaNow = function (el) {
+    try {
+      const L = Array.from(el.querySelectorAll("li > b")).map(nz).filter(Boolean);
+      if (L.length) return "使える EPA：" + L.join("・");
+      const p = Array.from(el.querySelectorAll("p")).map(nz).find((t) => t && !/^出どころ/.test(t));
+      return p ? p.split("。")[0] + "。" : "";
+    } catch (e) { return ""; }
+  };
+  // 国の注意：関税（または禁止）にふれた1文だけ
+  Z.cnNow = function (el) {
+    try {
+      const t = Array.from(el.querySelectorAll("p")).map(nz).filter((x) => x && !/^出どころ/.test(x)).join(" ");
+      const S = t.split("。").map((x) => x.trim()).filter(Boolean);
+      const hit = S.find((x) => /関税/.test(x) && /かかる|無い|課税/.test(x)) || S.find((x) => /禁止/.test(x)) || S[0] || "";
+      return hit ? hit + "。" : "";
+    } catch (e) { return ""; }
+  };
+
+  // 見積書（PI）を窓にする案（決め D-PI・既定では使わない）のいまの値の1行：番号・合計・建値
+  Z.piNow = function (el) {
+    try {
+      // .dl は「見出しの span・値の span」が交互（No.・Date・Seller・Buyer／Payment・Delivery・Validity）
+      const val = (lab) => { for (const sp of el.querySelectorAll(".dl > span")) { if (nz(sp) === lab && sp.nextElementSibling) return nz(sp.nextElementSibling); } return ""; };
+      const rows = Array.from(el.querySelectorAll("table tr")); const last = rows[rows.length - 1];
+      const tot = last && /Total/.test(nz(last)) ? nz(last.lastElementChild) : "";
+      const dl = val("Delivery").replace(/\s*\(Incoterms.*$/, "");
+      return [val("No."), tot && "合計 " + tot, dl].filter(Boolean).join("・");
+    } catch (e) { return ""; }
+  };
+  // 決め D-PI を試すとき（読み込む前に window.V107ZUD_PIWIN = true）
+  if (window.V107ZUD_PIWIN) add(DOC, [{ id: "w08", sel: "#dO > .doc", act: "win", label: "見積書を見る", now: "V107ZUD.piNow" }]);
 
   /* ───── 用語の「？」に足す（日本語の画面だけ） ───── */
   T.push(

@@ -23,3 +23,7 @@ html.z7u .ph .ux32more[open]>.rw{position:static!important;flex-direction:row!im
 /* 開いたままの「その他の操作」の見出しの「▴」（押すと畳む印）を出さず、押しても畳まない（畳む記号は一切なくす） */
 html.z7u details.ux211more[open]>summary::after{content:none!important}
 html.z7u details.ux211more[open]>summary{pointer-events:none;cursor:default}
+/* 第2段（12/2）：AI商社マンに相談の「6つの分野」（details.growcat）は、エンジンが開いたままにするが、見出しの右の「^」（g2chev＝畳む印）が残っていた。
+   エンジンが効いているときは「^」を出さず、見出しを押しても畳まない（中の「次の一手」のボタンは今までどおり） */
+html.z7u details.growcat[open]>summary .g2chev{display:none!important}
+html.z7u details.growcat[open]>summary{pointer-events:none;cursor:default}

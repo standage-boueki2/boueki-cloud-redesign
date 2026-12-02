@@ -22,18 +22,18 @@
     // 情報の入力状況：項目の名前・状態・「入力する」は残し、説明の小さな字を消す
     { id: "k06", part: "資料の基本情報", to: "" },
     { id: "k07", part: "あると、より魅力が伝わる", to: "" },
-    { id: "k08", part: "「AI商社マンと埋める」で担当者名・メール（name@会社.com の形）・電話を入力", to: "担当者名・メール・電話" },
-    { id: "k09", part: "「ロゴ・写真」でロゴをアップロード（透過PNG推奨）", to: "" },
-    { id: "k10", part: "「AI商社マンと埋める」→ 設立・所在地・事業内容（公式サイトから自動で集められます）", to: "" },
-    { id: "k11", part: "「AI商社マンと埋める」→ 沿革（1行に「西暦：出来事」）。公式サイトの沿革ページから自動で集められます", to: "" },
-    { id: "k12", part: "「AI商社マンと埋める」→ 理念・ミッション", to: "" },
-    { id: "k13", part: "「ロゴ・写真」で高解像度の写真を3枚以上（うち1枚以上は商品そのものの写真。汎用のイメージ素材だけでは満たしません）。", to: "" },
-    { id: "k14", part: "代表者の言葉があると「想い」のページが強くなります", to: "", tip: "代表メッセージの下書きを作りますか？", ask: "{会社}の代表メッセージ（海外のバイヤー向け・3〜4文）の下書きを作って" },
-    { id: "k15", part: "比較表のページになります（1行に「比較項目：一般的な製品｜自社」）", to: "", tip: "競合との違い（比較表）を一緒に作りますか？", ask: "{商品}と一般的な製品の違いを「比較項目：一般的な製品｜自社」の形で5行作って" },
-    { id: "k16", part: "「ターゲット顧客と販路」のページになります", to: "", tip: "想定する顧客と販路を一緒に決めますか？", ask: "{商品}を{国}で売るとき、想定する顧客と販路の案を出して" },
-    { id: "k17", part: "公式サイトから沿革・理念・写真を自動で集められます", to: "" },
-    { id: "k18", part: "数字の実績は「実績」のページになります", to: "" },
-    { id: "k19", part: "会社の写真があると「会社概要」「想い」のページが写真つきになります", to: "" },
+    { id: "k08", btn: true, part: "「AI商社マンと埋める」で担当者名・メール（name@会社.com の形）・電話を入力", to: "担当者名・メール・電話" },
+    { id: "k09", btn: true, part: "「ロゴ・写真」でロゴをアップロード（透過PNG推奨）", to: "" },
+    { id: "k10", btn: true, part: "「AI商社マンと埋める」→ 設立・所在地・事業内容（公式サイトから自動で集められます）", to: "" },
+    { id: "k11", btn: true, part: "「AI商社マンと埋める」→ 沿革（1行に「西暦：出来事」）。公式サイトの沿革ページから自動で集められます", to: "" },
+    { id: "k12", btn: true, part: "「AI商社マンと埋める」→ 理念・ミッション", to: "" },
+    { id: "k13", btn: true, part: "「ロゴ・写真」で高解像度の写真を3枚以上（うち1枚以上は商品そのものの写真。汎用のイメージ素材だけでは満たしません）。", to: "" },
+    { id: "k14", btn: true, part: "代表者の言葉があると「想い」のページが強くなります", to: "", tip: "代表メッセージの下書きを作りますか？", ask: "{会社}の代表メッセージ（海外のバイヤー向け・3〜4文）の下書きを作って" },
+    { id: "k15", btn: true, part: "比較表のページになります（1行に「比較項目：一般的な製品｜自社」）", to: "", tip: "競合との違い（比較表）を一緒に作りますか？", ask: "{商品}と一般的な製品の違いを「比較項目：一般的な製品｜自社」の形で5行作って" },
+    { id: "k16", btn: true, part: "「ターゲット顧客と販路」のページになります", to: "", tip: "想定する顧客と販路を一緒に決めますか？", ask: "{商品}を{国}で売るとき、想定する顧客と販路の案を出して" },
+    { id: "k17", btn: true, part: "公式サイトから沿革・理念・写真を自動で集められます", to: "" },
+    { id: "k18", btn: true, part: "数字の実績は「実績」のページになります", to: "" },
+    { id: "k19", btn: true, part: "会社の写真があると「会社概要」「想い」のページが写真つきになります", to: "" },
     { id: "k20", ja: "不足している情報をかんたんに補完", to: "足りない情報を埋める" },
     // より良い資料にするためのポイント（Nice to Have）→ AI商社マンの提案へ。見出しも消す（箱ごと消える）
     { id: "k21", ja: "より良い資料にするためのポイント", to: "" },
@@ -73,7 +73,7 @@
     { id: "k58", ja: "✓ 確認済み：資料に入ります", to: "✓ 資料に入ります" },
     { id: "k59", part: "（空欄つき・社内確認用）", to: "" },
     { id: "k60", part: "この資料を使ってバイヤーへ提案", to: "" },
-    { id: "k61", part: "営業資料に載せる情報", to: "" },
+    { id: "k61", btn: true, part: "営業資料に載せる情報", to: "" },
     { id: "k45", re: "^まだありません（このままなら表紙はロゴなし。.*$", to: "まだありません（表紙はロゴなし）" },
     // 見せ方（デザイン）
     { id: "k46", re: "^「[^」]+」の海外バイヤー向けの型で作ります", to: "", tip: "相手の国のバイヤーに合わせた資料の見せ方を聞きますか？", ask: "{国}のバイヤーは営業資料のどこを見る？{商品}の資料で前に出すべき点は？" },
@@ -146,7 +146,7 @@
   /* ───── 商談・バイヤー（deal） ───── */
   add("deal", [
     { id: "e01", re: "^商談の状況（下のバイヤー一覧の札と同じ数え方・失注を除く）$", to: "商談の状況（失注を除く）" },
-    { id: "e02", re: "^次のアクション商談を記録して、商談の進み具合を更新しましょう！.*$", to: "次のアクション：商談を記録して、進み具合を更新してください" },
+    { id: "e02", re: "^次のアクション商談を記録して、商談の進み具合を更新しましょう！.*$", to: "次のアクション：商談を記録する" },
   ]);
 
   /* ───── STEP06 案件の詳細（見積・契約）（dash:case） ───── */
@@ -156,10 +156,108 @@
     { id: "f02", ja: "まだありません（タスクの窓の「つなぐもの」で）", to: "まだありません" },
     { id: "f03", re: "^(.+への輸出に要る書類)（販売先国の調べ）$", to: "$1" },
     { id: "f04", re: "^(.*この車両は、年式から見て条件に合う見込みです（初度登録の年で確かめてください）。).+$", to: "$1", help: "中古車の年式の条件は初度登録の年で数えるため、年が替わると1年進みます。船積み・到着が年をまたぐときは、その時点でも条件に合うかを輸入者・KRA の最新の案内で確かめてください。" },
-    { id: "f07", part: "↓ 押すと「AI商社マンに相談」の画面に移って答えます（案件へは、左の「案件」で戻れます）", to: "" },  // 入力欄と同じ塊の中のときは re が当たらないので part
+    { id: "f07", btn: true, part: "↓ 押すと「AI商社マンに相談」の画面に移って答えます（案件へは、左の「案件」で戻れます）", to: "" },  // 入力欄と同じ塊の中のときは re が当たらないので part
     { id: "f05", re: "^↓ 押すと「AI商社マンに相談」の画面に移って答えます", to: "", help: "「この案件をAIに聞く」のボタンを押すと、「AI商社マンに相談」の画面に移って答えます（案件へは左の「案件」で戻れます）。" },
   ]);
 
   // 用語（「？」で意味を出す）
   T.push({ term: "会社の公開情報", ja: "会社名・URL・国・業種など、公開されている会社の情報。担当者個人の情報は含まない。" });
+
+  /* ───── 第2段（12/2 大森さん「もう1段減らす」・ENGINE.md の 12.）：win（めったに直さない入力欄を窓へ）・cols（表は Must Have の列だけ）・src（出どころをヘルプへ） ───── */
+  const W = window;
+  const txt = (e) => String((e && (e.innerText || e.textContent)) || "").replace(/\s+/g, " ").trim();
+  // いまの値の1行（win の now に名前で渡す関数・要素を受け取って文字を返す）
+  W.zucNowPhoto = function (el) {
+    const t = txt(el); const n = (t.match(/✓ 納品品質/g) || []).length;
+    const logo = /表紙に入ります/.test(t) ? "ロゴあり" : "ロゴなし"; const m = t.match(/自動抽出（(#[0-9A-Fa-f]{3,8})）/);
+    return `写真 ${n}枚・${logo}` + (m ? `・色 ${m[1]}` : "");
+  };
+  W.zucNowPhUse = function (el) { const m = txt(el).match(/資料に入る写真：\d+枚/); return m ? m[0] : "資料に入る写真：0枚"; };
+  W.zucNowLook = function (el) {
+    const ty = txt(el.querySelector(".v85dk-h")).replace(/^AI商社マンの判断\s*/, "");
+    const r = el.querySelector("input[type=radio]:checked"); const lb = r ? r.closest("label") : null;
+    const look = lb ? txt(lb.querySelector("b, strong") || lb).split(/[\s（(]/)[0] : "";
+    return (ty ? `型：${ty}（AI商社マンの判断）` : "型：AI商社マンにまかせる") + (look ? `・見た目：${look}` : "");
+  };
+  W.zucNowNg = function (el) {
+    const L = el.querySelector(".v99dk-nglist"); const t = txt(L);
+    if (!t || /まだありません|指示はありません/.test(t)) return "載せない言葉：なし";
+    const n = L.querySelectorAll("li, .chip, .v99dk-ngi, button").length;
+    return "載せない言葉：" + (n ? n + "件" : t.slice(0, 40));
+  };
+  W.zucNowSig = function (el) {
+    const pre = el.querySelector("pre"); const ws = txt(el.querySelector("summary")).match(/未登録：.+$/); const w = ws ? { innerText: ws[0] } : el.querySelector(".v79w");
+    const lines = String((pre && pre.textContent) || "").split("\n").map((s) => s.trim()).filter((s) => s && !/^【/.test(s)).slice(0, 2);
+    return "署名：" + (lines.length ? lines.join("・") : "未登録") + (w ? `（${txt(w)}）` : "");
+  };
+  W.zucNowSup = function (el) { const m = txt(el.querySelector("summary")).match(/(\d+)件/); return "送らない一覧：" + (m ? m[1] : "0") + "件"; };
+  W.zucNowSort = function (el) {
+    const bs = [...el.querySelectorAll("button, [role=button]")].filter((b) => !/絞り込み/.test(txt(b)));
+    const b = bs.find((x) => x.getAttribute("aria-pressed") === "true" || x.getAttribute("aria-selected") === "true" || /(^|\s)(on|act|active|sel|cur|is-on)(\s|$)/.test(String(x.className || "")));
+    return "並び：" + (b ? txt(b) : "最終活動の新しい順");
+  };
+  W.zucNowRuns = function (el) { const bs = [...el.querySelectorAll("button, [role=button]")].map(txt).filter((t) => /\d/.test(t)); return bs.length ? "最新のリスト：" + bs[bs.length - 1] + (bs.length > 1 ? `（前のリスト ${bs.length - 1}つ）` : "") : "前のリスト：なし"; };
+  W.zucNowChip = function (el) {
+    const bs = [...el.querySelectorAll("button, [role=button]")];
+    const b = bs.find((x) => x.getAttribute("aria-pressed") === "true" || x.getAttribute("aria-selected") === "true" || /(^|\s)(on|act|active|sel|cur|is-on)(\s|$)/.test(String(x.className || ""))) || bs[0];
+    return "表示：" + (b ? txt(b) : "すべて");
+  };
+  W.zucNowGate = function (el) { const m = txt(el).match(/必須\s*(\d+)\s*\/\s*(\d+)/); const a = txt(el).match(/全項目\s*(\d+)\s*\/\s*(\d+)/); return (m ? `必須 ${m[1]}／${m[2]}` : "") + (a ? `・全項目 ${a[1]}／${a[2]}` : ""); };
+  W.zucNowBase = function (el) {
+    const t = txt(el.querySelector("#v92basest")); const n = (txt(el.querySelector("#staffbox")).match(/🗣/g) || []).length;
+    return (t || "拠点を選ぶ") + (n ? `（担当 ${n}名）` : "");
+  };
+  W.zucNowFlt = function (el) {
+    const on = [];
+    el.querySelectorAll("select").forEach((s) => { if (s.selectedIndex > 0 && s.options[s.selectedIndex]) on.push(txt(s.options[s.selectedIndex])); });
+    el.querySelectorAll("input[type=checkbox]:checked").forEach((c) => { const l = c.closest("label"); if (l) on.push(txt(l)); });
+    return "絞り込み：" + (on.length ? on.join("・").slice(0, 60) : "なし");
+  };
+  add("deck", [
+    { id: "w01", sel: "#well #sec-1", act: "win", label: "写真・ロゴを直す", now: "zucNowPhoto" },
+    { id: "w02", sel: "#well #sec-2", act: "win", label: "写真の使い方を直す", now: "zucNowPhUse" },
+    { id: "w03", sel: "#well #sec-3", act: "win", label: "見せ方を直す", now: "zucNowLook" },
+    { id: "w04", sel: "#well #v99dkng", act: "win", label: "載せない言葉を直す", now: "zucNowNg" },
+    // これまでの「納品レベルチェック」（上の「情報の入力状況」と同じ項目・同じ「入力する」）は窓へ。このページの内容のボタンは、その場の行へ動く
+    { id: "w09", sel: "#well details.rd-old #sec-0", act: "win", label: "納品レベルチェックを見る", now: "zucNowGate" },
+    // 言語のボタン 11個の中の同じ2行（上に1行で「⚠ AI につながっていない」「下書きは下のボタンで作れます」がある）
+    { id: "k70", part: "・📝 下書き（空欄つき）", btn: true, to: "" },
+    { id: "k72", part: "入力済み", to: "済み" },
+    { id: "k76", part: "国を選ぶと、「市場別の輸入要件」はその国だけになります（ほかの展開先は相手に見えません）", to: "" },
+    { id: "k73", part: "（訳をそろえる）", btn: true, to: "" },
+    { id: "k74", part: "関連する画面：", to: "" },
+    { id: "k75", part: "いま作れる：下書き", to: "" },
+    { id: "k71", part: "⚠ AI未接続：日本語のまま", btn: true, to: "" },
+  ]);
+  add("db", [
+    // AI のリスト：選ぶ欄・見込み・相手・合う理由・根拠（No.692 で全文にした所＝UAT の「理由が見えない」の指摘があるので画面に残す）・状態と次の一手・文面を作る。公開の窓口だけ「全部の列を見る」の窓へ（12/2 09:1x 決め）
+    { id: "c01", sel: "#well table.v71tb", act: "cols", keep: [{ re: "^$" }, "見込み", "相手", "合う理由・根拠", "状態・次の一手"] },
+    { id: "c02", sel: "#well #bmThreadsCard table", act: "cols", keep: [{ re: "^$" }, "相手", "交渉ステータス"] },
+    { id: "w05", sel: "#well details#v79sig", act: "win", label: "署名を直す", now: "zucNowSig" },
+    { id: "w06", sel: "#well details.v79sup", act: "win", label: "送らない一覧を直す", now: "zucNowSup" },
+    { id: "s01", sel: "#well p.v71src", act: "src" },
+    // 現地のSTANDAGEネットワークの拠点の選び・担当者・「この拠点に依頼する」は窓へ（地図は画面に残す）
+    { id: "w10", sel: "#well #bnnet .v41staff", act: "win", label: "拠点と担当者を見る", now: "zucNowBase" },
+    // やり取り中の Buyer の状態の絞り込み（札 8つ）は窓へ
+    { id: "w12", sel: "#well #bmThreadsCard #bmStF", act: "win", label: "状態で絞り込む", now: "zucNowChip" },
+    { id: "b27x", sel: "#well details.v79law > ul", act: "drop", help: "送る前の決まり：日本（特定電子メール法）・米国（CAN-SPAM 法）・EU（GDPR など）に合わせて、文面に配信停止の案内、署名に会社の名前と住所を入れ、配信停止の返事は送らない一覧へ、同じ会社への初回は90日に1回にしています。" },
+  ]);
+  add("deal", [
+    { id: "c03", sel: "#well table.b30tbl", act: "cols", keep: [{ re: "^$" }, "バイヤー", "次の行動", "国", "ステータス"] },
+    { id: "w07", sel: "#well #b30wrap > .b30bar", act: "win", label: "並べ替えを直す", now: "zucNowSort" },
+    { id: "w08", sel: "#well #v37flt", act: "win", label: "絞り込みを直す", now: "zucNowFlt" },
+    { id: "e10", part: "相手ごとのステータス・受注確度・活動の記録", btn: true, to: "" },
+    { id: "w13", sel: "#well #b30wrap > .b30sum", act: "win", label: "状態で絞り込む", now: "zucNowChip" },
+    { id: "e12", part: "表示中の会社・商品：", to: "" },
+    { id: "e13", part: "関連する画面：", to: "" },
+    { id: "e11", part: "商談ごとの記録・承認・コメント", btn: true, to: "" },
+  ]);
+  // 「このページの内容」のボタンが窓へ移した区画を指すときは、その場の「〇〇を直す」の行へ動かす（区画は窓の中なので、そのままだと動かない）
+  document.addEventListener("click", (e) => {
+    const b = e.target && e.target.closest ? e.target.closest("#uxsec [data-sec]") : null; if (!b) return;
+    const el = document.getElementById(b.getAttribute("data-sec"));
+    if (!el || !el.hasAttribute("data-z7uw") || !el.__z7ubar || el.getClientRects().length) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    try { el.__z7ubar.scrollIntoView({ block: "center", behavior: "smooth" }); const ob = el.__z7ubar.querySelector("button"); if (ob) ob.focus({ preventScroll: true }); } catch (er) { /* 無視 */ }
+  }, true);
 })();

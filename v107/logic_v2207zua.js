@@ -13,7 +13,13 @@
     // 現在地バーの下の説明（同じ数がバーに見えている・数え方の説明）→ 消す
     { id: "c01", sel: "#rdjny p.v99s-jb", act: "drop" },
     // 用語の印の案内 → ヘルプへ
-    // c03：用語の印の案内（p.k-termhint）は、中に見本の「？」の部品があり消せない（部品を減らさない）ので、そのまま
+    // c03：用語の印の案内（p.k-termhint）は、中に「用語集」のボタンがあり段ごとは消せない（部品を減らさない）→ 文だけを消し、「用語集」のボタンだけ残す（12/2 zud の知らせ）
+    //   <p class="k-termhint"><span.k-termdemo>点線</span>の言葉は、押すか、マウスを乗せると説明が出ます<span.v101d-glk-a>（一覧は「<button>用語集</button>」）</span><span.v101d-glk-b>（一覧は左の「用語集（貿易のことば）」）</span></p>
+    { id: "c03", sel: "p.k-termhint > .k-termdemo", act: "drop" }, // 見本の「点線」の字（aria-hidden・部品ではない）
+    { id: "c03b", part: "の言葉は、押すか、マウスを乗せると説明が出ます", to: "", help: "点線の言葉は、押すかマウスを乗せると説明が出ます（一覧は「用語集」）。" },
+    { id: "c03c", sel: "p.k-termhint > .v101d-glk-b", act: "drop" }, // 同じ案内の2つ目（一覧は左の「用語集（貿易のことば）」）
+    { id: "c03d", partRe: "^（一覧は「$", to: "" }, // 「用語集」のボタンの前後の括弧（ボタンは残る）
+    { id: "c03e", partRe: "^」）$", to: "" },
     // 🧭 AI商社マンからの提案（目標と道筋）：言い直す・下の2行（前置き）を消す・出たきっかけの日付を消す
     { id: "c04", ja: "目指す貿易の姿を教えてください。達成の年数・道筋・費用・期待できる売上をお出しします", to: "目標を入れると、達成までの年数・道筋・費用・売上の目安を出します。" },
     { id: "c05", re: "^STANDAGE がキックオフで最初に伺う項目と同じです", to: "", help: "目標の質問について" },
@@ -146,12 +152,15 @@
     { id: "a44", sel: ".v73it .v73g", act: "drop" }, // 🛡安全に・⚡早く・⚠リスクを抑える・💰利益 の札（必須・重要・あると良い は残す）
     { id: "a45", sel: ".v73cols ol.v73nx", act: "drop" }, // 次に吸収する情報（3つ）＝下の「先に吸収すべき情報」の最初の3つと同じ
     { id: "a46", ja: "次に吸収する情報", to: "" },
+    { id: "a48", partRe: "（あと \\d+つ）", to: "" }, // 第2段：「はじめの設定 6つ中 5つ 完了（あと 1つ）」の言い直し（同じ数）
+    { id: "a49", partRe: "共通は \\d+点・共通は \\d+点", to: "" }, // 第2段：重く見る分野の「共通は 15点・共通は 15点」（配点の比べ方）
     { id: "a47", re: "^(Lv\\.\\d+ \\S+ \\d+% )?次の「.+」まで あと \\d+%・一人前は \\d+%$", to: "" }, // 上の「AI商社マンの成長」の札の数＝下の成長レベル（同じ数の言い直し）。札の「成長の内訳と育て方を見る」は残る
   ]);
   add("msg", [
     { id: "m08", sel: ".k-tiles .k-tile .k-ts", act: "drop" }, // 受信箱の概要の札の2行目（数え方）
     { id: "m09", sel: ".k-steps .k-step small", act: "drop" }, // まずやることの（対応を進める）など
     { id: "m10", re: "^AIバイヤー開拓・バイヤー一覧の「直接連絡」で送ったメールと返信です。", to: "", help: "やりとりの画面の見方" },
+    { id: "m12", part: "（相手に答えてもらう）", to: "", btn: true }, // 第2段：「関連する画面：依頼ページ（相手に答えてもらう）」のリンクの中の補足
     { id: "m11", re: "^トライアル環境のため、STANDAGE担当への実際の送信・通知は行われません（製品版では通知されます）。", to: "トライアル環境のため、STANDAGE への送信・通知はしません。" },
   ]);
   add(["dash:rep", "dash:home"], [
@@ -170,6 +179,7 @@
   add("inbox", [
     { id: "i08", re: "^今日やること：\\d+件$", to: "" }, // 下の「今日のまとめ」の 🌅 今日やること と同じ数
     { id: "i09", part: "（おすすめ）", to: "" },
+    { id: "i10", re: "^商談の進捗：\\d+社 が商談中〜契約交渉", to: "", tip: "商談中〜契約交渉の相手を、国ごとにまとめて見ますか？", ask: "いま商談中〜契約交渉の相手を、国ごとに1行ずつ（相手・状態・次にやること）で教えて。" }, // 第2段：上の「今日のまとめ」の1行（同じ数は「商談中〜契約交渉」の札・案件の一覧にある）
   ]);
   add("dw:通知センター", [
     { id: "n12", ja: "貿易クラウド AI商社マン ／ 荷主向け", to: "" },
@@ -177,8 +187,8 @@
     { id: "n14", part: "タップしてスレッドを開きます", to: "" },
     { id: "n15", part: "早めの着手がおすすめです", to: "" },
     { id: "n16", part: "6件のタスクにAI実行支援があります", to: "" },
-    // n17（決めましょう→決めてください）は外した：同じ文字のつながりに part が2つ当たると、言い直した後の文字が出ず「〜任せるかを」で切れた（20:5x の写真）
-    // n18（（相手から返信があり、→（）は外した：同じ文字のつながりに part が2つ当たると、言い直した後の文字が出ず「〜任せるかを」で切れた（20:5x の写真）
+    { id: "n17", part: "決めましょう", to: "決めてください" }, // 12/2 戻した（エンジンの 11.3 で、同じ文字のつながりに part が2つでも両方出るようになった）
+    { id: "n18", part: "（相手から返信があり、", to: "（" }, // 12/2 戻した（同上）
     { id: "n19", part: "急ぎの知らせだけベルで知らせています（ほかは「今日のまとめ」へ）", to: "" },
     // n20（行の題「🧭 目指す貿易の姿を…お出しします」の言い直し）は外した：通知センターの行の題は No.721 の試験（t721）が「題が見える」を確かめる所で、part の言い直しが窓の描き直しの間合いで当たったり当たらなかったりした（20:35）。題の文は notifCalc() の元の文を直すのが筋（次の版）
   ]);
@@ -205,6 +215,67 @@
 
   /* ───── メニュー（左）：エンジンが見るのは #well（画面の本体）と #dw（右から出る窓）だけなので、左のメニューの文はこの辞書では変えない。
      メニューの見える文字は inv の数え（.main）に入らない。ボタンの中の2行目（「6つの手順で、使い方の流れだけ」など）は 22.06 までの形のまま ───── */
+
+  /* ───── 第2段（12/2・ZU_COMMON.md の 6.：win＝めったに直さない欄を「〇〇を直す」の窓へ／cols＝表は Must Have の列だけ） ───── */
+  // 窓の横に出す「いまの値の1行」（エンジンが要素を渡して呼ぶ・80字まで）
+  const txt = (e) => String((e && e.innerText) || "").replace(/\s+/g, " ").trim();
+  window.V107ZUA_nowTo = function (el) { // やりとり：宛先・Cc（#m30bar）→「宛先：全員・Cc：なし」のように短く
+    try {
+      const t = txt(el).replace(/＋ ?メンバー/g, "");
+      const [to, cc] = t.split(/\s*Cc\s*:\s*/);
+      const one = (x) => { x = String(x || "").replace(/^宛先\s*/, "").trim(); if (!x) return "なし"; if (/全員/.test(x)) return "全員"; const n = x.split(/\s+/).filter(Boolean); return n.length > 2 ? n.slice(0, 2).join("・") + " ほか" + (n.length - 2) : n.join("・"); };
+      return "宛先：" + one(to) + (cc != null ? "・Cc：" + one(cc) : "");
+    } catch (e) { return "宛先"; }
+  };
+  window.V107ZUA_nowLearn = function (el) { // AI相談：先に吸収すべき情報（数は上の札「この商材で吸収する情報」から）
+    try { const t = [...document.querySelectorAll("#v73gp .v73tl")].map(txt).find((x) => /吸収する情報/.test(x)) || ""; const m = t.match(/必須\s*(\d+)\s*\/\s*(\d+)/), a = t.match(/全項目\s*(\d+)\s*\/\s*(\d+)/); return "必須 " + (m ? m[1] + "/" + m[2] : "—") + (a ? "・全項目 " + a[1] + "/" + a[2] : ""); } catch (e) { return ""; }
+  };
+  window.V107ZUA_nowSetup = function (el) { // タスク：はじめの設定（6つの手順）
+    try { const t = txt(el); const m = t.match(/(\d+)\s*\/\s*(\d+)/); const nx = el.querySelector("li.next, .next, [class*=next]"); return "はじめの設定：" + (m ? m[1] + "/" + m[2] : "") + (nx ? "・次は「" + txt(nx).replace(/^\d+\s*/, "").replace(/\s*次$/, "") + "」" : ""); } catch (e) { return ""; }
+  };
+  window.V107ZUA_nowStale = function (el) { // タスク：動きのない相手の見直し（#lr83td）
+    try { const n = el.querySelectorAll(".lr83row").length; const d = el.querySelector("input"); return "動きのない相手：" + n + "件" + (d && d.value ? "（" + d.value + "日以上）" : ""); } catch (e) { return ""; }
+  };
+  window.V107ZUA_nowLost = function (el) { // タスク：失注の振り返り（札の数）
+    try { const m = txt(el).match(/失注した相手\s*(\d+)\s*社/); return "失注した相手：" + (m ? m[1] : "—") + "社"; } catch (e) { return ""; }
+  };
+  window.V107ZUA_nowBell = function (el) { // 受信箱：急ぎの知らせだけベルで知らせる
+    try { const c = el.querySelector("input[type=checkbox]"); return "ベル：" + (c && c.checked ? "急ぎの知らせだけ" : "全部の知らせ"); } catch (e) { return ""; }
+  };
+  window.V107ZUA_nowNotif = function (el) { // 通知センター：通知の設定
+    try { const cb = [...el.querySelectorAll("input[type=checkbox]")]; const on = cb.filter((c) => c.checked).length; const mail = /メールで受け取る\s*有効/.test(txt(el)); return "通知：" + on + "／" + cb.length + "・メール " + (mail ? "有効" : "無効"); } catch (e) { return ""; }
+  };
+  add("dash:home", [
+    { id: "h11", partRe: "\\s*いま：.+$", to: "", btn: true }, // 第2段：「業種を変えて試す」のボタンの2行目（いま：酒類・見本 13社）＝見本の切り替えの補足
+    { id: "h10", sel: "#well table.k-cltbl", act: "cols", keep: ["お気に入り", "相手", "国", "ステータス", "次の行動"] }, // 「最終やりとり」（貴社／相手・日付・本文の頭＝5行で約 370字）は「全部の列を見る」の窓へ
+  ]);
+  add("ai", [
+    { id: "a60", sel: "details.v73own", act: "win", label: "御社の物差しを直す", now: "御社の物差し：{value}" }, // 入力欄2つ・保存（めったに直さない）
+    { id: "a61", sel: "#v73gp .v73stages", act: "win", label: "先に吸収すべき情報を見る・答える", now: "V107ZUA_nowLearn" }, // 決め4：①②③の段（23項目・答える・確かめた／取り消す 27・約 620字）。いちばん伸びる次の一手は上の成長レベルに見えている
+    { id: "a63", part: "この端末から AI商社マンへの質問：", to: "AI商社マンへの質問：" }, // 第2段：前置きを短く（数は残す）
+    { id: "a64", part: "・これまでの合計 ", to: "・合計 " },
+    { id: "a65", part: "このページの内容", to: "" }, // 第2段：目次のボタンの前の札（ボタンは残る）
+    { id: "a66", partRe: "\\s*商談の単位：.+$", to: "" }, // 第2段：「商談記録の目安 42件」の下の「商談の単位：試飲・サンプル→テスト発注」
+    { id: "a67", sel: "#sec-0.grow .growlog", act: "drop", tip: "AI商社マンが最近学んだことを見ますか？", ask: "この商品で AI商社マンが最近学んだこと（質問・資料・商談の記録）を、新しい順に5つ、1行ずつ教えて。" }, // 第2段：最近の成長の記録（4行・約 110字＝Nice to Have。会話の記憶は「記憶を見る・直す」）
+    { id: "a68", ja: "最近の成長の記録", to: "" },
+    { id: "a62", ja: "この商材で先に吸収すべき情報", to: "" }, // 上の見出し（窓のボタンと同じ言葉）
+  ]);
+  add("msg", [
+    { id: "m20", sel: ".composer #m30bar", act: "win", label: "宛先を直す", now: "V107ZUA_nowTo" }, // 宛先・Cc（毎回は変えない）。社内のみ／共有・入力欄・送信は画面に残す
+  ]);
+  add("today", [
+    { id: "t23", partRe: "（\\d{4}-\\d{2}-\\d{2}・[^）]*）", to: "" }, // 第2段：Web調査メモの見出しの（日付・会社名）
+    { id: "t24", partRe: "^根拠：データ$", to: "" }, // 第2段：AI の提案の「根拠：データ」の札（登録データから＝上の「AI が未接続のため、登録データからの提案だけです。」と同じ）
+    { id: "t20", sel: "#lr83td", act: "win", label: "動きのない相手を見直す（週に1回）", now: "V107ZUA_nowStale" }, // 週に1回の見直し（日数・4行×続ける／失注にする／あとで）。同じ相手は上の「停滞中の案件」に「対応する」つきで見える
+    { id: "t22", sel: ".rd-x.rd-p2 > section.k-card:has(.k92c-after)", act: "win", label: "はじめの設定を開く", now: "V107ZUA_nowSetup" }, // 決め4：はじめの設定（6つの手順・済み 5）。次の手順は現在地バー・今日の1手・案件の札に見えている
+    { id: "t21", sel: ".k-grid > section.k-card:not(.k-v92mstale):has(.k-tiles)", act: "win", label: "失注を振り返る", now: "V107ZUA_nowLost" }, // 失注の振り返り（札2つ・始める）
+  ]);
+  add("inbox", [
+    { id: "i20", sel: "#well .v33row-end", act: "win", label: "知らせ方を直す", now: "V107ZUA_nowBell" }, // 急ぎの知らせだけベルで知らせる（設定）
+  ]);
+  add("dw:通知センター", [
+    { id: "n30", sel: "#pn > details", act: "win", label: "通知の設定を直す", now: "V107ZUA_nowNotif" }, // ⚙ 通知の設定（種類のチェック・ブラウザ通知・メール・保存・テスト送信・宛先）
+  ]);
 
   T.push(
     { term: "商流", ja: "商品とお金がどの会社を通って流れるか。直接貿易は自社がバイヤーと直接、間接貿易は商社（STANDAGE）が間に入る。" },

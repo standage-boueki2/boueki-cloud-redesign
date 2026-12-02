@@ -268,6 +268,7 @@
     ALLT = base.concat(add); ALLN = Z.length;
     return ALLT;
   }
+  API.terms = () => allTerms(); // 用語の印の番号（data-k7）で引く一覧＝zt の用語＋辞書の担当の V107ZU_TERMS（試験 t_term が使う）
   function oldKeys() {
     if (OLDK) return OLDK;
     const s = new Set();
