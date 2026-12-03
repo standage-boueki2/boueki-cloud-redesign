@@ -1,0 +1,6 @@
+/* 22.08.1 まとめ役（12/3）：本番（トライアル URL・rd_v105prod.js が html に v105prod を付ける）では、「刷新版（社内確認用…）」の札を、上の帯の下に置いた形でも出さない。
+   rd_v89badge.css の html.rd #rdbadge.k-instrip{display:block!important}（詳細度 1-2-1）が、rd_v105prod.css の html.v105prod #rdbadge{display:none!important}（1-1-1）より強く、
+   CSS では隠れていなかった。これまでは rd_v105prod.js が読み込みから20秒の間に札を消していたので出なかったが、読み込みが遅いと札が後から作られ、本番に出た（12/3 本番の通しの試験）。
+   詳細度 1-3-1 で必ず隠す（時間に頼らない）。刷新版の別URL と手元では今まで通り出る。 */
+html.v105prod.rd #rdbadge.k-instrip,
+html.v105prod.rd #rdbadge { display: none !important; }
