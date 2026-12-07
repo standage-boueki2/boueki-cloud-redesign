@@ -1,0 +1,17 @@
+/* 22.09 prd（2026-12-03）：商品一覧の検索と並び替えの段（rd_v109prd.js）。案件一覧の探す欄（.k-clq）・並び（.k-clsort）と同じ見た目 */
+html.rd .k-pl > .v109p-tool { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 14px; }
+html.rd .k-pl > .v109p-tool .k-clq { width: min(340px, 100%); }
+html.rd .k-pl > .v109p-tool .k-clq input { border: 0 !important; outline: 0; box-shadow: none !important; background: none !important; padding: 0 2px; border-radius: 0; }
+html.rd .k-pl > .v109p-tool .v109p-n { font: 700 14px "Noto Sans JP", sans-serif; color: #33445C; white-space: nowrap; }
+html.rd .k-pl > .v109p-tool .k-clsort { margin-left: auto; }
+html.rd .k-pl .k-pc[hidden] { display: none !important; }
+html.rd .k-pl .v109p-none { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 4px; }
+html.rd .k-pl .v109p-key .k-pcv b { font-size: 16px; }
+@media (max-width: 820px) {
+  html.rd .k-pl > .v109p-tool { gap: 8px 10px; }
+  html.rd .k-pl > .v109p-tool .k-clq { flex: 1 1 100%; width: auto; min-width: 0; box-sizing: border-box; }
+  html.rd .k-pl > .v109p-tool .k-clq input { min-width: 0; width: 100%; }
+  html.rd .k-pl > .v109p-tool .k-clsort { margin-left: auto; min-width: 0; max-width: 100%; }
+  html.rd .k-pl > .v109p-tool .k-clsort select { max-width: 190px; min-height: 44px; }
+  html.rd .k-pl > .v109p-tool .k-clq input { min-height: 44px; }
+}

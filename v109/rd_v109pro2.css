@@ -1,0 +1,72 @@
+/* 22.09 pro2：ダッシュボード（この案件のいま・今日の分）。style 属性は使わない（棒の長さは .v109p2-w0〜w100 のクラス） */
+.v109p2 { margin: 12px 0 16px; }
+.v109p2-card { background: #fff; border: 1px solid #E6E9F0; border-radius: 14px; padding: 12px 14px; min-width: 0; }
+.v109p2-h { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+.v109p2-card h3 { font-size: 15px; font-weight: 800; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.v109p2-g2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; margin-bottom: 12px; }
+.v109p2-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.v109p2-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.v109p2-hd b { font-size: 16px; font-weight: 800; }
+.v109p2-dl { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.v109p2-row { width: 100%; display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 8px; text-align: left; background: #F7F8FB; border: 1px solid #E6E9F0; border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; color: inherit; min-height: 44px; }
+.v109p2-row:hover, .v109p2-row:focus-visible { border-color: #F08C1E; background: #FFF8EF; }
+.v109p2-left { font-weight: 800; font-size: 14px; white-space: nowrap; }
+.v109p2-left.over { color: #D92D20; }
+.v109p2-left.soon { color: #C4500A; }
+.v109p2-left.ok { color: #1F7A3D; }
+.v109p2-row.over { border-color: #F5B5AE; background: #FFF4F2; }
+.v109p2-what { min-width: 0; overflow: hidden; }
+.v109p2-what .v109p2-kd { display: block; color: #667085; font-size: 12px; }
+.v109p2-what .v109p2-who { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.v109p2-date { color: #667085; font-size: 13px; white-space: nowrap; }
+.v109p2-none { color: #667085; font-size: 14px; margin: 4px 0; }
+.v109p2-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #D0D5DD; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: #1D2939; min-height: 36px; }
+.v109p2-btn:hover, .v109p2-btn:focus-visible { border-color: #F08C1E; color: #C4500A; }
+.v109p2-btn.or { background: #F08C1E; border-color: #F08C1E; color: #fff; }
+.v109p2-rep { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; }
+.v109p2-rep > b { margin-right: 4px; }
+.v109p2-jny { display: flex; flex-direction: column; gap: 8px; }
+.v109p2-jny .v109p2-now { font-size: 16px; font-weight: 800; }
+.v109p2-jny .v109p2-gap { color: #C4500A; font-weight: 700; font-size: 14px; }
+.v109p2-tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.v109p2-tbl { border-collapse: collapse; width: 100%; font-size: 13px; }
+.v109p2-tbl th, .v109p2-tbl td { padding: 4px 6px; text-align: center; border-bottom: 1px solid #EEF0F4; white-space: nowrap; }
+.v109p2-tbl th:first-child, .v109p2-tbl td:first-child { text-align: left; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.v109p2-tbl tr.cur td:first-child { font-weight: 800; }
+.v109p2-cell { border: 1px solid #E6E9F0; background: #fff; border-radius: 8px; padding: 2px 6px; font: inherit; cursor: pointer; min-width: 52px; min-height: 36px; line-height: 1.2; }
+.v109p2-cell b { display: block; font-size: 15px; }
+.v109p2-cell small { display: block; font-size: 11px; color: #667085; }
+.v109p2-cell.full { background: #ECF8F0; border-color: #A6DDB8; }
+.v109p2-cell.part { background: #FFF6E8; border-color: #F6C98A; }
+.v109p2-cell.zero { background: #F7F8FB; }
+.v109p2-leg { font-size: 12px; color: #667085; font-weight: 400; }
+.v109p2-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.v109p2-bar { width: 100%; display: grid; grid-template-columns: 96px minmax(0, 1fr) 28px; align-items: center; gap: 6px; background: none; border: 0; padding: 3px 0; font: inherit; font-size: 13px; cursor: pointer; text-align: left; color: inherit; min-height: 32px; }
+.v109p2-bar:hover .v109p2-track, .v109p2-bar:focus-visible .v109p2-track { outline: 2px solid #F6C98A; }
+.v109p2-track { display: block; height: 12px; background: #EEF0F4; border-radius: 6px; overflow: hidden; }
+.v109p2-fill { display: block; height: 100%; background: #F08C1E; border-radius: 6px; }
+.v109p2-bar b { text-align: right; }
+.v109p2-w0 { width: 0; } .v109p2-w5 { width: 5%; } .v109p2-w10 { width: 10%; } .v109p2-w15 { width: 15%; } .v109p2-w20 { width: 20%; }
+.v109p2-w25 { width: 25%; } .v109p2-w30 { width: 30%; } .v109p2-w35 { width: 35%; } .v109p2-w40 { width: 40%; } .v109p2-w45 { width: 45%; }
+.v109p2-w50 { width: 50%; } .v109p2-w55 { width: 55%; } .v109p2-w60 { width: 60%; } .v109p2-w65 { width: 65%; } .v109p2-w70 { width: 70%; }
+.v109p2-w75 { width: 75%; } .v109p2-w80 { width: 80%; } .v109p2-w85 { width: 85%; } .v109p2-w90 { width: 90%; } .v109p2-w95 { width: 95%; } .v109p2-w100 { width: 100%; }
+.v109p2-lost { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.v109p2-lost li { display: flex; justify-content: space-between; gap: 8px; }
+.v109p2-dlg { border: 0; border-radius: 16px; padding: 16px; width: min(640px, calc(100vw - 24px)); max-height: 80vh; }
+.v109p2-dlg::backdrop { background: rgba(16, 24, 40, .45); }
+.v109p2-dlg .v109p2-hd { position: sticky; top: 0; background: #fff; padding-bottom: 6px; }
+@media (max-width: 900px) {
+  .v109p2-g2, .v109p2-g3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .v109p2-row { grid-template-columns: 78px minmax(0, 1fr); }
+  .v109p2-date { grid-column: 2; }
+  .v109p2-bar { grid-template-columns: 84px minmax(0, 1fr) 24px; }
+}
+/* ほかの層の表の決まり（最小の幅）に引っぱられないように、この層の表だけ */
+.v109p2 table.v109p2-tbl { min-width: 0 !important; width: 100%; table-layout: auto; }
+.v109p2 table.v109p2-tbl th, .v109p2 table.v109p2-tbl td { min-width: 0 !important; }
+@media (max-width: 600px) {
+  .v109p2 table.v109p2-tbl th, .v109p2 table.v109p2-tbl td { padding: 4px 3px; font-size: 12px; }
+  .v109p2 table.v109p2-tbl td:first-child { max-width: 120px; }
+}

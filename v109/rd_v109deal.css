@@ -1,0 +1,19 @@
+/* 22.09 deal の見た目（rd_v109deal.js）。22.07 の自動の建値の1行は、22.09 の1行に置き換えたので隠す */
+html.v109d-on:not(.v109d-ao) [data-v107-tl], html.v109d-on:not(.v109d-ao) .v107d-was, html.v109d-on:not(.v109d-ao) p.v106d-piair, p.v106d-air[data-v109-hide] { display: none !important; }
+/* 仕出港が空港だけの商品（html.v109d-ao）は 22.06／22.07 の「空港から出すので FCA」の1行をそのまま出す */
+.v109d-tn { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--line, #d0d5dd); background: var(--bg-2, #f7f8fa); font-size: 12.5px; line-height: 1.6; }
+.v109d-tn.v109d-warn { border-left-color: var(--warn, #b54708); }
+.v109d-tn .v109d-tb { margin-left: 4px; padding: 3px 10px; font-size: 12px; }
+.v109d-hit { outline: 3px solid var(--warn, #b54708) !important; outline-offset: 2px; }
+.v109d-off { opacity: .75; }
+.v109d-xc { margin: 6px 0 0; font-size: 12.5px; color: var(--warn, #b54708); font-weight: 600; }
+.v109d-corp h3 { margin: 0 0 6px; }
+.v109d-corp .v109d-f { display: block; margin-top: 8px; }
+.v109d-corp .v109d-f span { display: block; font-size: 12px; color: var(--ink-2, #475467); margin-bottom: 2px; }
+.v109d-corp .v109d-f input { width: 100%; box-sizing: border-box; }
+.v109d-corp .v109d-miss { margin: 6px 0 0; color: var(--warn, #b54708); font-weight: 600; font-size: 12.5px; }
+.v109d-corp .v109d-msg { margin: 6px 0 0; color: var(--crit, #b42318); font-size: 12.5px; min-height: 1em; }
+.v109d-corp .v109d-acts { margin-top: 10px; gap: 6px; display: flex; flex-wrap: wrap; }
+.v109d-cg { margin: 4px 0 6px; }
+td.c-inc, th.c-inc { white-space: nowrap; }
+@media (max-width: 600px) { .v109d-tn { font-size: 12px; } .v109d-tn .v109d-tb { display: inline-block; margin: 4px 0 0; } td.c-inc[data-v109-lbl]::before { content: attr(data-v109-lbl) "："; color: var(--muted, #667085); font-size: 11px; } td.c-inc { width: auto; white-space: nowrap; } }

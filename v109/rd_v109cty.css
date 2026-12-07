@@ -1,0 +1,9 @@
+/* 22.09 cty：見せ方（rd_v109cty.js） */
+.v109c-w, .v109c-ck { display: inline; }
+.v109c-box { margin: 8px 0; padding: 8px 12px; border: 1.5px solid var(--warn, #d98b00); border-radius: 10px; background: var(--surface-2, #fff8ec); font-size: 12.5px; line-height: 1.7; }
+.v109c-box.ch { border-color: var(--line, #d0d7e2); }
+.v109c-box ul { margin: 4px 0 6px 18px; padding: 0; }
+.v109c-box p { margin: 2px 0; }
+.v109c-box button { margin-top: 4px; }
+.v109c-nb { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 1.6; background: var(--sunk, #eef1f6); color: var(--ink-2, #4a5568); vertical-align: middle; white-space: nowrap; }
+.v109c-nb.lo { background: #fdecea; color: #b3261e; }

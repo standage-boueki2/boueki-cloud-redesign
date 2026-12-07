@@ -1,0 +1,93 @@
+/* 22.09 pro1：詳細パネルの全画面（標準）・案件一覧の表／ボード・見出しの並び替え・絞り込みのチップ（rd_v109pro1.js が付ける class だけを使う） */
+
+/* ── ① 詳細パネル：帯（戻る・形の切り替え） ── */
+#dw .v109p1-dwbar{display:flex;align-items:center;gap:8px;min-height:44px;margin:-4px 0 8px;padding:0 0 6px;border-bottom:1px solid var(--line,#E3E8EF)}
+#dw .v109p1-dwbar .btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;font-size:13px;font-weight:700}
+#dw .v109p1-dwbar .v109p1-sp{flex:1}
+/* 横に開くとき：帯は「全画面」だけ（× と「拡大」は今までどおり右上） */
+#dw:not(.v109full) .v109p1-dwbar{justify-content:flex-start;padding-right:170px}
+#dw:not(.v109full) .v109p1-back,#dw:not(.v109full) .v109p1-sp{display:none}
+#dw:not(.v109full) .pn.dwr > .v109p1-dwbar{margin:0;padding:8px 170px 8px 17px;flex:none}
+
+@media (min-width:821px){
+  /* 全画面：パネルを画面いっぱいに。中は 1200px までの段 */
+  #dw.v109full .pn{left:0;right:0;width:100% !important;max-width:none;border-left:0;padding:64px max(24px,calc((100% - 1200px) / 2)) 40px}
+  #dw.v109full .pn.dwr{padding:56px max(0px,calc((100% - 1200px) / 2)) 0}
+  #dw.v109full .pn > .dwgrip,#dw.v109full #dwmax{display:none !important}
+  #dw.v109full .pn{border-radius:0}
+  /* 帯は画面の上に止める（下に動かしても戻る・× が見える） */
+  #dw.v109full .v109p1-dwbar{position:fixed;top:0;left:0;right:0;z-index:7;margin:0;min-height:52px;padding:6px max(64px,calc((100% - 1200px) / 2)) 6px max(16px,calc((100% - 1200px) / 2));background:var(--surface,#fff);border-bottom:1px solid var(--line,#E3E8EF);box-shadow:0 1px 4px rgba(20,26,34,.06)}
+  #dw.v109full .pn > .cl{z-index:9 !important}
+  #dw.v109full .pn.dwr > .cl{position:fixed !important;top:8px !important;right:10px !important;background:var(--surface,#fff);border-radius:50%}
+  #dw.v109full #pn h3:first-of-type{padding-right:0}
+  /* 入力欄は内容のすぐ下（パネルの下に貼り付けない） */
+  /* 会話の窓（入力欄つき）だけ。通関統計など、中身を窓いっぱいに広げる窓はそのまま */
+  #dw.v109full .pn.dwr:has(> .dwfoot):has(> .dwbody > .chat) > .dwbody{flex:0 1 auto}
+  #dw.v109full .pn.dwr > .dwfoot{border-top:1px solid var(--line,#E3E8EF)}
+  #dw.v109full .dwhead{padding-right:17px}
+  /* 1行の入力欄・選ぶ欄は読みやすい幅まで（文の欄・会話の入力欄はそのまま） */
+  #dw.v109full .pn:not(.dwr) :is(input:not([type]),input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],input[type=date],input[type=search],select){max-width:720px}
+  /* 相手の情報（dt／dd）は2列 */
+  #dw.v109full dl.b30grid{grid-template-columns:140px minmax(0,1fr) 140px minmax(0,1fr)}
+  /* 長い文・メール・表をつぶさない */
+  #dw.v109full .pn table{max-width:100%}
+  #dw.v109full .pn pre,#dw.v109full .pn .m{max-width:900px}
+}
+@media (max-width:820px){
+  #dw .v109p1-dwbar{display:none !important}
+}
+
+/* ── ② ③ 案件一覧：表／ボード・並び替え・チップ・件数 ── */
+html.rd .v109p1-vw{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--k-line,#E3E8EF);border-radius:10px;background:#F4F7FB}
+html.rd .v109p1-vb{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border:0;border-radius:8px;background:none;color:#44546B;font:800 13.5px/1.2 "Noto Sans JP",sans-serif;cursor:pointer}
+html.rd .v109p1-vb.on{background:#fff;color:#1B5DB0;box-shadow:0 1px 3px rgba(20,26,34,.14)}
+html.rd .v109p1-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 18px 10px;border-bottom:1px solid var(--k-line,#E3E8EF)}
+html.rd .v109p1-chl{color:#7D8BA0;font:700 12.5px "Noto Sans JP",sans-serif;margin-left:6px}
+html.rd .v109p1-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--k-line,#E3E8EF);background:#fff;color:#44546B;font:700 13px/1.2 "Noto Sans JP",sans-serif;cursor:pointer}
+html.rd .v109p1-chip b{font-weight:900;color:#13233B}
+html.rd .v109p1-chip[data-zero]{color:#A3AEBD}html.rd .v109p1-chip[data-zero] b{color:#A3AEBD}
+html.rd .v109p1-chip.on{border-color:#1F6FD1;background:var(--k-bl-soft,#EAF2FD);color:#1B5DB0}
+html.rd .v109p1-chip.od svg{color:#DE3B40}
+html.rd .v109p1-chip.od.on{border-color:#DE3B40;background:#FDECEC;color:#B4232A}
+html.rd .v109p1-qn{flex:none;color:#1B5DB0;font:800 12.5px "Noto Sans JP",sans-serif;white-space:nowrap}
+html.rd .k-cltbl tr.k-clrow.v109p1-hid{display:none !important}
+html.rd .v109p1-fh > .v109p1-fn ~ span{display:none}
+html.rd .v109p1-fn{font-weight:800}
+/* 見出しの並び替えのボタン（見出しの文字そのまま＋矢印） */
+html.rd .k-cltbl th > .v109p1-sb{display:inline-flex;align-items:center;gap:4px;padding:2px 4px;margin:-2px -4px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
+html.rd .k-cltbl th > .v109p1-sb:hover{background:#EEF2F7}
+html.rd .k-cltbl th > .v109p1-sb .v109p1-si{display:inline-flex;color:#A3AEBD}
+html.rd .k-cltbl th > .v109p1-sb.on{color:#1B5DB0}
+html.rd .k-cltbl th > .v109p1-sb.on .v109p1-si{color:#1B5DB0}
+/* 0件 */
+html.rd .v109p1-none{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px}
+html.rd .v109p1-none0 table.k-cltbl{display:none}
+/* ボード：表（と列の窓の帯）を隠してボード */
+html.rd .v109p1-bd > table.k-cltbl,html.rd .v109p1-bd > .z7u-winbar{display:none !important}
+html.rd .v109p1-board{display:grid;grid-template-columns:repeat(7,minmax(124px,1fr));gap:8px;padding:12px 14px;overflow-x:auto}
+html.rd .v109p1-col{display:flex;flex-direction:column;gap:8px;min-width:0;padding:8px;border-radius:12px;background:#F4F7FB}
+html.rd .v109p1-colh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;font-size:13px}
+html.rd .v109p1-colh b{font:900 14px "Noto Sans JP",sans-serif;color:#13233B}
+html.rd .v109p1-cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+html.rd .v109p1-card{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;padding:9px 10px;border:1px solid var(--k-line,#E3E8EF);border-radius:10px;background:#fff;text-align:left;font:600 12.5px/1.4 "Noto Sans JP",sans-serif;color:#33445C;cursor:pointer}
+html.rd .v109p1-card:hover{border-color:#1F6FD1;box-shadow:0 1px 4px rgba(31,111,209,.18)}
+html.rd .v109p1-card.todo{border-left:3px solid #DE3B40}
+html.rd .v109p1-cn{font:800 13.5px/1.35 "Noto Sans JP",sans-serif;color:#13233B;overflow-wrap:anywhere}
+html.rd .v109p1-cc{display:inline-flex;align-items:center;gap:5px;color:#44546B}
+html.rd .v109p1-cx{color:#33445C;overflow-wrap:anywhere}
+html.rd .v109p1-cm{display:flex;flex-wrap:wrap;gap:4px}
+html.rd .v109p1-m{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font:800 11.5px/1.5 "Noto Sans JP",sans-serif;background:#EEF2F7;color:#44546B}
+html.rd .v109p1-m.todo{background:#FDECEC;color:#B4232A}
+html.rd .v109p1-m.od{background:#FFF2E0;color:#A04A00}
+html.rd .v109p1-c0{margin:0;color:#A3AEBD;text-align:center}
+@media (max-width:820px){
+  html.rd .v109p1-chips{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px 10px;scrollbar-width:none}
+  html.rd .v109p1-chip{flex:none}
+  html.rd .v109p1-board{grid-template-columns:1fr;padding:10px 12px;overflow-x:visible}
+  /* スマホでも見出しで並べ替え：見出しの行を横の帯にして出す */
+  html.rd .k-cltbl.v109p1-st thead{display:block}
+  html.rd .k-cltbl.v109p1-st thead tr{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
+  html.rd .k-cltbl.v109p1-st thead th{display:block;flex:none;padding:0;border:0;background:none}
+  html.rd .k-cltbl.v109p1-st thead th:not(:has(> .v109p1-sb)),html.rd .k-cltbl.v109p1-st thead th[data-z7uc]{display:none}
+  html.rd .k-cltbl.v109p1-st thead th > .v109p1-sb{margin:0;min-height:32px;padding:4px 10px;border:1px solid var(--k-line,#E3E8EF);border-radius:999px;background:#fff;font-size:12.5px;white-space:nowrap}
+}
