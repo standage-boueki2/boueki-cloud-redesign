@@ -1,0 +1,79 @@
+/* 22.10 pi の見た目（rd_v110pi.js）。色は刷新版の変数（--rd-*）と ball の変数（お客様＝--v110-cust 青系。ball が無いときは rd の青）だけ。ボタンは高さ 44px 以上・文字 16px 以上（スマホ 17px）。動きは使わない */
+/* (2) 元のボタンの文字（ほかの層が探す札）は見せない・新しい名前だけ */
+.v110pi-was { display: none !important; }
+.v110pi-off .v110pi-lb { display: none !important; }
+.v110pi-off .v110pi-was { display: inline !important; }
+.v110pi-how { margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: var(--rd-ink2, #4A5A72); }
+
+/* 見本の値の印（PI の頭・印刷の PDF にも文字で出る） */
+.v110pi-smk { margin: 0 0 8px; padding: 6px 10px; border: 2px dashed var(--rd-warn, #E58A00); border-radius: 8px; background: var(--rd-warn-soft, #FFF4E0); color: #7A4A00; font-size: 14px; line-height: 1.5; }
+.v110pi-smk b { font-size: 16px; letter-spacing: .08em; margin-right: 2px; }
+
+/* PI の札（書類をつくるの上・受注／出荷の上） */
+.v110pi-card { box-sizing: border-box; margin: 10px 0 14px; padding: 14px 16px; background: var(--rd-card, #fff); border: 1px solid var(--v110-cust-line, var(--rd-bl-line, #C9DDF6)); border-radius: var(--rd-r, 16px); box-shadow: var(--rd-sh, 0 2px 10px rgba(20,60,120,.07)); }
+.v110pi-card *, .v110pi-g * { box-sizing: border-box; }
+.v110pi-ck { margin: 0; font-size: 14px; font-weight: 800; color: var(--v110-cust, var(--rd-bl, #1F6FD1)); letter-spacing: .02em; }
+.v110pi-ch { margin: 4px 0 10px; font-size: 18px; font-weight: 800; line-height: 1.45; color: var(--rd-ink, #14233A); }
+.v110pi-card.v110pi-side .v110pi-ch { font-size: 16px; margin-bottom: 8px; }
+.v110pi-cm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.v110pi-cs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+html .v110pi-cs .btn, html .v110pi-gx .btn, html .v110pi-rest .btn { min-height: 44px !important; font-size: 16px !important; }
+html .btn.v110pi-big { min-height: 48px !important; padding: 10px 22px !important; font-size: 17px !important; font-weight: 800; }
+.v110pi-bl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: var(--rd-ink, #14233A); }
+html .v110pi-bl select { min-height: 44px !important; font-size: 16px !important; max-width: 100%; }
+.v110pi-bl.sm { font-weight: 700; }
+
+/* (6) 走行距離帯の箱・PI の下の選ぶ欄の名前 */
+html .v56docwarnbox[data-v110pi-band] select.v110pi-bsel { margin: 6px 6px 0 0; min-height: 44px !important; font-size: 16px !important; max-width: 100%; }
+.v110pi-blb { font-size: 15px; font-weight: 700; margin-right: 4px; color: var(--rd-ink, #14233A); }
+
+/* はじめての PI の窓：主役は1つ（見出し＋大きなボタン） */
+.v110pi-g { font-size: 16px; }
+.v110pi-gs { margin: 0 0 4px; font-size: 14px; color: var(--rd-ink3, #8593A8); }
+.v110pi-st { margin-left: 10px; white-space: nowrap; }
+.v110pi-st.on { color: var(--rd-bl, #1F6FD1); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+html .v110pi-g .v110pi-gh { margin: 0 0 4px; font-size: 21px; line-height: 1.4; color: var(--rd-ink, #14233A); }
+.v110pi-gw { margin: 0 0 4px; font-size: 16px; color: var(--rd-ink2, #4A5A72); }
+.v110pi-gco { margin: 0 0 8px; font-size: 15px; color: var(--rd-bl-deep, #0E3A75); }
+.v110pi-f { display: block; margin-top: 10px; }
+.v110pi-f span { display: block; font-size: 15px; font-weight: 700; color: var(--rd-ink2, #4A5A72); margin-bottom: 3px; }
+html .v110pi-f input, html .v110pi-f select { width: 100%; min-height: 44px !important; font-size: 16px !important; }
+.v110pi-bn { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--rd-ink2, #4A5A72); }
+.v110pi-bn .v110pi-bw { display: block; color: #7A4A00; font-weight: 700; }
+.v110pi-bn a { word-break: break-all; }
+.v110pi-msg { margin: 8px 0 0; min-height: 1em; font-size: 16px; font-weight: 700; color: #7A4A00; }
+.v110pi-gm { margin-top: 12px; }
+.v110pi-gm .btn.v110pi-big { width: 100%; }
+.v110pi-gx { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.v110pi-rest { margin: 8px 0 0; padding-left: 20px; }
+.v110pi-rest li { margin: 6px 0; font-size: 16px; }
+.v110pi-rest .btn { min-height: 44px; font-size: 16px; margin-left: 4px; }
+.v110pi-smpw { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: #7A4A00; }
+
+/* No.720 建値で探したときに外した行・件数 */
+tr.k-clrow[data-v110pi-qh] { display: none !important; }
+.v110pi-qn { margin-left: 6px; font-size: 14px; font-weight: 700; color: var(--rd-bl, #1F6FD1); white-space: nowrap; }
+
+/* (4) はじめてガイドの枠の1行 */
+
+@media (max-width: 600px) {
+  .v110pi-card { padding: 12px; }
+  .v110pi-ch { font-size: 17px; }
+  .v110pi-cm .btn.v110pi-big { width: 100%; font-size: 17px; }
+  html .v110pi-cs .btn, html .v110pi-gx .btn, html .v110pi-f input, html .v110pi-f select, html .v110pi-bl select, html .btn.v110pi-big { font-size: 17px !important; }
+  .v110pi-bl, .v110pi-bl select { width: 100%; }
+  .v110pi-how, .v110pi-gw, .v110pi-msg, .v110pi-rest li { font-size: 17px; }
+}
+
+/* 1 画面に主役は 1 つ（COMMON110 の 10.）：同じ画面に「今日の1手」（22.06 z6-one の青い大きなボタン）があるときは、札の大きなボタンは白地・青い枠（大きさは同じ 48px） */
+html.z6-has1 #well .v110pi-card .btn.v110pi-big { background: var(--rd-card, #fff) !important; color: var(--v110-cust, var(--rd-bl, #1F6FD1)) !important; border: 2px solid var(--v110-cust, var(--rd-bl, #1F6FD1)) !important; box-shadow: none !important; }
+
+/* No.728 幅 600px 以下：取引条件の値は国の行の小さな札（22.09 の縦積みの表の高さのまま）・欄は読み上げ用に残して見た目だけ消す */
+html .v110pi-incc { display: none !important; }
+@media (max-width: 600px) {
+  html .k-cltbl tr.k-clrow[data-v110pi-inc] > td[data-v109-inc] { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; border: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
+  html .k-cltbl tr.k-clrow td:has(> .v110pi-incc.v110pi-incw) { flex-wrap: wrap; row-gap: 2px; }
+  html .k-cltbl tr.k-clrow .v110pi-incc.v110pi-incw { margin-left: 0; }
+  html .k-cltbl tr.k-clrow > td.v110pi-nxc { display: flex !important; align-items: center; flex-wrap: nowrap; }
+  html .k-cltbl tr.k-clrow .v110pi-incc { display: inline-flex !important; align-items: center; flex: 0 0 auto; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 18px; white-space: nowrap; color: var(--v110-cust, var(--rd-bl-deep, #0E3A75)); background: var(--rd-bl-soft, #EEF4FD); border: 1px solid var(--v110-cust-line, var(--rd-bl-line, #C9DDF6)); }
+}

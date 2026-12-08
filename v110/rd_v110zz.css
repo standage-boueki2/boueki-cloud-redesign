@@ -1,0 +1,2 @@
+/* 22.10 zz（まとめ役）：スマホ専用の画面（html.v110sp）では、別URL の「刷新版」の札を下の4つのタブ（高さ 64px 以上）の上へ。本番は 22.08.1 から札を隠している */
+html.v110sp #rdbadge{position:fixed!important;top:auto!important;right:auto!important;left:8px!important;bottom:calc(80px + env(safe-area-inset-bottom, 0px))!important;width:auto!important;height:auto!important;max-width:calc(100vw - 16px)!important;opacity:.8}

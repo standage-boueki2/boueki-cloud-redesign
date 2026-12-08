@@ -1,0 +1,2 @@
+/* 22.10 smp：見本の窓（サンプルで試す）の家具の行に付ける「新しい見本」の札 */
+.v84smp-row .v110smp-new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1.5;vertical-align:middle;background:var(--bl-soft,#e8f0fb);color:var(--bl,#2f6fc0);white-space:nowrap}

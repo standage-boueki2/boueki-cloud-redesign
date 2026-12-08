@@ -1,0 +1,19 @@
+/* 22.10 cty：見せ方（rd_v110cty.js） */
+/* No.731・732 文の中の数を、いまの数に置き換えた知らせ */
+.v110c-box { margin: 8px 0; padding: 8px 12px; border: 1.5px solid var(--warn, #d98b00); border-radius: 10px; background: var(--surface-2, #fff8ec); font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+.v110c-box ul { margin: 4px 0 6px 18px; padding: 0; }
+.v110c-box p { margin: 2px 0; }
+.v110c-box button { margin-top: 4px; }
+/* No.735 カードの点の根拠（22.09 の「n/4観点」の札はカードでは隠し、言葉で出す。表の札はそのまま） */
+html.v110c-asp .k-tiles .k-card .v109c-nb { display: none; }
+.v110c-nb { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; line-height: 1.5; background: var(--sunk, #eef1f6); color: var(--ink-2, #4a5568); vertical-align: middle; white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+.v110c-nb.lo { background: #fdecea; color: #b3261e; }
+/* No.709 見本の窓の上の試しのボタン */
+.v110c-dtry { margin: 6px 0 10px; padding: 8px 10px; border-radius: 8px; background: #fff7e6; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; }
+.v110c-dtry span { flex: 1 1 200px; min-width: 0; }
+.v109ai-trybar [data-v110cty="pre"] { background: #fff; color: #1f2937; }
+.v110c-prenote { margin: 6px 0; padding: 6px 8px; border-radius: 6px; background: #eef6ff; color: #1e3a5f; font-weight: 600; }
+@media (max-width: 600px) {
+  .v110c-nb { display: block; margin: 4px 0 0; }
+  .v110c-box { font-size: 12px; }
+}

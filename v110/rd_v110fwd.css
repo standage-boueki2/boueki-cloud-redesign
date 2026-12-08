@@ -1,0 +1,55 @@
+/* 22.10 fwd（2026-12-07）通知の数の札・物流会社の期限切れのレートの一括更新の窓・AI自動回答率の1行 */
+.v110f-hid,.v110f-autohid{display:none!important}
+/* 通知センターの見出しの札・行の札 */
+.v110f-ntc{font-size:14px!important;margin-left:6px}
+.v110f-new{margin-left:4px;font-size:12px!important}
+.v110f-row{margin-right:6px;font-size:11px;vertical-align:middle}
+.v110f-row.gr,.v110f-new.gr{background:var(--rd-good-soft,#e7f6ee);color:var(--rd-good,#1f7a4d);border-color:transparent}
+/* ホームのタイルの1行（AI自動回答率・出せる状態） */
+.v110f-autol,.v110f-rdyl{display:block;font-size:12px;line-height:1.45;color:var(--rd-ink2,#475569);margin-top:4px;font-weight:400;white-space:normal;overflow-wrap:anywhere}
+/* 入口のボタン */
+.v110f-bulkb{min-height:44px!important;height:auto!important;font-size:16px!important;margin-left:8px;padding:8px 16px!important;box-sizing:border-box}
+/* 一括更新の窓 */
+.v110f-noscroll{overflow:hidden}
+.v110fbk-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;animation:v110ffade .18s ease-out}
+@keyframes v110ffade{from{opacity:0}to{opacity:1}}
+.v110fbk{background:var(--rd-card,#fff);color:var(--rd-ink,#0f172a);border-radius:var(--rd-r,14px);box-shadow:var(--rd-sh2,0 12px 40px rgba(15,23,42,.25));width:min(760px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+.v110fbk-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 8px}
+.v110fbk-hd h2{margin:0;font-size:20px;line-height:1.35}
+.v110fbk-x{min-height:44px;font-size:16px!important;flex:none}
+.v110fbk-lead,.v110fbk-sum{margin:0 20px 8px;font-size:15px;line-height:1.6;color:var(--rd-ink2,#334155)}
+.v110fbk-sum{font-size:14px;color:var(--rd-ink3,#64748b)}
+.v110fbk-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin:4px 20px 10px}
+.v110fbk-lv{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:600}
+.v110fbk-la{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.v110fbk-la input,.v110fbk-cb{width:22px;height:22px;flex:none;accent-color:var(--rd-or,#f97316)}
+.v110fbk-date,.v110fbk-price{font-size:16px;min-height:44px;box-sizing:border-box;padding:6px 10px;border:1px solid var(--rd-line,#d6dbe3);border-radius:var(--rd-r2,10px);background:#fff;color:inherit}
+.v110fbk-price{width:120px;text-align:right}
+.v110fbk-list{overflow:auto;flex:1 1 auto;min-height:0;border-top:1px solid var(--rd-line,#e5e7eb);border-bottom:1px solid var(--rd-line,#e5e7eb);padding:4px 20px}
+.v110fbk-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--rd-line2,#eef0f4)}
+.v110fbk-row:last-child{border-bottom:0}
+.v110fbk-ln{min-width:0}
+.v110fbk-ln b{display:block;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.v110fbk-ln small{display:block;font-size:13px;color:var(--rd-crit,#b42318);line-height:1.45;overflow-wrap:anywhere}
+.v110fbk-pr{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap}
+.v110fbk-pl{color:var(--rd-ink3,#64748b)}
+.v110fbk-unit{color:var(--rd-ink3,#64748b);font-size:14px}
+.v110fbk-err{margin:8px 20px 0;font-size:15px;color:var(--rd-warn,#9a3412);font-weight:600}
+.v110fbk-ft{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding:12px 20px 18px}
+.v110fbk-ft .btn{min-height:44px;font-size:16px!important;padding:8px 18px!important}
+.v110fbk-ok[disabled]{opacity:.5;cursor:not-allowed}
+@media (max-width:600px){
+  .v110fbk-ov{padding:0;align-items:stretch}
+  .v110fbk{width:100%;max-height:none;height:100%;border-radius:0}
+  .v110fbk-hd h2{font-size:18px}
+  .v110fbk-lead,.v110fbk-sum,.v110fbk-top,.v110fbk-list,.v110fbk-err,.v110fbk-ft{margin-left:14px;margin-right:14px}
+  .v110fbk-hd{padding:14px 14px 6px}
+  .v110fbk-list{padding:4px 0;margin:0 14px}
+  .v110fbk-row{grid-template-columns:auto minmax(0,1fr)}
+  .v110fbk-pr{grid-column:2;white-space:normal;flex-wrap:wrap}
+  .v110fbk-price{width:140px;font-size:17px}
+  .v110fbk-ln b{font-size:17px}
+  .v110fbk-ft{padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+  .v110fbk-ft .btn{flex:1 1 auto;font-size:17px!important}
+  .v110f-bulkb{margin-left:0;margin-top:8px;font-size:17px!important}
+}

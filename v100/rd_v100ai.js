@@ -377,7 +377,20 @@
   }
   V.niceNode = niceNode;
   let pend = new Set(), tmr = 0;
-  function flush() { tmr = 0; const L = Array.from(pend); pend = new Set(); L.forEach((r) => { if (r && r.isConnected) niceNode(r); }); }
+  // 22.10 spd（差し替え・ここだけ）：変わった部品が入れ子のとき、外側の部品だけを1回見る（内側を何度も textContent で読み直さない＝ログイン直後に 0.3〜0.5秒）。
+  // 直す結果は同じ（外側を見ると内側の文字も全部見る）。spd の層が無いとき（/L-.html＝直す前）は今までどおり。
+  function flush() {
+    tmr = 0; let L = Array.from(pend); pend = new Set();
+    try {
+      const S = W.V110SPD;
+      if (S && S.sw && S.sw.nice !== false && L.length > 1) {
+        const set = new Set(L.filter((r) => r && r.isConnected));
+        L = Array.from(set).filter((r) => { for (let p = r.parentElement; p; p = p.parentElement) if (set.has(p)) return false; return true; });
+        if (S.n) S.n.nice = (S.n.nice || 0) + 1;
+      }
+    } catch (e) { err("flush", e); }
+    L.forEach((r) => { if (r && r.isConnected) niceNode(r); });
+  }
   try {
     const mo = new MutationObserver((ms) => {
       ms.forEach((m) => { const t = m.type === "characterData" ? m.target.parentElement : m.target; if (t && t.nodeType === 1) pend.add(t); });
