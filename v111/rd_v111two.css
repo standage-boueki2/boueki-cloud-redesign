@@ -1,0 +1,87 @@
+/* 22.11 two（2026-12-08・大森さんの決め D14＝a）：PC（幅 1200px 以上）だけ、商品の情報の画面（item）の区画（商品の名前と状態・① 強み・② 価格表と寸法・価格の条件・③ 成分・④ 業種ごとの項目・通関統計・AI の理解）を2段に並べて縦の長さを減らす。
+   ・作り＝#well を CSS の段組み（columns: 2）にするだけ。要素の並び（DOM の順）は動かさない＝読み上げ・Tab の順は今のまま（左の段の上から下、次に右の段）。
+   ・上の部分（見出し・今日の1手・22.08 の「いまの段階」の行・業種の帯・はじめの設定・商品の札・区画の目次）と、最後の「次のステップへ」は、今までどおり横いっぱい（column-span: all）。
+     #well の子は「横いっぱい」が既定で、#sec-0 と、その後ろの区画（.c）・窓のボタンの帯（.z7u-winbar）だけが段に入る＝ほかの層が上に足す部品は段に入らない。
+   ・列が5つ以上の表（見本の食品・化粧品・部品の価格表・寸法表など）がある区画は、段に入れず横いっぱいのまま（表を横すべりさせない・細切れにしない）。2段はその上と下で続く。
+   ・目印は商品の札（.rd-p2 > .v102l-itop＝商品の情報の画面にだけある・見本の古い形の食品・化粧品・部品にもある）。幅 1199px 以下・スマホ（専用の画面・パソコンの画面で見る 390）は何も変わらない。
+   ・区画は段の途中で切らない（break-inside: avoid）。ボタンの帯（AI の気づきを見る・営業用の資料を見る）は上の区画と同じ段に。
+   ・速さ（12/9）：書き方は class・id で絞れる形にする（ページの全部の要素に当たる形は「#well の子は横いっぱい」の1つだけ）。:is()・「〜の後ろの兄弟」（~）を一番右に置くと、全部の画面の全部の要素で前の兄弟をたどるため、画面の切り替えが遅くなった（12/8 の初めの形・zz/rd_v111two_v1.css）。
+   ・戻すとき：V111TWO.sw = false（html に .v111two-off が付き、1列に戻る）。 */
+@media (min-width: 1200px) {
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) {
+    column-count: 2;
+    column-gap: 22px;
+    column-fill: balance;
+  }
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > * {
+    column-span: all;
+  }
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-0,
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-0 ~ .c,
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-0 ~ .z7u-winbar {
+    column-span: none;
+    break-inside: avoid;
+  }
+  /* 列が5つ以上の表がある区画は横いっぱいのまま（区画の id ごとに書く＝ほかの画面の .c で中を調べない） */
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-0:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-1:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-2:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-3:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-4:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-5:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-6:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-7:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-8:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-9:has(.v186tw tr > :nth-child(5)),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #v83pxc:has(.v186tw tr > :nth-child(5)) {
+    column-span: all;
+  }
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > .z7u-winbar {
+    break-before: avoid;
+  }
+  /* 価格の条件の4つの箱（横4つ）は、段の幅では2つずつに */
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) #v83pxc dl.v83pxdl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* ① 強みのカード（横2つ）は、段の幅では1つずつ（題が1〜2字ずつ改行して読みにくくならないように） */
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-1 > .g2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* 通関統計の表（要る3列）と、列が4つまでの価格表・寸法表は、段の幅に収める＝文字の列だけ折り返す（金額・数の列は折り返さない）。横すべりを出さない */
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) .tw.v56tariff-bench > table,
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) .v186tw > table.v186t {
+    min-width: 0;
+    width: 100%;
+  }
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) .tw.v56tariff-bench > table td:not(.num),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) .tw.v56tariff-bench > table th:not(.num),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) .v186tw > table.v186t td:not(.num),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) .v186tw > table.v186t th:not(.num) {
+    white-space: normal;
+  }
+  /* 段の中の表は、アプリ本体が付ける「短い文字（9字まで）は折り返さない」印（.v92mnw・!important）も、入りきらないときは折り返す（金額・数の列 .num は折り返さない） */
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > .c:not(.v111two-full) .tw.v56tariff-bench > table td.v92mnw:not(.num),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > .c:not(.v111two-full) .tw.v56tariff-bench > table th.v92mnw:not(.num),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > .c:not(.v111two-full) .v186tw > table td.v92mnw:not(.num),
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > .c:not(.v111two-full) .v186tw > table th.v92mnw:not(.num) {
+    white-space: normal !important;
+  }
+  /* 通関統計の表の「関税込み概算」「価格設定の使い方」の列の最小の幅（150px・200px）を、段の幅では小さく（幅 1200px の細い段でも3列が入る） */
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) .tw.v56tariff-bench .v56tariff-lc {
+    min-width: 0;
+  }
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) .tw.v56tariff-bench .v56tariff-ac {
+    min-width: 120px;
+  }
+  /* それでも段に入りきらない表がある区画（例：幅 1200px で寸法の「W450×D520×H780mm」のように折り返せない文字の表）は、rd_v111two.js が .v111two-full を付けて横いっぱいに戻す */
+  /* （段に入れる書き方より強くするため、同じ形に .v111two-full を足す） */
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-0.v111two-full,
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > #sec-0 ~ .c.v111two-full {
+    column-span: all;
+  }
+  /* 商品の札と区画の目次の箱（.rd-p2）：横いっぱいの箱は中の余白が外に抜けないので、今までと同じ間に */
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > .rd-p2 > .v33tabs:last-child,
+  html:not(.v111two-off) #well:has(> .rd-p2 > .v102l-itop) > .rd-p2 > .v102l-itop:last-child {
+    margin-bottom: 0;
+  }
+}
