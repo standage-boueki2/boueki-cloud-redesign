@@ -1,0 +1,4 @@
+/* 22.12 zz（2026-12-10）：スマホ専用の画面のベルの一覧の先頭の1行（どの会社・商品の知らせか）。PC の .v112f-bco と同じ見た目 */
+.v112zz-bco{margin:0 0 10px;padding:10px 12px;border-radius:var(--rd-r2,10px);background:var(--rd-bg2,#f6f7f9);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.v112zz-bh{display:block;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.v112zz-bs{display:block;margin-top:2px;font-size:13px;color:var(--rd-ink2,#3D4E66)}

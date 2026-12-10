@@ -1,0 +1,42 @@
+/* 22.12 spd：ログインの待ちの表示（1つにまとめた窓）と、鍵が外れたあとの「仕上げています」の札。
+   回る印（ログインの間だけ・大森さんの指示「止まっていない印」）は transform の動き（画面づくりで忙しい間も、ブラウザの別の糸で動き続ける＝止まっていない印）。動きを減らす設定の人には回さない（秒は数え続ける）。
+   右端に :is()・~・* を使わない。色は刷新版の変数（--rd-*）。 */
+html.v112spd-old0 #k-lgwait, html.v112spd-old0 #v110spdLp { display: none !important; }
+.v112spd-lp { position: fixed; inset: 0; z-index: 2147482900; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; background: rgba(255, 255, 255, .93); font-family: "Noto Sans JP", sans-serif; }
+.v112spd-c { width: 100%; max-width: 540px; box-sizing: border-box; padding: 22px 24px; background: #fff; border: 1px solid var(--rd-line, #E6E9F0); border-radius: 16px; box-shadow: var(--rd-sh, 0 8px 28px rgba(16, 24, 40, .12)); }
+.v112spd-h { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.v112spd-t { font-size: 22px; font-weight: 900; color: var(--rd-ink, #101828); }
+.v112spd-sec { margin-left: auto; font-size: 16px; font-weight: 800; color: var(--rd-ink2, #475467); font-feature-settings: "tnum"; white-space: nowrap; }
+.v112spd-spin { flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--rd-line, #E6E9F0); border-top-color: var(--rd-or, #F26C0B); will-change: transform; animation: v112spdSpin .9s linear infinite; }
+.v112spd-now { margin: 0 0 12px; font-size: 19px; line-height: 1.45; font-weight: 800; color: var(--rd-ink, #101828); }
+.v112spd-bar { display: block; width: 100%; height: 12px; margin: 0 0 10px; border: 0; border-radius: 999px; overflow: hidden; background: var(--rd-line, #E6E9F0); appearance: none; -webkit-appearance: none; }
+.v112spd-bar::-webkit-progress-bar { background: var(--rd-line, #E6E9F0); border-radius: 999px; }
+.v112spd-bar::-webkit-progress-value { background: var(--rd-bl, #2E6BE6); border-radius: 999px; transition: width .3s ease-out; }
+.v112spd-bar::-moz-progress-bar { background: var(--rd-bl, #2E6BE6); border-radius: 999px; }
+.v112spd-left { margin: 0 0 12px; font-size: 19px; line-height: 1.45; font-weight: 800; color: var(--rd-bl, #2E6BE6); }
+.v112spd-lp.over .v112spd-left { color: #B54708; }
+.v112spd-st { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.v112spd-st li { font-size: 16px; line-height: 1.45; color: var(--rd-ink3, #667085); }
+.v112spd-st li.done { color: var(--rd-good, #067647); }
+.v112spd-st li.cur { color: var(--rd-ink, #101828); font-weight: 800; }
+.v112spd-why { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--rd-ink2, #475467); }
+.v112spd-why:empty { display: none; }
+.v112spd-alt { display: none; margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: #FFF6ED; border: 1px solid #FEDF89; }
+.v112spd-lp.vslow .v112spd-alt { display: block; }
+.v112spd-altp { margin: 0 0 10px; font-size: 16px; line-height: 1.6; color: var(--rd-ink, #101828); }
+.v112spd-rl { min-height: 44px; padding: 8px 18px; font-size: 16px; font-weight: 800; color: #fff; background: var(--rd-bl, #2E6BE6); border: 0; border-radius: 10px; cursor: pointer; }
+.v112spd-rl:focus-visible { outline: 3px solid #84ADFF; outline-offset: 2px; }
+.v112spd-src { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: var(--rd-ink3, #667085); }
+.v112spd-tail { position: fixed; left: 50%; bottom: 14px; z-index: 2147482900; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 9px 16px; border-radius: 999px; background: rgba(16, 24, 40, .88); color: #fff; font-size: 16px; line-height: 1.4; font-weight: 700; pointer-events: none; font-family: "Noto Sans JP", sans-serif; }
+.v112spd-tail .v112spd-spin { width: 16px; height: 16px; border-width: 2px; border-color: rgba(255, 255, 255, .3); border-top-color: #fff; }
+@media (max-width: 600px) {
+  .v112spd-c { padding: 18px 16px; }
+  .v112spd-t { font-size: 20px; }
+  .v112spd-now, .v112spd-left { font-size: 18px; }
+  .v112spd-sec, .v112spd-st li, .v112spd-why, .v112spd-altp, .v112spd-src { font-size: 17px; }
+  .v112spd-rl { font-size: 17px; width: 100%; }
+  /* 22.12 zz（12/10）：スマホでは下のタブ（高さ 64px）の文字にかぶらないよう、タブの上に出す */
+  .v112spd-tail { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); font-size: 17px; }
+}
+@keyframes v112spdSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .v112spd-spin { animation: none; border-top-color: var(--rd-line, #E6E9F0); border-right-color: var(--rd-or, #F26C0B); } }

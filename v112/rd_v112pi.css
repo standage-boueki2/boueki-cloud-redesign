@@ -1,0 +1,30 @@
+/* 22.12 pi：見積書（PI）の札の足し・見本の値の印・見本の PDF の窓・英語の住所 */
+.v112pi-x { margin: 6px 0 2px; display: grid; gap: 6px; min-width: 0; }
+.v112pi-sl { margin: 0; padding: 6px 9px; border-left: 3px solid #c2410c; background: #fff7ed; color: #7c2d12; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.v112pi-sl b { margin-right: 4px; }
+.v112pi-sl .v112pi-sb { margin: 4px 0 0 6px; padding: 2px 8px; font-size: 12px; line-height: 1.4; }
+.v112pi-tm { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 10px; font-size: 13px; line-height: 1.5; }
+.v112pi-tm dt { color: var(--mute, #64748b); font-weight: 600; }
+.v112pi-tm dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.v112pi-tm dd b { margin-right: 6px; }
+.v112pi-why { color: var(--mute, #475569); }
+.v112pi-tm .v112pi-bsel { grid-column: 2; }
+.v112pi-band { max-width: 100%; }
+mark.v112pi-sv { background: #ffedd5; color: inherit; outline: 1px dashed #c2410c; border-radius: 2px; padding: 0 1px; }
+.v112pi-was { display: none; }
+.v112pi-pw h3 { margin: 0 0 8px; }
+.v112pi-pw p { margin: 0 0 8px; line-height: 1.6; overflow-wrap: anywhere; }
+.v112pi-stop { padding: 6px 9px; border: 1px solid #fdba74; background: #fff7ed; border-radius: 6px; }
+.v112pi-stop b { display: block; color: #9a3412; }
+.v112pi-doc { color: var(--mute, #64748b); font-size: 12px; }
+.v112pi-pa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.v112pi-gv { margin: 4px 0 8px; padding: 5px 8px; background: #fff7ed; border-left: 3px solid #c2410c; font-size: 13px; line-height: 1.5; }
+.v112pi-ja { margin: 2px 0 8px; padding: 6px 8px; border: 1px dashed var(--line, #cbd5e1); border-radius: 6px; }
+.v112pi-jr { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.v112pi-jm, .v112pi-bh { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--mute, #475569); overflow-wrap: anywhere; }
+.v112pi-jm:empty { display: none; }
+@media (max-width: 600px) {
+  .v112pi-tm { grid-template-columns: minmax(0, 1fr); }
+  .v112pi-tm .v112pi-bsel { grid-column: 1; }
+  .v112pi-pa .btn { flex: 1 1 100%; }
+}

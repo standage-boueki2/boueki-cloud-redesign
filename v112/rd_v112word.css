@@ -1,0 +1,23 @@
+/* 22.12 word（2026-12-09）：略語に添える短い日本語・説明の窓の「用語集で〇〇を見る」・用語集のその語の目立たせ。
+   添える文字は空の印（span.w12-gl）の ::before の content（attr）で出す＝要素の文字は変わらない（rd_v112word.js）。V112WORD.sw = false で html.w12-off（全部消える） */
+.w12-gl{font-weight:inherit;text-decoration:none}
+.w12-gl::before{content:attr(data-w12gl);color:var(--rd-ink2,#3D4E66);font-weight:500;letter-spacing:0;white-space:normal}
+html.w12-off .w12-gl{display:none}
+/* 印の外に添えた語（表のマスなど）は、押すと小さな説明の窓 */
+.w12-gl:not(.w12-in){cursor:help}
+
+/* 説明の窓（印の外に添えた語）：22.07 zt の窓と同じ見た目 */
+#w12-tp{position:fixed;z-index:2147483000;box-sizing:border-box;padding:12px 14px;border-radius:12px;background:var(--rd-card,#FFFFFF);color:var(--rd-ink,#14233A);border:1px solid var(--rd-bl-line,#C9DDF6);box-shadow:var(--rd-sh2,0 10px 28px rgba(20,60,120,.12));font:400 15px/1.6 "Noto Sans JP",system-ui,sans-serif;max-width:calc(100vw - 24px)}
+#w12-tp b{display:block;margin:0 0 4px;font-weight:800;font-size:16px;color:var(--rd-bl,#1F6FD1);overflow-wrap:anywhere}
+#w12-tp p{margin:0;overflow-wrap:anywhere}
+/* 「用語集で〇〇を見る」（zt の窓と、この層の窓） */
+#k7-tp .w12-tpgo,#w12-tp .w12-tpgo{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--rd-bl-line,#C9DDF6)}
+#k7-tp .w12-go,#w12-tp .w12-go{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--rd-bl,#1F6FD1);font:800 16px/1.4 "Noto Sans JP",system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;text-align:left}
+#k7-tp .w12-go:focus-visible,#w12-tp .w12-go:focus-visible{outline:2px solid var(--rd-bl,#1F6FD1);outline-offset:2px}
+/* 刷新版の画面は OS が暗い色の設定でも明るい色のままなので、窓も明るい色のまま（前は OS の設定で窓だけ暗くなっていた） */
+
+/* 用語集：その語の行を目立たせる（荷主の画面・物流会社の窓） */
+html.rd .v90gll li.w12-hit,#k-gll li.w12-hit{outline:3px solid var(--rd-or2,#FF7A1A);outline-offset:1px;background:var(--rd-or-soft,#FFF3E6)}
+html.rd .v90gll li.w12-hit b,#k-gll li.w12-hit b{color:var(--rd-bl-deep,#0E3A75)}
+/* 押せる行（案件一覧）の中では、行の押し方のまま */
+tr[data-kact] .w12-gl{cursor:inherit}

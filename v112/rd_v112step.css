@@ -1,0 +1,35 @@
+/* 22.12 step の見た目（rd_v112step.js）。色は刷新版の変数（--rd-*）と ball の変数（お客様＝--v110-cust 青系・無いときは rd の青）だけ。
+   ボタンは高さ 44px 以上・文字 16px 以上（スマホ 17px）。動きは 0.2 秒以内の fade だけ。セレクターは class・id で絞る（ページ全部の要素に当たる形は使わない） */
+.v112s-bar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 12px; padding: 10px 14px; background: var(--v110-cust-soft, var(--rd-bl-soft, #EAF3FE)); border: 1px solid var(--v110-cust-line, var(--rd-bl-line, #C9DDF6)); border-radius: 12px; }
+.v112s-bar.v112s-ok { background: var(--rd-card, #fff); border-color: var(--v110-cust, var(--rd-bl, #1F6FD1)); }
+.v112s-t { flex: 1 1 260px; margin: 0; font-size: 17px; font-weight: 800; line-height: 1.5; color: var(--rd-ink, #14233A); }
+.v112s-t .v112s-l { font-weight: 800; color: var(--v110-cust-deep, var(--rd-bl-deep, #0E3A75)); }
+.v112s-t .v112s-x { font-size: 15px; font-weight: 700; color: var(--rd-ink2, #4A5A72); }
+.v112s-dots { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+.v112s-dots .v112s-d { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--v110-cust, var(--rd-bl, #1F6FD1)); background: transparent; box-sizing: border-box; }
+.v112s-d.on { background: var(--v110-cust, var(--rd-bl, #1F6FD1)); }
+.v112s-dots .v112s-dn { font-size: 15px; font-weight: 800; color: var(--v110-cust-deep, var(--rd-bl-deep, #0E3A75)); }
+html .v112s-bar .btn.v112s-go { min-height: 44px !important; font-size: 16px !important; padding: 8px 16px !important; flex: none; max-width: 100%; white-space: normal; }
+html .v112s-bar .btn.v112s-big { min-height: 48px !important; font-size: 17px !important; font-weight: 800; padding: 10px 22px !important; flex: none; max-width: 100%; white-space: normal; }
+/* 画面の中の欄（物流会社のレート・情勢メモ・出荷の予定）：札は小さく */
+.v112s-bar.v112s-inl { margin: 6px 0 8px; padding: 8px 12px; }
+.v112s-bar.v112s-inl .v112s-t { font-size: 16px; }
+/* 次に入れる欄（1つだけ）・押して移ったとき */
+html .v112s-next { outline: 3px solid var(--v110-cust, var(--rd-bl, #1F6FD1)) !important; outline-offset: 2px; box-shadow: 0 0 0 6px var(--v110-cust-soft, rgba(31, 111, 209, .16)) !important; transition: box-shadow .2s ease, outline-color .2s ease; }
+html .v112s-hit { box-shadow: 0 0 0 8px var(--v110-cust-line, rgba(31, 111, 209, .3)) !important; }
+/* そろったら今のボタンを大きく（画面の中の欄だけ） */
+html .btn.v112s-prim { min-height: 48px !important; font-size: 17px !important; font-weight: 800; padding: 10px 22px !important; }
+/* 宿題の窓：must の「そろった a / m」の行は、この札が同じ数を言うので隠す（札が無い・切り替えを外したときは元のまま） */
+dialog.v110m-sdlg.v112s-hwon .v110m-sl { display: none; }
+/* 宿題の窓は開くと must が1つ目の欄へ移る（下へ流れる）ので、PC では札を窓の上に留める（スマホは画面が狭いので留めない） */
+@media (min-width: 601px) { dialog.v110m-sdlg .v112s-bar.v112s-hw { position: sticky; top: 0; z-index: 2; } }
+/* 「出荷案件を作るのに足りない項目」の窓：1行目「足りないのは〇〇です」は札が同じことを言うので隠す（札が無いときは元のまま） */
+#dw .v112s-dup { display: none; }
+html.v112s-off .v112s-bar { display: none !important; }
+html.v112s-off dialog.v110m-sdlg.v112s-hwon .v110m-sl, html.v112s-off #dw .v112s-dup { display: block; }
+@media (max-width: 600px) {
+  .v112s-bar { padding: 10px 12px; }
+  .v112s-t { font-size: 17px; flex-basis: 100%; }
+  html .v112s-bar .btn.v112s-go, html .v112s-bar .btn.v112s-big { width: 100%; font-size: 17px !important; min-height: 48px !important; }
+}
+@media print { .v112s-bar { display: none !important; } }

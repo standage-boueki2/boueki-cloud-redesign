@@ -1,0 +1,33 @@
+/* 22.12 adm の見た目（第23回 UAT：商品・業種・数の内訳・同期中・AI の上限の警告の線）。色は刷新版の変数だけ */
+/* M1 商品・業種 */
+.v112adm-prod h4 { margin: 12px 0 4px; font-size: 14px; font-weight: 700; color: var(--rd-ink, var(--ink)); }
+.v112adm-prod .v112adm-st { margin: 4px 0 6px; font-size: 13px; line-height: 1.6; color: var(--rd-ink2, var(--ink-2)); }
+.v112adm-prod .v112adm-next { margin: 8px 0 2px; font-size: 13px; line-height: 1.6; color: var(--rd-ink2, var(--ink-2)); }
+.v112adm-tw { max-height: 420px; overflow: auto; }
+.v112adm-pt td, .v112adm-tt td, .v112adm-lt td { vertical-align: top; }
+.v112adm-pt td.num { white-space: nowrap; }
+.v112adm-pt small, .v112adm-tt small, .v112adm-lt small { color: var(--rd-ink3, var(--ink-3)); }
+.v112adm-pt .acode { font-size: 11px; color: var(--rd-ink3, var(--ink-3)); }
+.v112adm-pt tr.v112adm-hit td { background: var(--rd-or-soft, rgba(255, 196, 0, .14)); }
+.v112adm-btns { margin: 8px 0 4px; }
+.v112adm-btns .v112adm-b { min-height: 44px; font-size: 16px; padding: 8px 16px; }
+/* M2 数の内訳 */
+.v112adm-cnt { margin: 4px 0 6px; font-size: 13px; line-height: 1.6; color: var(--rd-ink2, var(--ink-2)); }
+/* M3 AI の上限の警告の線 */
+.v112adm-line { margin: 8px 0 6px; padding: 10px 12px; border: 1px solid var(--rd-line, var(--line, #e3e7ee)); border-radius: 8px; font-size: 13px; line-height: 1.6; }
+.v112adm-line .h { margin: 0 0 4px; font-weight: 700; color: var(--rd-ink, var(--ink)); }
+.v112adm-line .m, .v112adm-line .b { margin: 4px 0 0; color: var(--rd-ink2, var(--ink-2)); }
+.v112adm-line .v112adm-ln { white-space: nowrap; font-weight: 700; }
+.v112adm-lv0 { display: inline-block; margin-top: 2px; font-size: 10.5px; color: var(--rd-ink3, var(--ink-3)); }
+@media (max-width: 767px) {
+  .v112adm-btns .v112adm-b { font-size: 17px; width: 100%; }
+  /* スマホ幅：列を細くして1字ずつ折れないように、表は横に動かす（22.00 の「← 表は横に動かせます →」と同じ） */
+  .v112adm-tw, .v112adm-line .tw { overflow-x: auto; }
+  .v112adm-pt { min-width: 760px; }
+  .v112adm-tt { min-width: 560px; }
+  .v112adm-lt { min-width: 520px; }
+  .v112adm-pt td, .v112adm-tt td, .v112adm-lt td { word-break: normal; overflow-wrap: normal; }
+}
+/* 同期中：22.00 は待ちの間 #accnt（見出しの数）を隠す。22.12 はそこに「☁ 同期中」を入れるので、印のあるときだけ見せる */
+#accounts h3[data-v112sync] #accnt, #well #accounts h3[data-v112sync] #accnt { display: inline !important; }
+.v112adm-cp { font-size: 12px; font-weight: 400; color: var(--rd-ink3, var(--ink-3)); }
