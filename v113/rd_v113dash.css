@@ -1,0 +1,125 @@
+/* 22.13 dash：ホームの範囲の札・経営の数字・今日の1手の字・期限切れの1か所、案件の詳細の次にやること・流れ（ファネル）。
+   色は 22.10 ball の変数（お客様＝青系・STANDAGE＝緑系・赤は期限切れだけ）。style 属性は使わない。
+   どの決まりも、この層が入れた要素（.v113d-*・[data-v113dash]）だけに当てる（ページの全部の要素に当たる書き方をしない）。 */
+
+/* ── 見出しの帯（ホーム）：1段目＝見出し・P1 の1行・伴走の期間／2段目＝この会社の4つ（ball）／3段目＝全社の経営の数字。
+      ball の4つの数を見出しの右から2段目へ移す（中身は変えない）＝酒類のように4つが2段に折れていた所も1段になり、全体の高さの増えを抑える ── */
+html.rd .rd-hero.v113d-hero { flex-wrap: wrap; row-gap: 6px; }
+html.rd .rd-hero.v113d-hero .rd-bot { width: 40px !important; }
+html.rd .rd-hero.v113d-hero > .rd-ht { flex: 0 0 auto; flex-wrap: nowrap; }
+html.rd .rd-hero.v113d-hero > .rd-ht > h1 { flex: none; white-space: nowrap; }
+html.rd .rd-hero.v113d-hero > .v110b-kpi { flex: 1 1 100%; margin-left: 0; }
+html.rd .rd-hero.v113d-hero > .v113d-biz { flex: 1 1 100%; }
+/* P1：見出しの横の1行 */
+html.rd .rd-hero > p.v113d-p1 { flex: 1 1 240px; min-width: 0; margin: 0; font-size: 16px; font-weight: 700; color: var(--v110-cust-deep); line-height: 1.45; }
+
+/* ── P2：範囲の札 ── */
+.v113d-sc { display: inline-flex; align-items: center; flex: none; padding: 1px 8px; border-radius: 999px; font-size: 13px; font-weight: 800; line-height: 1.5; white-space: nowrap; border: 1px solid var(--v110-cust-line); background: var(--v110-cust-soft); color: var(--v110-cust-deep); }
+.v113d-sc.v113d-all { border-color: var(--v110-line); background: #F3F5F9; color: var(--v110-ink); }
+.v113d-sc.v113d-smp { border-color: #E6C98F; background: #FFF6E5; color: #7A5200; }
+.v110b-kpi > .v113d-scrow { align-self: center; }
+.v110b-kl > .v113d-sck { display: inline-flex; margin-left: 6px; font-size: 11px; padding: 0 6px; line-height: 1.35; vertical-align: 1px; }
+html.rd .rd-hero.v113d-hero > .v113d-sch { display: none; }
+.k-pills > .v113d-scp { align-self: center; }
+
+/* ── M3：経営の数字の行（見出しの帯の3段目・全幅）。タイルは ball の4つと同じ2行（1行目＝名前と短い添え書き・2行目＝数） ── */
+.v113d-biz { display: flex; align-items: stretch; flex-wrap: wrap; gap: 6px; margin: 0; }
+.v113d-bh { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+.v113d-bt { font-size: 13px; font-weight: 800; color: var(--v110-ink2); line-height: 1.2; white-space: nowrap; }
+.v113d-b { font: inherit; display: inline-flex; flex-direction: column; justify-content: center; min-width: 0; padding: 4px 12px; border: 1px solid var(--v110-line); border-radius: 10px; background: #fff; line-height: 1.25; text-align: left; color: var(--v110-ink); }
+.v113d-b.go { position: relative; min-height: 44px; font-size: 16px; padding-right: 30px; cursor: pointer; border-color: var(--v110-cust-line); }
+.v113d-b.go:hover, .v113d-b.go:focus-visible { background: var(--v110-cust-soft); }
+.v113d-b.go > .v113d-arr { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--v110-cust); font-size: 16px; }
+.v113d-bl { font-size: 12px; font-weight: 700; color: var(--v110-ink2); white-space: nowrap; }
+.v113d-bs { margin-left: 6px; font-weight: 600; }
+.v113d-bv { font-size: 16px; font-weight: 800; color: var(--v110-ink); white-space: nowrap; }
+.v113d-bv.none { font-size: 13.5px; color: var(--v110-ink2); }
+html.rd .rd-hero > p.v113d-scn { flex: 1 1 240px; min-width: 0; margin: 0; font-size: 14px; font-weight: 700; color: var(--v110-ink); line-height: 1.45; }
+html.rd .rd-hero > p.v113d-p1.v113d-off { display: none; }
+
+/* 狭い画面（700px 以下）：経営の数字は ball の札のすぐ後ろの1枚 */
+#well > .v113d-biz.v113d-bizw { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--v110-line); border-radius: var(--rd-r2, 12px); background: #fff; }
+
+/* ── P6：今日の1手の字。ball の大きな青いボタンの左上の角に重ねる札（縦の場所を取らない＝ゆったりでもボタンが最初の画面に残る）。
+      押す所はボタンのまま（札は押しても下のボタンに届く）。重ねるのはボタンの上の余白（10px）の中だけ ── */
+.v113d-one { position: relative; z-index: 1; align-self: flex-start; margin: 0 0 -14px 14px; padding: 1px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--v110-cust-line); color: var(--v110-cust-deep); font-size: 13px; font-weight: 800; line-height: 1.35; pointer-events: none; }
+
+/* ── P11・C6：期限切れ・止まっていること（1か所） ── */
+.v113d-late { margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--v110-line); border-left: 4px solid var(--v110-over); border-radius: var(--rd-r2, 12px); background: #fff; }
+.v113d-lh { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 8px; }
+.v113d-lh > b { font-size: 17px; font-weight: 800; color: var(--v110-ink); }
+.v113d-ln { font-size: 15px; font-weight: 800; color: var(--v110-ink2); }
+.v113d-lx { font-size: 13px; font-weight: 700; color: var(--v110-ink2); }
+.v113d-lnk { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--v110-cust-line); border-radius: 999px; background: #fff; color: var(--v110-cust-deep); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.v113d-ll { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px; }
+.v113d-lr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; width: 100%; min-height: 52px; padding: 6px 12px; border: 1px solid var(--v110-line); border-radius: 10px; background: #fff; color: var(--v110-ink); font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+.v113d-lr:hover, .v113d-lr:focus-visible { background: var(--v110-cust-soft); border-color: var(--v110-cust-line); }
+.v113d-lt { grid-column: 1; font-size: 16px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.v113d-ls { grid-column: 1; font-size: 13px; font-weight: 700; color: var(--v110-ink2); line-height: 1.4; }
+.v113d-lr > .v113d-arr { grid-column: 2; grid-row: 1 / span 2; color: var(--v110-cust); font-size: 18px; }
+.v113d-ld.over { color: var(--v110-over); font-weight: 800; }
+.v113d-ld.stall, .v113d-ld.case { color: #8A5A00; font-weight: 800; }
+
+/* ── M1：次にやること（この案件） ── */
+.v113d-next { margin: 0 0 14px; padding: 12px 16px; border: 1px solid var(--v110-cust-line); border-radius: var(--rd-r2, 12px); background: #fff; }
+.v113d-nh { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 8px; }
+.v113d-nh > b { font-size: 18px; font-weight: 800; color: var(--v110-ink); }
+.v113d-nl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.v113d-nl > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px 6px 10px; border: 1px solid var(--v110-line); border-radius: 10px; }
+.v113d-pr { display: inline-flex; justify-content: center; min-width: 44px; padding: 2px 8px; border-radius: 999px; font-size: 13px; font-weight: 800; line-height: 1.5; white-space: nowrap; border: 1px solid var(--v110-line); background: #F3F5F9; color: var(--v110-ink); }
+.v113d-pr.p1 { background: var(--v110-cust); border-color: var(--v110-cust); color: #fff; }
+.v113d-pr.p2 { background: var(--v110-cust-soft); border-color: var(--v110-cust-line); color: var(--v110-cust-deep); }
+.v113d-pr.over { background: var(--v110-over); border-color: var(--v110-over); color: #fff; }
+.v113d-nt { display: flex; flex-direction: column; min-width: 0; }
+.v113d-nt > b { font-size: 16px; font-weight: 800; color: var(--v110-ink); line-height: 1.4; overflow-wrap: anywhere; }
+.v113d-nt > small { font-size: 13px; font-weight: 700; color: var(--v110-ink2); line-height: 1.4; }
+.v113d-nb { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--v110-cust); color: #fff; font: inherit; font-size: 16px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.v113d-nb:hover, .v113d-nb:focus-visible { background: var(--v110-cust-deep); }
+.v113d-none { margin: 0; font-size: 15px; font-weight: 700; color: var(--v110-ink2); }
+
+/* ── M2：流れ（ファネル） ── */
+.v113d-fun > h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.v113d-fu { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.v113d-fu > li { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 6px 10px; border: 1px solid var(--v110-line); border-radius: 10px; background: #F7F9FC; }
+.v113d-fu > li.done { background: var(--v110-cust-soft); border-color: var(--v110-cust-line); }
+.v113d-fu > li.me { border: 2px solid var(--v110-cust); }
+.v113d-fl { font-size: 13px; font-weight: 800; color: var(--v110-ink2); white-space: nowrap; }
+.v113d-fn { font-size: 18px; font-weight: 800; color: var(--v110-ink); }
+.v113d-fr { font-size: 13px; font-weight: 800; color: var(--v110-cust-deep); min-height: 1.4em; }
+.v113d-fme { margin-top: 2px; padding: 0 6px; border-radius: 999px; background: var(--v110-cust); color: #fff; font-size: 12px; font-weight: 800; }
+
+/* ── 狭い画面 ── */
+@media (max-width: 900px) {
+  html.rd .rd-hero > p.v113d-p1, html.rd .rd-hero > p.v113d-scn { flex-basis: 100%; }
+  /* ball の4つは2列になる（ball の決まり）＝範囲の札は1行目に1つだけ置き、4つの前で折り返す */
+  html.rd .rd-hero.v113d-hero > .v110b-kpi > .v113d-scrow { display: none; }
+  html.rd .rd-hero.v113d-hero > .v113d-sch { display: inline-flex; align-self: center; }
+  .v113d-bh { flex: 1 1 100%; flex-direction: row; align-items: center; gap: 8px; }
+  .v113d-b { flex: 1 1 calc(50% - 6px); }
+  .v113d-fu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  /* 狭い画面：「案件」の見出しの横は伴走の期間の札が使っている＝P1 の1行は出さない（出すと今日の1手が1段下がる。今日の1手の札がその役） */
+  html.rd .rd-hero > p.v113d-p1 { display: none; }
+  html.rd .rd-hero.v113d-hero { row-gap: 4px; }
+  /* 範囲の札は伴走の期間の札の横に入らない（1段増えて今日の1手が下がる）＝狭い画面は出さない。経営の数字の1枚の「全社」の札と、数ごとの札（範囲が違うとき）は出す */
+  html.rd .rd-hero.v113d-hero > .v113d-sch { display: none; }
+  #well > .v113d-biz > p.v113d-scn { flex: 1 1 100%; margin: 2px 0 0; font-size: 15px; }
+  .v113d-biz { gap: 4px; }
+  .v113d-b { flex: 1 1 calc(50% - 4px); }
+  .v113d-one { margin: -2px 0 -16px 12px; }
+  .v113d-ll { grid-template-columns: minmax(0, 1fr); }
+  .v113d-lt, .v113d-nt > b, .v113d-nb, .v113d-lnk, .v113d-lr, .v113d-b.go { font-size: 17px; }
+  .v113d-nl > li { grid-template-columns: auto minmax(0, 1fr); }
+  .v113d-nl > li > .v113d-nb { grid-column: 1 / -1; justify-content: center; }
+  .v113d-fu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 案件一覧：見本の印は1行に1つ（nav の知らせ）。名前の頭に「[見本]」がある行は札を隠す。札が2つ（22.91 の後に 22.90）の行は後ろを隠す。
+   名前の箱（.k-v90nm）の title は名前そのもの（22.90・22.91 が付ける）。文字・名前は変えない */
+html.v113d-smp1 .c-who .k-v90nm[title^="[見本]"] + .k-tag.k-v91smp,
+html.v113d-smp1 .c-who .k-v90nm[title^="[見本]"] + .k-tag.k-v90smp,
+html.v113d-smp1 .c-who .k-tag.k-v91smp + .k-tag.k-v90smp { display: none; }
+
+/* STANDAGE の列の下：「担当 CS／FS」の意味の1行（word の知らせ） */
+.v113d-abbr { margin: 6px 2px 0; font-size: 14px; line-height: 1.45; color: var(--v110-ink2); }

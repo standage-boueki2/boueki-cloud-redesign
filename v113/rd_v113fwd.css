@@ -1,0 +1,19 @@
+/* 22.13 fwd の見た目（第24回 UAT F1・R3：物流会社のホームの「AI の自動回答」）。色は刷新版の変数だけ・文字 16px（スマホ 17px）・ボタン 44px 以上 */
+/* 22.12 の「そのまま出せる見積を増やすには」は、この欄が同じことを言う間だけ出さない（組み直す依頼が残っていない間） */
+html.v113f-on #well [data-v112f="way"] { display: none; }
+.v113f-auto { margin: 10px 0 12px; padding: 12px 14px; border: 1px solid var(--rd-line, var(--line, #e3e7ee)); border-radius: var(--rd-r, 10px); background: var(--rd-card, var(--surface, #fff)); }
+.v113f-h { margin: 0 0 6px; font-size: 17px; font-weight: 800; color: var(--rd-ink, var(--ink)); }
+.v113f-h4 { margin: 12px 0 4px; font-size: 16px; font-weight: 700; color: var(--rd-ink, var(--ink)); }
+.v113f-st, .v113f-num, .v113f-ibl { margin: 0 0 6px; font-size: 16px; line-height: 1.6; color: var(--rd-ink2, var(--ink-2)); }
+.v113f-num { font-weight: 700; color: var(--rd-ink, var(--ink)); }
+.v113f-rows, .v113f-why { margin: 4px 0 8px; padding-left: 20px; font-size: 16px; line-height: 1.6; color: var(--rd-ink, var(--ink)); }
+.v113f-wr { margin: 4px 0; }
+.v113f-wr span { display: block; }
+/* ボタンは #well の .btn の決まり（14px・43px）より強く */
+.v113f-b, #well .v113f-auto .btn.v113f-b, html.rd #well .v113f-auto .btn.v113f-b { min-height: 44px !important; font-size: 16px; padding: 8px 16px; margin: 4px 0; max-width: 100%; white-space: normal; }
+/* 22.10 の「出せる状態」のタイルの理由の行（0件で組み直し待ちも 0 のとき） */
+.v113f-rdyl, html body #well .v113f-rdyl { display: block; margin-top: 4px; font-size: 16px !important; line-height: 1.45; font-weight: 400; color: var(--rd-ink2, var(--ink-2)); white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .v113f-h { font-size: 18px; }
+  .v113f-h4, .v113f-st, .v113f-num, .v113f-ibl, .v113f-rows, .v113f-why, .v113f-rdyl, html body #well .v113f-rdyl, .v113f-b, #well .v113f-auto .btn.v113f-b, html.rd #well .v113f-auto .btn.v113f-b { font-size: 17px !important; }
+}

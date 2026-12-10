@@ -1,0 +1,39 @@
+/* 22.13 num：分野別のバー（M4）・変わった理由（C1）。色は成長の輪の分野の色（GROW_COL）と同じ。
+   全部の要素に当たる形（一番右に :is・~・*）は使わない */
+#well .c.grow .v113n-bars{margin:6px 0 12px}
+#well .c.grow .v113n-bl{list-style:none;margin:0;padding:0;display:grid;row-gap:6px}
+#well .c.grow .v113n-br{display:grid;grid-template-columns:minmax(7.6em,max-content) minmax(72px,1fr) 3.4em minmax(0,max-content);align-items:center;column-gap:10px;font-size:15px;line-height:1.4;color:var(--k-ink,#13233B)}
+#well .c.grow .v113n-bn{font-weight:700;white-space:nowrap}
+#well .c.grow .v113n-bn > span{margin-right:4px}
+#well .c.grow .v113n-bp{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+#well .c.grow .v113n-bs{color:var(--k-ink2,#44546B);font-weight:600;font-size:13.5px;white-space:nowrap}
+#well .c.grow .v113n-pg{-webkit-appearance:none;appearance:none;display:block;width:100%;height:10px;border:0;border-radius:999px;background:#EEF2F7;overflow:hidden}
+#well .c.grow .v113n-pg::-webkit-progress-bar{background:#EEF2F7;border-radius:999px}
+#well .c.grow .v113n-pg::-webkit-progress-value{background:var(--or,#F26C0B);border-radius:999px}
+#well .c.grow .v113n-pg::-moz-progress-bar{background:var(--or,#F26C0B);border-radius:999px}
+#well .c.grow .v113n-pg[data-k="market"]::-webkit-progress-value{background:var(--bl,#2563EB)}
+#well .c.grow .v113n-pg[data-k="fb"]::-webkit-progress-value{background:var(--good,#16A34A)}
+#well .c.grow .v113n-pg[data-k="dialog"]::-webkit-progress-value{background:#9B6BD6}
+#well .c.grow .v113n-pg[data-k="practice"]::-webkit-progress-value{background:#2AA7A0}
+#well .c.grow .v113n-pg[data-k="data"]::-webkit-progress-value{background:#8A97A6}
+#well .c.grow .v113n-pg[data-k="market"]::-moz-progress-bar{background:var(--bl,#2563EB)}
+#well .c.grow .v113n-pg[data-k="fb"]::-moz-progress-bar{background:var(--good,#16A34A)}
+#well .c.grow .v113n-pg[data-k="dialog"]::-moz-progress-bar{background:#9B6BD6}
+#well .c.grow .v113n-pg[data-k="practice"]::-moz-progress-bar{background:#2AA7A0}
+#well .c.grow .v113n-pg[data-k="data"]::-moz-progress-bar{background:#8A97A6}
+#well .c.grow .v113n-bx{margin:8px 0 0;font-size:13.5px;color:var(--k-ink2,#44546B);font-weight:600;line-height:1.5}
+/* 釣り合い：分野の行の ％ と細いバーは上のバー（M4）と同じ＝隠す（点・根拠・次の一手は残す） */
+#well .c.grow .growcats.v113n-on .growcat .gpc,
+#well .c.grow .growcats.v113n-on .growcat .gbar{display:none}
+#well .c.grow .v113n-why,
+#well .v113n-why{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--k-ink2,#44546B);line-height:1.5}
+/* 成長度の札：この画面で変わったときだけ「+1」（理由は札の説明と AI商社マンの画面に） */
+#rdjny .v101d-grow[data-v113nd]::after,
+#well .k-lvchip[data-v113nd]::after{content:attr(data-v113nd);margin-left:4px;font-size:12.5px;font-weight:800;color:var(--good,#16A34A);font-variant-numeric:tabular-nums}
+#rdjny .v101d-grow[data-v113nd^="-"]::after,
+#well .k-lvchip[data-v113nd^="-"]::after{color:var(--k-ink2,#44546B)}
+/* スマホ・狭い幅：内訳は2行目に */
+@media (max-width: 640px){
+  #well .c.grow .v113n-br{grid-template-columns:minmax(6.6em,max-content) minmax(56px,1fr) 3.2em;column-gap:8px;font-size:15px}
+  #well .c.grow .v113n-bs{grid-column:1 / -1;white-space:normal;font-size:13px}
+}

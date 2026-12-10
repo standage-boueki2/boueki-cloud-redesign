@@ -1,0 +1,44 @@
+/* 22.13 adm の見た目（第24回 UAT 7章：業種を足す・直す／予算の欄／実際に届く先）。色は刷新版の変数だけ・文字 16px（スマホ 17px）・ボタン 44px 以上
+   管理コンソールは 13〜14px の決まりが多い（.v112adm-prod h4・.v112adm-line・.tw td・html.rd .dw input.sel など）＝先頭に html body を付けて、足した部品だけ確実に 16px・44px にする */
+/* A1：「次の版です」の1行は、足す・直すの欄を出している間だけ外す */
+html.v113adm-a1 #v112admProd .v112adm-next { display: none; }
+html body .v113adm-cat { margin: 12px 0 4px; padding: 10px 12px; border: 1px solid var(--rd-line, var(--line, #e3e7ee)); border-radius: 8px; }
+html body .v113adm-cat h4.v113adm-ch, html body .v113adm-dig h4.v113adm-dh { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--rd-ink, var(--ink)); }
+html body p.v113adm-where, html body p.v113adm-note, html body p.v113adm-ds { margin: 4px 0 8px; font-size: 16px; line-height: 1.6; color: var(--rd-ink2, var(--ink-2)); }
+html body .v113adm-cf, html body .v113adm-bf { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; }
+html body .v113adm-cf label.v113adm-lb, html body .v113adm-bf label.v113adm-lb { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 200px; font-size: 16px; line-height: 1.5; color: var(--rd-ink2, var(--ink-2)); }
+html body .v113adm-cf .sel.v113adm-in, html body .v113adm-bf .sel.v113adm-in { min-height: 44px !important; font-size: 16px; width: 100%; box-sizing: border-box; }
+html body .v113adm-cbs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+html body .v113adm-cat .btn.v113adm-b, html body .v113adm-bud .btn.v113adm-b { min-height: 44px !important; font-size: 16px; padding: 8px 16px; }
+html body p.v113adm-msg { margin: 6px 0 0; font-size: 16px; color: var(--rd-ink2, var(--ink-2)); }
+html body p.v113adm-msg:empty { display: none; }
+/* A2：予算の欄 */
+html body .v113adm-bud { margin: 10px 0 2px; padding-top: 8px; border-top: 1px dashed var(--rd-line, var(--line, #e3e7ee)); }
+html body p.v113adm-bh { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--rd-ink, var(--ink)); }
+/* A3：実際に届く先 */
+html body .v113adm-dig { margin: 8px 0 4px; }
+#digOut .v113adm-old { display: none; }
+html body .v113adm-dtw { max-height: none; }
+html body table.v113adm-dt, html body table.v113adm-dt th, html body table.v113adm-dt td { font-size: 16px; }
+html body table.v113adm-dt td { vertical-align: top; }
+html body .v113adm-who b { display: block; }
+html body .v113adm-code, html body .v113adm-to, html body .v113adm-sm { display: block; color: var(--rd-ink2, var(--ink-2)); }
+html body .v113adm-dt .v113adm-sm { font-size: 16px; }
+html body table.v113adm-dt td.v113adm-st { white-space: nowrap; font-weight: 700; }
+html body table.v113adm-dt td.v113adm-st.ok { color: var(--rd-good, var(--good)); }
+html body table.v113adm-dt td.v113adm-st.stop, html body table.v113adm-dt td.v113adm-st.unk { color: var(--rd-ink2, var(--ink-2)); }
+html body .v113adm-nx { display: block; color: var(--rd-ink2, var(--ink-2)); }
+/* スマホで表を縦に並べたときだけ出す見出し（PC は表の見出しがあるので出さない） */
+html body .v113adm-dt .v113adm-lbl { display: none; }
+@media (max-width: 767px) {
+  html body .v113adm-cat h4.v113adm-ch, html body .v113adm-dig h4.v113adm-dh, html body p.v113adm-where, html body p.v113adm-note, html body p.v113adm-ds, html body .v113adm-cf label.v113adm-lb, html body .v113adm-bf label.v113adm-lb,
+  html body .v113adm-cf .sel.v113adm-in, html body .v113adm-bf .sel.v113adm-in, html body .v113adm-cat .btn.v113adm-b, html body .v113adm-bud .btn.v113adm-b, html body p.v113adm-msg, html body p.v113adm-bh,
+  html body table.v113adm-dt, html body table.v113adm-dt th, html body table.v113adm-dt td, html body .v113adm-dt .v113adm-sm { font-size: 17px; }
+  html body .v113adm-cf label.v113adm-lb, html body .v113adm-bf label.v113adm-lb { flex-basis: 100%; }
+  html body table.v113adm-dt thead { display: none; }
+  html body .v113adm-dt .v113adm-lbl { display: inline; font-weight: 700; color: var(--rd-ink2, var(--ink-2)); }
+  /* ボタンは 17px（入力欄はアプリ全体の決まり #well input … 16px!important＝スマホの拡大を防ぐ に合わせる） */
+  html body .v113adm-cat .btn.v113adm-b, html body .v113adm-bud .btn.v113adm-b { font-size: 17px !important; }
+  html body table.v113adm-dt, html body table.v113adm-dt tbody, html body table.v113adm-dt tr, html body table.v113adm-dt td { display: block; width: 100%; box-sizing: border-box; }
+  html body table.v113adm-dt tr.v113adm-dr { border-bottom: 1px solid var(--rd-line, var(--line, #e3e7ee)); padding: 4px 0; }
+}

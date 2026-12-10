@@ -1,0 +1,27 @@
+/* 22.13 pi：発行の前に直す手順（P4・R2）・PI の札の1行・受注の札の見本の1行（S3）・案件の詳細の条件の「?」（S1） */
+.v113pi-steps { box-sizing: border-box; margin: 10px 0 4px; padding: 12px 14px; border: 1px solid var(--rd-bl-line, #C9DDF6); border-left: 4px solid var(--rd-bl, #1F6FD1); border-radius: 10px; background: var(--rd-card, #fff); min-width: 0; }
+.v113pi-sh { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 15px; line-height: 1.45; }
+.v113pi-sn { padding: 1px 8px; border-radius: 999px; background: #eff6ff; color: #1e40af; font-size: 13px; font-weight: 700; }
+.v113pi-sp { margin: 0 0 8px; font-size: 13px; line-height: 1.6; color: var(--ink-2, #334155); overflow-wrap: anywhere; }
+.v113pi-ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.v113pi-li { margin: 0; padding: 0 0 0 2px; font-size: 13.5px; line-height: 1.6; min-width: 0; overflow-wrap: anywhere; }
+.v113pi-li::marker { font-weight: 800; color: var(--rd-bl, #1F6FD1); }
+.v113pi-li.ok::marker { color: #15803d; }
+.v113pi-lt { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.v113pi-ok { color: #15803d; font-weight: 700; font-size: 13px; }
+.v113pi-now { margin: 1px 0 0; color: var(--ink-2, #334155); }
+.v113pi-how { margin: 1px 0 0; color: var(--ink-2, #334155); }
+.v113pi-hl { font-weight: 700; margin-right: 2px; }
+.v113pi-la { margin-top: 4px; }
+html.rd .v113pi-steps .btn.v113pi-b, html.rd #well .v113pi-steps .btn.v113pi-b { font-size: 16px; min-height: 44px; padding: 8px 16px; line-height: 1.3; }
+.v113pi-cl { margin: 6px 0 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; line-height: 1.55; color: var(--ink-2, #334155); overflow-wrap: anywhere; }
+html.rd .v113pi-cl .btn.v113pi-cb, html.rd #well .v113pi-cl .btn.v113pi-cb { font-size: 16px; min-height: 44px; padding: 8px 16px; line-height: 1.3; }
+#v92r4a-yel.v113pi-dup { display: none; }
+#v92r4a-yel.v113pi-smp { border-color: #fdba74; border-left-color: #c2410c; background: #fff7ed; }
+html.rd .k-cdside dd[data-v113pi-cond] abbr::after { content: none !important; display: none !important; }
+@media (max-width: 600px) {
+  .v113pi-steps { padding: 10px 10px; }
+  .v113pi-ol { padding-left: 18px; }
+  html.rd .v113pi-steps .btn.v113pi-b, html.rd #well .v113pi-steps .btn.v113pi-b { width: 100%; font-size: 17px; min-height: 48px; }
+  html.rd .v113pi-cl .btn.v113pi-cb, html.rd #well .v113pi-cl .btn.v113pi-cb { font-size: 17px; min-height: 48px; }
+}

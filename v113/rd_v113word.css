@@ -1,0 +1,11 @@
+/* 22.13 word（2026-12-10）：P7 の1行の意味（22.12 word の添え字 span.w12-gl の ::before をそのまま使う＝画面の文字・入力欄の値・コピーに入らない）。
+   ここで足すのは、③で 22.12 の添えない所（押せる行・表のマス）に置いた添え字の見た目だけ。CSS はクラスで絞る（ページの全部の要素に当たる書き方はしない） */
+/* 数字の横の意味は、数字と同じ行で折り返せるように（表のマスの幅を広げない） */
+.w12-gl.w13-num::before{white-space:normal;overflow-wrap:anywhere}
+html.w13-off .w12-gl.w13-add{display:none}
+/* 表の見出しの略語の意味は、その列の最初の数字のマスに「（MOQ＝…）」。マスの幅を広げず、数字の下に折り返す */
+td .w12-gl.w13-col::before{display:block;line-height:1.4;font-weight:400;text-align:inherit}
+/* 22.12 の添え字を見直すまで（描いた後の手が空いた時・最長1秒）は、まだ見ていない添え字の字を出さない（短い名前→意味の入れ替わり・数字の横への移動のちらつきを出さない） */
+html.w13-wait .w12-gl:not([data-w13s])::before{visibility:hidden}
+/* 釣り合い：すぐ前の日本語と同じ言葉の添え字（「最小発注数量（MOQ（最小発注数量））」）は出さない */
+.w12-gl.w13-dup{display:none}

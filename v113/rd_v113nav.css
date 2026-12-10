@@ -1,0 +1,65 @@
+/* 22.13 nav（2026-12-10）：現在地と移動。切り替え＝<html> の v113nw（P6）・v113ns（W3 の STEP の番号）・.k-plgrid.v113n-split（R1）。色は rd の変数だけ */
+
+/* ───── P6 前半：左のメニューを1行で読める幅に（文字の大きさに合わせる） ─────
+   原因①：💡の札（22.07 zu の ::after）の font の書き方が無効（"800 12px/20px inherit"）で、札が項目の文字の大きさのまま縦に2段に折れていた → 札の文字を 12px・1行に
+   原因②：メニューの幅 248px が、文字の大きさ「ゆったり」（#rdside zoom 1.05）でも同じ → ゆったりでは 248×1.05≒262px（.app の左の列は元から 262px＝本文の幅は減らない）
+   原因③：項目の左右の余白・アイコンとのすき間・字間（.02em）→ 少し詰め、和文の詰め（palt）で読みやすさは保つ */
+html.rd.v113nw.rd-nav #rdside{padding-left:10px;padding-right:10px}
+html.rd.v113nw #rdside .rd-ni{letter-spacing:0}
+html.rd.v113nw #rdside .rd-ni > span{font-feature-settings:"palt" 1}
+html.rd.v113nw #rdside .rd-allb .rd-ni{gap:7px;padding-left:9px;padding-right:6px}
+html.rd.v113nw.z7u [data-z7utip]::after{white-space:nowrap;flex:none;font-size:12px;font-weight:800;line-height:20px}
+html.rd.v113nw #rdside .rd-ni[data-z7utip]::after{padding:0 6px;margin-left:4px}
+@media (min-width:821px){
+  html.rd.v113nw body.dens-comfy aside.side{width:262px;min-width:262px}
+}
+
+/* ───── W3：すべての機能の項目に、上の帯（貿易ジャーニー）と同じ STEP の番号。いまの STEP（帯の「いまここ」）はオレンジ ───── */
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk]::before{order:9;flex:none;margin-left:auto;min-width:22px;height:20px;padding:0 5px;border-radius:10px;background:var(--rd-bg2);color:var(--rd-ink2);font-size:12px;font-weight:800;line-height:20px;text-align:center;font-feature-settings:"tnum" 1}
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk] .rd-bdg{order:8}
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="dash:prod"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="item"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="up"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="srcs"]::before{content:"01"}
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="cty"]::before{content:"02"}
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ops:reg"]::before{content:"03"}
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="deck"]::before{content:"04"}
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="db"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="deal"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="msg"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="memo"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="rqp"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="tcd"]::before{content:"05"}
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="legal"]::before{content:"06"}
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ops:doc"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ops:ship"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ops:ord"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ops:file"]::before,
+html.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ship"]::before{content:"07"}
+html.rd.v113ns[data-v113now="1"] #rdside .rd-allb .rd-ni[data-rdk="dash:prod"]::before,
+html.rd.v113ns[data-v113now="1"] #rdside .rd-allb .rd-ni[data-rdk="item"]::before,
+html.rd.v113ns[data-v113now="1"] #rdside .rd-allb .rd-ni[data-rdk="up"]::before,
+html.rd.v113ns[data-v113now="1"] #rdside .rd-allb .rd-ni[data-rdk="srcs"]::before,
+html.rd.v113ns[data-v113now="2"] #rdside .rd-allb .rd-ni[data-rdk="cty"]::before,
+html.rd.v113ns[data-v113now="3"] #rdside .rd-allb .rd-ni[data-rdk="ops:reg"]::before,
+html.rd.v113ns[data-v113now="4"] #rdside .rd-allb .rd-ni[data-rdk="deck"]::before,
+html.rd.v113ns[data-v113now="5"] #rdside .rd-allb .rd-ni[data-rdk="db"]::before,
+html.rd.v113ns[data-v113now="5"] #rdside .rd-allb .rd-ni[data-rdk="deal"]::before,
+html.rd.v113ns[data-v113now="5"] #rdside .rd-allb .rd-ni[data-rdk="msg"]::before,
+html.rd.v113ns[data-v113now="5"] #rdside .rd-allb .rd-ni[data-rdk="memo"]::before,
+html.rd.v113ns[data-v113now="5"] #rdside .rd-allb .rd-ni[data-rdk="rqp"]::before,
+html.rd.v113ns[data-v113now="5"] #rdside .rd-allb .rd-ni[data-rdk="tcd"]::before,
+html.rd.v113ns[data-v113now="6"] #rdside .rd-allb .rd-ni[data-rdk="legal"]::before,
+html.rd.v113ns[data-v113now="7"] #rdside .rd-allb .rd-ni[data-rdk="ops:doc"]::before,
+html.rd.v113ns[data-v113now="7"] #rdside .rd-allb .rd-ni[data-rdk="ops:ship"]::before,
+html.rd.v113ns[data-v113now="7"] #rdside .rd-allb .rd-ni[data-rdk="ops:ord"]::before,
+html.rd.v113ns[data-v113now="7"] #rdside .rd-allb .rd-ni[data-rdk="ops:file"]::before,
+html.rd.v113ns[data-v113now="7"] #rdside .rd-allb .rd-ni[data-rdk="ship"]::before{background:var(--rd-or);color:var(--rd-card)}
+
+/* ───── R1：商品一覧の主の一覧＝いま見ている会社の商品（カードは動かさず、並びだけ CSS の order で） ───── */
+html.rd .k-plgrid.v113n-split > .v113n-gm{order:0}
+html.rd .k-plgrid.v113n-split > .k-pc.v113n-mine{order:1}
+html.rd .k-plgrid.v113n-split > .v113n-go{order:2;margin-top:10px;padding-top:16px;border-top:1px solid var(--rd-line)}
+html.rd .k-plgrid.v113n-split > .k-pc.v113n-oth{order:3}
+html.rd .k-plgrid > .v113n-gh{grid-column:1 / -1;margin:0;font-size:18px;font-weight:800;line-height:1.4;color:var(--rd-ink)}
+html.rd .k-plgrid > .v113n-gh.v113n-go{color:var(--rd-ink2)}
