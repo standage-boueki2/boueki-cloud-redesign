@@ -351,6 +351,7 @@
   async function fwdPush() {
     const X = X12(); if (!X || !X.rb || !X.rb.map) return null;
     if (V.st.fwd === "demo" || V.st.srv === "old") return null; /* 体験用・置き場所の無いサーバーと分かったら送らない */
+    if (!V.st.srv || !V.st.fwd) { if ((V._fwdWait = (V._fwdWait || 0) + 1) <= 12) schedFwd(); return null; } /* 開いたときの読み（置き場所があるか・体験用か）が済むまで待つ */
     const map = X.rb.map, ids = Object.keys(map);
     if (!ids.length) return null;
     let s = ""; try { s = JSON.stringify(map); } catch (e) { s = ""; }
@@ -420,7 +421,7 @@
     clearTimeout(tChk);
     tChk = setTimeout(() => {
       if (isAdm()) { if (on("cat") || on("bud")) admSync(); }
-      else if (isFwd()) { custSync().then(() => fwdSync()); }
+      else if (isFwd()) { custSync().then(() => (V.st.srv === "old" ? null : fwdSync())); } /* 置き場所が無いと分かったら、物流会社の置き場所も聞かない */
       else custSync();
     }, 1200);
     cnt("check");
