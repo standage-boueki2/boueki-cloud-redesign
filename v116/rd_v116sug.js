@@ -66,7 +66,9 @@
     const css2 = [css, bellCss()].filter(Boolean).join("\n");
     if (st.textContent !== css2) st.textContent = css2;
     const tt = on("badge") && C.pk ? badgeTitle(C) : "";
-    if (on("badge")) $$("[data-v113nt]").forEach(numTitleOff);
+    // まとめ役（12/13）：外すのは num の「💡 この画面の提案」の1行（[data-z7utip] に付く）だけ。成長度の札（22.13 num C1 の「変わった理由」）は外さない。
+    // 前は [data-v113nt] を全部外していて、num が次の描き直しで札に付け直す → 外す → … が #well の中で回り、純米大吟醸の AI商社マンの画面が止まっていた（回帰 zua t_must）
+    if (on("badge")) $$("[data-z7utip][data-v113nt]:not([data-v101-deal-grow]):not(.k-lvchip)").forEach(numTitleOff);
     $$(AIBTN).forEach((b) => {
       const mine = b.getAttribute("data-v116st");
       const cur = b.getAttribute("title") || "";
@@ -129,8 +131,11 @@
       box.__sig = sig; cnt("box");
     }
     const one = $(":scope > .z6-one", w), hero = $(":scope > .rd-hero", w);
-    const after = one || hero;
-    if (after) { if (after.nextElementSibling !== box) after.after(box); } else if (w.firstElementChild !== box) w.prepend(box);
+    // まとめ役（12/13）：22.08 zua の提案の箱（.z8a-tips）も「見出しのすぐ後ろ」に置く決まり。両方が同じ場所を取り合うと、描き直しのたびに入れ替わって
+    // #well が変わり続け、AI商社マンの画面が止まっていた。z8a の箱がすぐ後ろにあれば、その後ろに置く（z8a の箱は上の CSS で隠れているので、見た目は見出しのすぐ下）
+    let after = one || hero;
+    if (after) { let nx = after.nextElementSibling; while (nx && nx !== box && nx.classList && nx.classList.contains("z8a-tips")) { after = nx; nx = nx.nextElementSibling; } }
+    if (after) { if (after.nextElementSibling !== box) after.after(box); } else if (w.firstElementChild !== box) { const z8 = $(":scope > .z8a-tips", w); if (z8 && w.firstElementChild === z8) { if (z8.nextElementSibling !== box) z8.after(box); } else w.prepend(box); }
   }
   // すべて見る：7つのフェーズ（いまのフェーズを先に）
   let DLG = null;
