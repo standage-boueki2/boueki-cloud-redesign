@@ -1,0 +1,14 @@
+/* 22.16 aiq の見た目（logic_v2216aiq.js・rd_v116aiq.js）。色は刷新版の変数（--rd-*）だけ。class で絞る（全部の要素に当たる形・:is()・~ は使わない）。 */
+/* P2-国・a 候補から外した国（候補3か国の答えの中・番号の並びのすぐ下） */
+.v116aiq-out { margin: 2px 0 10px; padding: 8px 12px; border-left: 3px solid var(--rd-or, #F8951D); border-radius: 6px; background: var(--rd-or-soft, #FFF3E6); line-height: 1.6; }
+.v116aiq-out .v116aiq-oh { margin: 0 0 4px; font-weight: 700; color: var(--rd-ink, #14233A); }
+.v116aiq-ol { margin: 0; padding-left: 1.2em; }
+.v116aiq-ol > li { margin: 0 0 4px; color: var(--rd-ink2, #4A5A72); overflow-wrap: anywhere; }
+.v116aiq-ol > li > b { color: var(--rd-ink, #14233A); }
+.v116aiq-ol > li > a { color: var(--rd-bl, #0064BF); overflow-wrap: anywhere; }
+/* P2-数 前提の1行（AI の答えの頭） */
+.v116aiq-pre { margin: 0 0 8px; padding: 6px 10px; border-radius: 6px; background: var(--rd-bg2, #F4F7FB); color: var(--rd-ink, #14233A); font-size: 0.92em; line-height: 1.6; overflow-wrap: anywhere; }
+.v116aiq-pre .v116aiq-pm { color: var(--rd-ink3, #6B7A90); }
+/* 自由入力の答えが、売れない国を候補として書いたとき */
+.v116aiq-ban { margin: 0 0 8px; padding: 8px 12px; border-left: 3px solid var(--rd-crit, #D64545); border-radius: 6px; background: var(--rd-crit-soft, #FDECEC); line-height: 1.6; }
+.v116aiq-ban > p { margin: 0 0 4px; color: var(--rd-ink, #14233A); }

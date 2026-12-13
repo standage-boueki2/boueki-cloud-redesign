@@ -1,0 +1,45 @@
+/* 22.16 aiw の見た目（rd_v116aiw.js・logic_v2216aiw.js）。色は刷新版の変数（--rd-*）だけ。ボタンは高さ 44px 以上・文字 16px（スマホ 17px）。
+   セレクターは class・id で絞る（ページ全部の要素に当たる形は使わない）。動きは 0.2秒まで。 */
+
+/* 右上の押せる知らせ（ベルの下）：AI商社マンの答えが届きました［答えを見る］［閉じる］ */
+.v116aiw-card { position: fixed; top: 72px; right: 24px; z-index: 160; width: min(380px, 92vw); box-sizing: border-box; padding: 14px 16px 12px;
+  background: var(--rd-card, #FFFFFF); color: var(--rd-ink, #14233A); border: 2px solid var(--rd-bl, #1F6FD1); border-radius: var(--rd-r, 16px); box-shadow: var(--rd-sh2, 0 10px 28px rgba(20,60,120,.12));
+  opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; }
+.v116aiw-card.on { opacity: 1; visibility: visible; transform: none; transition: opacity .18s ease, transform .18s ease, visibility 0s; }
+.v116aiw-card .v116aiw-ct { margin: 0 0 4px; font-size: 16px; font-weight: 700; line-height: 1.5; }
+.v116aiw-card .v116aiw-cq { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--rd-ink2, #4A5A72); white-space: nowrap; overflow: hidden; }
+.v116aiw-card .v116aiw-cb { display: flex; flex-wrap: wrap; gap: 8px; }
+.v116aiw-card .btn.v116aiw-go, .v116aiw-card .btn.v116aiw-x { min-height: 44px; font-size: 16px; line-height: 1.4; padding: 8px 16px; }
+.v116aiw-card .btn.v116aiw-go { flex: 1 1 auto; }
+
+/* 待つ間の吹き出し（21.92 .v92ai-wait）：［あとで知らせて］。22.13 の長い1行（待たずにほかの画面へ行けます…）は、このボタンと短い1行に置き換える */
+html.v116aiw-on:not(.v110sp) .v92ai-wait.v113ai-w .v113ai-wgo { display: none; }
+.v92ai-wait .v116aiw-lt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 8px 0 2px; }
+.v92ai-wait .v116aiw-lt .v116aiw-ls { font-weight: 700; color: var(--rd-ink, #14233A); }
+.v92ai-wait .v116aiw-lt .btn.v116aiw-lb { min-height: 44px; font-size: 16px; line-height: 1.4; padding: 8px 16px; flex: none; }
+html.v110sp .v92ai-wait .v116aiw-lt { display: none; }
+
+/* 失敗：その場に［もう一度送る］ */
+.bb .v116aiw-fail { margin: 10px 0 2px; }
+.bb .v116aiw-fail .btn.v116aiw-re { min-height: 44px; font-size: 16px; line-height: 1.4; padding: 8px 18px; }
+
+/* 遅れて届いた AI の答えで入れ替えたときの1行 */
+.bb .v116aiw-rep { margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--rd-ink2, #4A5A72); }
+
+/* 届いた答えへ移ったとき（3秒だけ） */
+#chat .m.v116aiw-hl { box-shadow: 0 0 0 3px var(--rd-or-line, #FBC88E); border-radius: var(--rd-r2, 12px); transition: box-shadow .2s ease; }
+
+/* 左のメニューの「AI商社マン」：待っている間（オレンジ）・まだ見ていない答え（青）の帯 */
+html.v116aiw-wait #rdside .rd-ni[data-rdk="ai"] { box-shadow: inset 4px 0 0 var(--rd-or, #F7931E); }
+html.v116aiw-has #rdside .rd-ni[data-rdk="ai"] { box-shadow: inset 4px 0 0 var(--rd-bl, #1F6FD1); }
+
+@media (max-width: 600px) {
+  .v116aiw-card { top: 64px; left: 10px; right: 10px; width: auto; }
+  .v116aiw-card .btn.v116aiw-go, .v116aiw-card .btn.v116aiw-x, .v92ai-wait .v116aiw-lt .btn.v116aiw-lb, .bb .v116aiw-fail .btn.v116aiw-re { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v116aiw-card, .v116aiw-card.on, #chat .m.v116aiw-hl { transition: none; }
+}
+
+/* 21.92 の「もう一度AIに聞く」（失敗の札の中）も高さ 44px・16px に */
+.bb .v92ai-note .btn[data-act="v92ai.retry"] { min-height: 44px; font-size: 16px; line-height: 1.4; }

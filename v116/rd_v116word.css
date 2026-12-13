@@ -1,0 +1,38 @@
+/* 22.16 word（2026-12-12）：用語は「印（オレンジの点線＋?）を押すと短い説明」の1つの形に（rd_v116word.js）。
+   CSS はクラス・id で絞る（ページの全部の要素に当たる書き方はしない）。 */
+/* ② 22.12・22.13 の添え字（CSS の飾りの文字）は出さない＝説明は窓の中へ（V116WORD.sw=false か opt.inline=true で戻る） */
+html.w16-one:not(.w16-nj) .w12-gl{display:none!important}
+/* 中・西（html.w16-nj）：文字の塊を分けると訳せないので、22.12 の空の印（span.w12-gl）を、中の文字の代わりに同じ「?」にする（押すと同じ窓）。印の中のもの（.w12-in）は出さない */
+html.w16-one.w16-nj .w12-gl.w12-in,html.w16-one.w16-nj .w12-gl.w13-dup{display:none!important}
+html.w16-one.w16-nj .w12-gl:not(.w12-in){cursor:help}
+html.w16-one.w16-nj .w12-gl:not(.w12-in)::before{content:"?"!important;display:inline-grid!important;place-items:center;width:15px;height:15px;margin-left:2px;border-radius:50%;background:#F26C0B;color:#fff!important;font:900 10px/1 "Noto Sans JP",sans-serif!important;vertical-align:2px;visibility:visible!important;white-space:nowrap!important}
+/* ⑤ 図など（担当 zu）の語：data-w16term の付いた要素も同じ印の見た目 */
+html.w16 [data-w16term]{cursor:help;border-bottom:2px dotted #F08A1C}
+html.w16 [data-w16term]::after{content:"?";display:inline-grid;place-items:center;width:15px;height:15px;margin-left:2px;border-radius:50%;background:#F26C0B;color:#fff;font:900 10px/1 "Noto Sans JP",sans-serif;vertical-align:2px}
+html.w16 [data-w16term]:focus-visible{outline:2px solid var(--rd-bl,#1F6FD1);outline-offset:2px}
+/* ③ この層が付けた印（abbr.w16-t）：rd の印（.k-term）と同じ見た目。「?」は読み上げない（content の後ろの "" ＝読み上げの文字なし） */
+html.w16 abbr.w16-t{border-bottom:2px dotted #F08A1C;cursor:help;text-decoration:none;background:linear-gradient(transparent 60%,rgba(255,196,128,.32) 60%);border-radius:2px;padding:0 1px;color:inherit}
+html.w16 abbr.w16-t::after{content:"?";content:"?" / "";display:inline-grid;place-items:center;width:15px;height:15px;margin-left:2px;border-radius:50%;background:#F26C0B;color:#fff;font:900 10px/1 "Noto Sans JP",sans-serif;vertical-align:2px}
+html.w16 abbr.w16-t.w16-t2{border-bottom:1.5px dotted #F08A1C;background:none;padding:0}
+html.w16 abbr.w16-t.w16-t2::after{content:none;display:none}
+html.w16 abbr.w16-t:focus-visible{outline:2px solid #1F6FD1;outline-offset:2px}
+
+/* ① 説明の窓（1つの形）：1行目＝語・短い名前・［× 閉じる］／2行目＝1行の意味／下＝［用語集で「語」を見る］［AIに聞く］
+   窓の id は前の窓と同じ（#k-tp＝rd の印・#k7-tp＝zt の印・#w16-tp＝図の語）。見た目は全部この .w16-tp（id＋クラスで前の窓の見た目より強く） */
+#k-tp.w16-tp,#k7-tp.w16-tp,#w16-tp.w16-tp{position:fixed;z-index:2147483000;box-sizing:border-box;margin:0;padding:8px 8px 4px 14px;border-radius:12px;background:var(--rd-card,#FFFFFF);color:var(--rd-ink,#14233A);border:2px solid var(--rd-or2,#FF7A1A);box-shadow:var(--rd-sh2,0 10px 28px rgba(20,60,120,.14));font:400 15px/1.6 "Noto Sans JP",system-ui,sans-serif;max-width:calc(100vw - 24px);animation:w16In .15s ease-out}
+@keyframes w16In{from{opacity:.3}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#k-tp.w16-tp,#k7-tp.w16-tp,#w16-tp.w16-tp{animation:none}}
+#k-tp.w16-tp .w16-tph,#k7-tp.w16-tp .w16-tph,#w16-tp.w16-tp .w16-tph{display:flex;align-items:flex-start;gap:8px;margin:0}
+#k-tp.w16-tp .w16-tpn,#k7-tp.w16-tp .w16-tpn,#w16-tp.w16-tp .w16-tpn{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding-top:9px}
+#k-tp.w16-tp .w16-tpn b,#k7-tp.w16-tp .w16-tpn b,#w16-tp.w16-tp .w16-tpn b{display:inline;margin:0;font-weight:800;font-size:17px;line-height:1.4;color:var(--rd-bl,#1F6FD1);overflow-wrap:anywhere}
+#k-tp.w16-tp .w16-tps,#k7-tp.w16-tp .w16-tps,#w16-tp.w16-tp .w16-tps{font-weight:700;font-size:14px;line-height:1.4;color:var(--rd-ink2,#3D4E66);overflow-wrap:anywhere}
+#k-tp.w16-tp .w16-tpm,#k7-tp.w16-tp .w16-tpm,#w16-tp.w16-tp .w16-tpm{margin:2px 6px 0 0;font-size:16px;line-height:1.55;font-weight:500;color:var(--rd-ink,#14233A);overflow-wrap:anywhere}
+#k-tp.w16-tp .w16-tpgo,#k7-tp.w16-tp .w16-tpgo,#w16-tp.w16-tp .w16-tpgo{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 16px;margin:6px 6px 0 0;padding:0;border-top:1px solid var(--rd-bl-line,#C9DDF6)}
+#k-tp.w16-tp .w16-tpgo .k-link,#k7-tp.w16-tp .w16-tpgo .k-link,#w16-tp.w16-tp .w16-tpgo .k-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--rd-bl,#1F6FD1);font:800 16px/1.4 "Noto Sans JP",system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left;overflow-wrap:anywhere}
+#k-tp.w16-tp .w16-x,#k7-tp.w16-tp .w16-x,#w16-tp.w16-tp .w16-x{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0 12px;border:1px solid var(--rd-bl-line,#C9DDF6);border-radius:10px;background:var(--rd-card,#FFFFFF);color:var(--rd-ink,#14233A);font:700 16px/1 "Noto Sans JP",system-ui,sans-serif;cursor:pointer}
+#k-tp.w16-tp .w16-x:hover,#k7-tp.w16-tp .w16-x:hover,#w16-tp.w16-tp .w16-x:hover{background:var(--rd-bl-soft,#EEF5FF)}
+#k-tp.w16-tp button:focus-visible,#k7-tp.w16-tp button:focus-visible,#w16-tp.w16-tp button:focus-visible{outline:2px solid var(--rd-bl,#1F6FD1);outline-offset:2px}
+@media (max-width:700px){
+  #k-tp.w16-tp .w16-tpm,#k7-tp.w16-tp .w16-tpm,#w16-tp.w16-tp .w16-tpm{font-size:17px}
+  #k-tp.w16-tp .w16-tpgo .k-link,#k7-tp.w16-tp .w16-tpgo .k-link,#w16-tp.w16-tp .w16-tpgo .k-link,#k-tp.w16-tp .w16-x,#k7-tp.w16-tp .w16-x,#w16-tp.w16-tp .w16-x{font-size:17px}
+}

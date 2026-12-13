@@ -1,0 +1,50 @@
+/* 22.16 nav（2026-12-12）：移動と並び。切り替え＝<html> の v116nf（f：メニューを1行に）・v116nn（R-N8：近い順）。色は rd の変数だけ */
+
+/* ───── f：左のメニューを1行に（項目ごとの段は JS が #v116navFit に書く。ここは測るときの形だけ） ─────
+   測るとき（#rdside.v116n-meas・一瞬）：1行のままの長さ（scrollWidth）と、入る幅（clientWidth）を比べる */
+html.rd #rdside.v116n-meas .rd-ni > span,html.rd #rdside.v116n-meas .rd-here > span{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;font-size:inherit!important;letter-spacing:inherit!important;min-width:0!important}
+/* 「いま：〇〇」がいちばん下の段でも入らないときだけ「いま：」を隠す（ピンの絵が「いま」の印・全文は title と data-kfull に） */
+html.rd.v116nf #rdside .rd-here.v116n-short .v116n-ima{display:none}
+
+/* ───── R-N8：商品一覧の「ほかの会社の商品」を近い順に（カードは動かさず、CSS の order だけ。22.13 の order:3 より強く） ───── */
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o0{order:10}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o1{order:11}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o2{order:12}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o3{order:13}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o4{order:14}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o5{order:15}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o6{order:16}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o7{order:17}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o8{order:18}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o9{order:19}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o10{order:20}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o11{order:21}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o12{order:22}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o13{order:23}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o14{order:24}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o15{order:25}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o16{order:26}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o17{order:27}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o18{order:28}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o19{order:29}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o20{order:30}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o21{order:31}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o22{order:32}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o23{order:33}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o24{order:34}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o25{order:35}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o26{order:36}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o27{order:37}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o28{order:38}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-o29{order:39}
+html.rd.v116nn .k-plgrid.v113n-split > .k-pc.v113n-oth.v116n-oz{order:90}
+
+/* ───── U：ホームの「期限切れ・止まっていること」から来たとき、タスクの画面の上に同じ件数・同じ中身（22.13 dash の箱と同じ形） ───── */
+html.rd .v116n-late{margin:0 0 18px}
+html.rd .v116n-late .v113d-lh{align-items:center}
+html.rd .v116n-late .v116n-lsub{color:var(--rd-ink2);font-size:14px;font-weight:700}
+html.rd .v116n-late .v116n-x{margin-left:auto;min-height:44px;padding:0 16px;border:1px solid var(--rd-line);border-radius:999px;background:var(--rd-card);color:var(--rd-ink);font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+html.rd .v116n-late .v116n-x:hover,html.rd .v116n-late .v116n-x:focus-visible{background:var(--rd-bg2)}
+@media (max-width:600px){
+  html.rd .v116n-late .v116n-x{font-size:17px}
+}

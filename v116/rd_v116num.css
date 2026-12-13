@@ -1,0 +1,19 @@
+/* 22.16 num：分野の点をやめた所・範囲の札の小さな図（この会社＝全部の会社のうちの1社／全社＝全部） */
+.growcat .g2pt[data-v116num="pt"]:empty { display: none; }
+.g2cathd > span[data-v116num="hd"]:empty { display: none; }
+.v801lvchg .v116n-rd { margin-top: 4px; }
+/* 範囲の札の図：3つの箱。この会社＝1つ目だけ濃い／全社＝3つとも濃い（文字は増やさない・読み上げない） */
+.v113d-sc.v113d-co::before,
+.v113d-sc.v113d-all::before {
+  content: ""; display: inline-block; flex: none; width: 16px; height: 8px; margin-right: 5px; border-radius: 1px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 4px 8px no-repeat,
+    linear-gradient(currentColor, currentColor) 6px 0 / 4px 8px no-repeat,
+    linear-gradient(currentColor, currentColor) 12px 0 / 4px 8px no-repeat;
+}
+.v113d-sc.v113d-co::before {
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 4px 8px no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 28%, transparent), color-mix(in srgb, currentColor 28%, transparent)) 6px 0 / 4px 8px no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 28%, transparent), color-mix(in srgb, currentColor 28%, transparent)) 12px 0 / 4px 8px no-repeat;
+}

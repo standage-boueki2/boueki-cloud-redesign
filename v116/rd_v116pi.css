@@ -1,0 +1,15 @@
+/* 22.16 pi：P2-PI（PI の直す欄へ移って光る・書類の欄の番号の丸）。印刷・PDF の窓にはこの CSS は入らない（番号・光りは出ない） */
+html.rd #well .v113pi-cl .btn.v116pi-go, html.rd .v113pi-cl .btn.v116pi-go { display: inline-flex; align-items: center; min-height: 44px; margin: 0 2px; padding: 6px 12px; font-size: 16px; font-weight: 700; line-height: 1.3; vertical-align: middle; }
+.v116pi-to { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0; padding: 4px 8px 4px 0; border: 0; background: none; color: var(--rd-bl, #1F6FD1); font: inherit; font-size: 16px; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.v116pi-to b { color: inherit; }
+.v116pi-to:focus-visible { outline: 2px solid var(--rd-bl, #1F6FD1); outline-offset: 2px; border-radius: 4px; }
+#dO .doc .v116pi-t { scroll-margin-top: 110px; }
+#dO .doc .v116pi-glow { outline: 3px solid var(--rd-bl, #1F6FD1); outline-offset: 2px; border-radius: 4px; background: #eff6ff; box-shadow: 0 0 0 6px rgba(31, 111, 209, .18); animation: v116pi-in .2s ease-out; }
+#dO .doc .dl > [data-v116pi-n]::before { content: attr(data-v116pi-n); display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 999px; background: var(--rd-bl, #1F6FD1); color: #fff; font: 800 11px/1 sans-serif; vertical-align: 1px; }
+@keyframes v116pi-in { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #dO .doc .v116pi-glow { animation: none; } }
+@media (max-width: 600px) {
+  html.rd #well .v113pi-cl .btn.v116pi-go, html.rd .v113pi-cl .btn.v116pi-go { font-size: 17px; min-height: 48px; }
+  .v116pi-to { font-size: 17px; min-height: 48px; }
+}
+@media print { #dO .doc .dl > [data-v116pi-n]::before { content: none; display: none; } #dO .doc .v116pi-glow { outline: 0; box-shadow: none; background: none; } }
