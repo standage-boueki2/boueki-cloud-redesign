@@ -175,6 +175,8 @@
         const tot = 1 + tx; a.style.width = Math.round((1 / tot) * 100) + "%"; b.style.width = Math.max(2, Math.round((tx / tot) * 100)) + "%";
         tr.appendChild(a); tr.appendChild(b); f.appendChild(tr);
         const lg = mk("span", "v116zu-txl"); lg.setAttribute("aria-hidden", "true"); lg.appendChild(mk("b", "", "×" + m[1]));
+        // まとめ役（12/13）：22.07 zub の直し「税だけなら FOB の n 倍」を図でも見せる（倍率の読み違いを防いだ直しを消さない）
+        if (m2) lg.appendChild(mk("span", "v116zu-txo", "税だけ ×" + m2[1]));
         f.appendChild(lg); f.setAttribute("title", t);
         return f;
       });
@@ -185,13 +187,24 @@
       if (lis.length < 3) return;
       const money = (s) => { const m = String(s).match(/US\$\s?([\d,]+(?:\.\d+)?)/g); return m ? m[m.length - 1].replace(/US\$\s?/, "") : null; };
       const num = (s) => parseFloat(String(s || "0").replace(/,/g, "")) || 0;
-      let base = null, total = null, ratio = null; const taxes = [];
+      let base = null, total = null, ratio = null, taxOnly = null, extra = false; const taxes = [];
       lis.forEach((li) => {
         const t = norm(li.textContent);
-        if (/課税価格/.test(t) && !/^[①-⑩]/.test(t)) base = { v: money(t), li, t };
-        else if (/^[①-⑩]/.test(t)) { const nm = t.replace(/^[①-⑩]\s*/, "").split(/[\s（(]/)[0]; const rt = (t.match(/([\d.]+%)/) || [])[1] || ""; taxes.push({ nm, rt, v: money(t), li }); }
-        else if (/込み概算/.test(t)) { total = money(t); const r = t.match(/FOB\s*の\s*([\d.]+)\s*倍/); ratio = r ? r[1] : null; }
+        // まとめ役（12/13）：⚠（要確認・参考値）や「関税が 25% なら：…」の別の計算がある国（ケニア・タンザニアなど）は図にしない。
+        // 図にすると ⚠ と別の計算が見えなくなり、別の計算の行の「込み概算」を合計と取り違えていた（ケニアで US$13,446・×0.87 と出た）
+        if (/⚠|なら\s*[：:]/.test(t)) extra = true;
+        if (/^課税価格/.test(t)) base = { v: money(t), li, t };
+        else if (/^[①-⑩]/.test(t)) {
+          const nm = t.replace(/^[①-⑩]\s*/, "").split(/[\s（(]/)[0]; const rt = (t.match(/([\d.]+%)/) || [])[1] || "";
+          // 22.07 cty の直し「何にかかるか」（課税価格＋関税…に）と「参考値」の印は図でも残す
+          const on = (t.match(/（([^（）]*に)）/) || [])[1] || "";
+          taxes.push({ nm, rt, v: money(t), li, on: /＋/.test(on) ? on : "", ref: /参考値/.test(t) });
+        }
+        else if (/^税の合計/.test(t)) { const r = t.match(/FOB\s*の\s*([\d.]+)\s*倍/); taxOnly = r ? r[1] : null; }
+        else if (/^関税込み概算/.test(t)) { total = money(t); const r = t.match(/FOB\s*の\s*([\d.]+)\s*倍/); ratio = r ? r[1] : null; }
+        else extra = true; // 知らない行がある＝図に入らない中身がある → 文のまま
       });
+      if (extra) { if (ul.getAttribute(HID)) unhide(ul); cnt("taxrKeep"); return; }
       if (!base || !base.v || !total) return;
       place(ul, "taxr", () => {
         const f = mk("div", "v116zu-taxr");
@@ -202,9 +215,9 @@
         f.appendChild(tr);
         const lg = mk("div", "v116zu-lg");
         const c0 = mk("span", "v116zu-lc v116zu-c0"); c0.appendChild(Dc.createTextNode("課税価格（")); c0.appendChild(term("CIF")); c0.appendChild(Dc.createTextNode("）")); c0.appendChild(mk("b", "", " US$" + base.v)); lg.appendChild(c0);
-        taxes.forEach((x, i) => { const c = mk("span", "v116zu-lc v116zu-c" + (1 + (i % 3))); lg.appendChild(mk("span", "v116zu-pl", "＋")); c.appendChild(term(x.nm)); if (x.rt) c.appendChild(Dc.createTextNode(" " + x.rt)); c.appendChild(mk("b", "", " US$" + x.v)); lg.appendChild(c); });
+        taxes.forEach((x, i) => { const c = mk("span", "v116zu-lc v116zu-c" + (1 + (i % 3))); lg.appendChild(mk("span", "v116zu-pl", "＋")); c.appendChild(term(x.nm)); if (x.rt) c.appendChild(Dc.createTextNode(" " + x.rt)); if (x.on) c.appendChild(mk("span", "v116zu-on", "（" + x.on + "）")); c.appendChild(mk("b", "", " US$" + x.v)); if (x.ref) c.appendChild(mk("span", "v116zu-on", "（参考値）")); lg.appendChild(c); });
         lg.appendChild(mk("span", "v116zu-pl", "＝"));
-        const ct = mk("span", "v116zu-lc v116zu-sum"); ct.appendChild(mk("b", "", "US$" + total + "〜")); if (ratio) ct.appendChild(Dc.createTextNode("（×" + ratio + "）")); lg.appendChild(ct);
+        const ct = mk("span", "v116zu-lc v116zu-sum"); ct.appendChild(mk("b", "", "US$" + total + "〜")); if (ratio) ct.appendChild(Dc.createTextNode("（×" + ratio + (taxOnly ? "・税だけ ×" + taxOnly : "") + "）")); lg.appendChild(ct);
         f.appendChild(lg);
         f.setAttribute("role", "group"); f.setAttribute("aria-label", lis.map((l) => norm(l.textContent)).join("／"));
         return f;

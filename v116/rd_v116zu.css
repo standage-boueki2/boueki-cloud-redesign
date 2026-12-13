@@ -40,6 +40,7 @@ html.v116zu .v116zu-tt.v116zu-t1 { background: var(--rd-warn, #E58A00); }
 html.v116zu .v116zu-tt.v116zu-t2 { background: var(--rd-or2, #FF7A1A); }
 html.v116zu .v116zu-txl { white-space: nowrap; }
 html.v116zu .v116zu-txl > b { font-size: 15px; color: var(--rd-ink, #14233A); }
+html.v116zu .v116zu-txl > .v116zu-txo { margin-left: 6px; font-size: 13px; color: var(--rd-sub, #5B6B80); }
 html.v116zu td .v116zu-tax > .v116zu-tx { width: 72px; }
 html.v116zu .v116zu-taxr { margin: 6px 0 4px; }
 html.v116zu .v116zu-tx2 { width: 100%; max-width: 520px; height: 14px; }
@@ -69,3 +70,4 @@ html.v116zu .v116zu-tl { font-weight: 700; }
 html.v116zu .v116zu-up3 { display: flex; margin: 4px 0; }
 html.v116zu .v116zu-r25 { display: block; font-weight: 700; color: #8a4b00; }
 html.v116zu .v116zu-one { display: inline; }
+html.v116zu .v116zu-lc > .v116zu-on { font-size: 12px; color: var(--rd-sub, #5B6B80); white-space: nowrap; }
