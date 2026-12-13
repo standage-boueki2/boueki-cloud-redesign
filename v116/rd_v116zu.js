@@ -288,7 +288,9 @@
     // 数の4枚（連絡した相手 → 返信が届いた相手 → 商談が進んでいる相手 → 見積・契約の段階）＝ 流れの矢印でつなぎ、名前を短く（全文は title）
     const SH = { "連絡した相手": "連絡", "返信が届いた相手": "返信", "商談が進んでいる相手": "商談", "見積・契約の段階": "見積・契約" };
     const tiles = $$(".rd-tiles .rd-tile", well).filter((t) => { const b = $("b", t); return b && SH[norm(b.textContent)] != null; });
-    if (tiles.length >= 3) {
+    // まとめ役（12/13）：既定で外す（V116ZU.opt.dbTile = true で入る）。22.08 の「バイヤーの段階（じょうご）」の図（v103zs の db-fun）は
+    // 札の名前（連絡した相手 n社…）を画面の文から読むので、名前を短くすると図が消えていた（回帰 t_must8）。じょうごの図が同じ流れを見せている
+    if (tiles.length >= 3 && V.opt.dbTile === true) {
       const host = tiles[0].parentElement; if (host && !host.classList.contains("v116zu-funl")) host.classList.add("v116zu-funl");
       tiles.forEach((t) => {
         const b = $("b", t); const full = norm(b.textContent);
