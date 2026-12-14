@@ -1,0 +1,9 @@
+/* 22.17 src：AI の答えの「STANDAGE の現場の記録」の一覧（logic_v2217src.js の listHtml）。21.66 の details.v66kb と同じ見た目を、畳まない div で。
+   見出し・選び方の1行・0件の1行・番号つきの一覧 */
+div.v117src-kb{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba(248,149,29,.05)}
+div.v117src-kb .v117src-kbh{margin:0;font-weight:700;font-size:13px}
+div.v117src-kb .v117src-kbw,div.v117src-kb .v117src-kb0{margin:2px 0 0;font-size:12px;color:var(--ink-3,#56637A);line-height:1.5}
+div.v117src-kb ol{margin:6px 0 2px;padding-left:18px}
+div.v117src-kb li{margin:5px 0;font-size:13px;line-height:1.55}
+/* 数の出どころの1行（21.84 の .v84cf-foot の見た目のまま・点線の数が 0 のときは控えめに） */
+p.v117src-foot[data-v84cf-num="0"]{color:var(--ink-3,#56637A)}

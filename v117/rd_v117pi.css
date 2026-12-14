@@ -1,0 +1,11 @@
+/* 22.17 pi：PI の直す欄の光り（v116 の .v116pi-glow）を、0.2秒で静かに出して 0.2秒で静かに消す（html.v117pi-fade のときだけ・V117PI.opt.fade）。
+   v116 は光りを付けるたびに 0.2秒の animation を最初から流す → 書類を描き直した後に光りを戻すとちらつく → animation をやめて transition に。
+   印刷・PDF の窓にはこの CSS は入らない（窓は書類の HTML だけ）。メインの画面を印刷するときも光り・枠は出さない。 */
+html.v117pi-fade #dO .doc .v116pi-t { transition: outline-color .2s ease-out, background-color .2s ease-out, box-shadow .2s ease-out; }
+html.v117pi-fade #dO .doc .v116pi-t:not(.v116pi-glow) { outline: 3px solid transparent; outline-offset: 2px; }
+html.v117pi-fade #dO .doc .v116pi-glow { animation: none; }
+@media (prefers-reduced-motion: reduce) { html.v117pi-fade #dO .doc .v116pi-t { transition: none; } }
+@media print {
+  html.v117pi-fade #dO .doc .v116pi-t, html.v117pi-fade #dO .doc .v116pi-glow { outline: 0; box-shadow: none; background: none; transition: none; }
+  #v110piCard .v116pi-go, #v113piSteps .v116pi-to { color: inherit; text-decoration: none; border: 0; background: none; box-shadow: none; min-height: 0; padding: 0; }
+}

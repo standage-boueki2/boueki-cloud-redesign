@@ -131,7 +131,7 @@
     const R = window.__v2192r10w;
     let why = '';
     try { why = R && typeof R.reasonShort === 'function' ? R.reasonShort(x) : ''; } catch (e) { why = ''; }
-    if (x.web && !x.n) why = M('Web 検索に対応した AI（' + PN(x.prov) + '）に頼みましたが、検索の結果（出典）が返ってきませんでした', 'The web-capable AI (' + PN(x.prov) + ') returned no search results (sources)');
+    if (x.web && !x.n) why = M('Web 検索に対応した AI に頼みましたが、検索の結果（出典）が返ってきませんでした', 'The web-capable AI returned no search results (sources)'); // 22.17（12/14 まとめ役）：第26回 UAT「エンジンの名前を出さない」に合わせて名前を外す（aiw の言い方と同じ）
     if (!why) why = M('Web 検索の結果（出典）がありません', 'No web search results (sources)');
     return why;
   }

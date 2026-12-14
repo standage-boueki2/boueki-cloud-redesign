@@ -1,0 +1,8 @@
+/* 22.17 sug：スマホ専用の画面（22.10 mob）のベル。22.16 の「未読 n」の札（幅 約62px）は🔔の右上に重ねる形のままで、
+   🔔そのものと商品の切り替え（select）に重なっていた（t_mob117 の写真）。→ 未読があるときだけ、ベルの幅を広げて🔔の横に札を並べる。
+   未読が 0 のとき（札は data-z で隠れる）は 22.10 のまま（48px の四角）。html.v117sm は logic_v2217sug.js が付ける（sw・opt.mob のとき） */
+html.v117sm.v116s #v110mob .v110p-hd > .v110p-ic[data-v110="bell"]:has(> .v110p-num:not([data-z])){width:auto;min-width:48px;display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:0 4px 0 2px;line-height:1}
+html.v117sm.v116s #v110mob .v110p-hd > .v110p-ic[data-v110="bell"] > .v110p-num:not([data-z]){position:static;flex:none;padding:0 6px}
+/* 22.17 sug：「すべて見る」の窓の済みの提案の「（済み）」。22.06 zt の「ボタンの見える文字を短く」（btn8・後ろの（…）を隠す）が
+   「（済み）」を隠していた（窓の4件とも見えない＝済みかどうかが色の薄さだけ）。→ 窓の中の済みのボタンだけ、隠した「（済み）」を見せる */
+html.v117sd.v116s dialog.v116s-dlg .v116s-t.ok [data-z6b]{display:inline!important}

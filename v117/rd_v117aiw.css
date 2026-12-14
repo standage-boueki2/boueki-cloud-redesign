@@ -1,0 +1,6 @@
+/* 22.17 aiw（12/14）：狭い幅（820px 以下）のパソコンの画面で、22.16 aiw のボタンが 44px にならなかった
+   原因：rd_v92all.css の「html.rd #well .btn { min-height: 40px }」（id を含むので強い）に、22.16 の「.v92ai-wait .v116aiw-lt .btn.v116aiw-lb { min-height: 44px }」が負けて 42px。
+   ［あとで知らせて］［もう一度送る］を 44px に戻す（文字・色・並びは変えない）。 */
+html.rd #well .v92ai-wait .v116aiw-lt .btn.v116aiw-lb,
+html.rd #well .bb .v116aiw-fail .btn.v116aiw-re { min-height: 44px; }
+/* （待つ間の吹き出しが入力欄の裏に入ったときは logic_v2217aiw.js の waitSee が画面を送る） */

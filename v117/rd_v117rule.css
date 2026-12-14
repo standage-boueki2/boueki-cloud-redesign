@@ -1,0 +1,6 @@
+/* 22.17 rule：推奨外の札・理由の1行・記録との差の1行 */
+.v117rule-tag{display:inline-block;margin:0 6px;padding:1px 8px;border-radius:999px;border:1.5px solid #B4532A;color:#8A3A17;background:#FFF4EC;font-size:12px;font-weight:800;line-height:1.6;white-space:nowrap;vertical-align:middle}
+.v117rule-why{margin:6px 0 0;font-size:12.5px;font-weight:700;line-height:1.6;color:#8A3A17;overflow-wrap:anywhere}
+.v117rule-outp{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:#8A3A17;overflow-wrap:anywhere}
+.v117rule-rec{margin:8px 0;padding:8px 12px;border-left:4px solid #B4532A;background:#FFF8F2;font-size:13px;line-height:1.7;color:#2A3B54;overflow-wrap:anywhere}
+.v117rule-mv{margin:6px 0 0;padding:6px 10px;border:1.5px dashed #8A97A8;border-radius:8px;background:#F6F8FB;font-size:12.5px;line-height:1.6;color:#2A3B54;overflow-wrap:anywhere}

@@ -1,0 +1,23 @@
+/* 貿易クラウドAI商社マン 22.17 fwd：No.779 物流会社の受信箱（FWD-2026）で、見出し「依頼一覧」に説明の箱が重なる
+   原因：21.92 r4b（rd_v92all.css 2389 行）html.rd .k92r4b-fin > .c > h3:first-child{float:left} で見出しを左に浮かせ、
+         右に検索の行（flex）を並べる形。22.00〜22.05 の層が見出しと検索の行の間に説明の段（p.v103finote ほか、背景の色つき）を足したので、
+         ふつうの段（block）は浮いた見出しの下に潜り、色の箱が見出しの下から始まる（文字だけが見出しの右へ逃げる）＝重なって見える。
+   直し：見出しと検索の行の間に入る説明の段は、浮いた見出しの下から始める（clear:left）。説明の中身は消さない・畳まない。
+         説明の段が無い時は 21.92 の形（見出しの右に検索の行）のまま。k92r4b-fin は物流会社の受信箱だけに付く札（rd_v92all.js 8002 行）。
+   切り替え：<html> の v117f-779（V117FWD.sw=false か V117FWD.set("h3", false) で外れる＝22.16.2 と同じ）。 */
+html.rd.v117f-779 .k92r4b-fin > .c > p.v103finote,
+html.rd.v117f-779 .k92r4b-fin > .c > p.v101fnote,
+html.rd.v117f-779 .k92r4b-fin > .c > p.v100flogout,
+html.rd.v117f-779 .k92r4b-fin > .c > details.v104fhow,
+html.rd.v117f-779 .k92r4b-fin > .c > p.v105fai,
+html.rd.v117f-779 .k92r4b-fin > .c > div.v112f-ibx,
+html.rd.v117f-779 .k92r4b-fin > .c > div.v33fwtask{clear:left}
+
+/* 22.17 fwd（12/14 まとめ役の回帰 test_fwd106 625f）：22.06 fwd が「出さない」と決めた所（[data-v106h]・例：他社の見積だけの案件の「反映の説明」.v96fvol-how）を、
+   全部の層を入れた時（/L-all）に見せてしまう件の守り。
+   原因：22.17 well の仕上げ（RDX.after の終わり）が 22.03 zs の畳み（V103zsAPI.run）を先に呼ぶので、22.06 が隠す前の「見えている」段に
+         zs が畳みの印（data-zsf）を付け、22.07 zu の html.z7u.zs [data-zsf][data-zsf][data-zsf]{display:revert!important}（強さ 0,5,1）が
+         22.06 の [data-v106h]{display:none!important}（強さ 0,1,0）に勝つ（22.16.2 では zs が 160ms 後に回るので、22.06 が先に隠し、zs は見えない段に印を付けない）。
+   守り：22.06 が隠した所は、畳みの印があっても隠したまま（強さ 0,6,1）。物流会社の画面の 22.06 の印だけに当たる（右端は data-v106h の属性だけ）。
+   切り替え：<html> の v117f-625（V117FWD.sw=false か V117FWD.set("hide", false) で外れる）。 */
+html.v117f-625 [data-v106h][data-v106h][data-v106h][data-v106h][data-v106h]{display:none!important}

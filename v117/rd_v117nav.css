@@ -1,0 +1,41 @@
+/* 22.17 nav（2026-12-13）：<html lang="ja"> を付けたときに、改行の決まりを今まで（lang が無いとき）のまま保つ＋メニューの段の測り方。
+   切り替え＝<html> の v117nw（改行を今のまま）・v117nf（メニューの段。項目ごとの段は JS が #v117navFit に書く）。色は使わない。 */
+
+/* ───── keep：word-break:auto-phrase（文節で改行）は lang="ja" のときだけ効く（Chrome）。今までは <html> に lang が無く効いていなかった。
+   lang を付けても画面じゅうの改行の位置が変わらないよう、同じ選び方・同じ強さ（:where で強さを足さない）で word-break:normal に戻す。
+   もともと lang の付いた入れ物の中（管理の画面の #well など・スマホ専用の画面）は今までどおり文節で改行するので除く。
+   元の決まり：index.html（p,.nn,.cando,.gmsg,.bb,.kd,.ti,.nf,li／.tdd,.std,.v186desc／.v186ttl／#well .c.grow .g2nx …）・rd_v92all.css（管理の3つ） ───── */
+:where(html.v117nw) p:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .nn:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .cando:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .gmsg:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .bb:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .kd:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .ti:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .nf:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) li:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .tdd:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .std:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .v186desc:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) .v186ttl:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) #well .c.grow .g2nx:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) #well .c.grow .g2mk span:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) #well .c.grow .g2gos:not(:where([lang]:not(html),[lang]:not(html) *)),
+:where(html.v117nw) #well .c.grow .g2to:not(:where([lang]:not(html),[lang]:not(html) *)),
+html.rd:where(.v117nw) .well #accounts table td:nth-child(2):not(:where([lang]:not(html),[lang]:not(html) *)),
+html.rd.v90adm:where(.v117nw) .k-aahd .rd-ht h1:not(:where([lang]:not(html),[lang]:not(html) *)),
+html.rd.v90adm:where(.v117nw) .side .uxhint:not(:where([lang]:not(html),[lang]:not(html) *)){word-break:normal}
+
+/* ───── fit：測るとき（#rdside.v117n-meas・一瞬）は「…」を出さない＝字の本当の長さを測る（箱の大きさは変わらない） ───── */
+html.v117nf #rdside.v117n-meas .rd-ni > span,html.v117nf #rdside.v117n-meas .rd-here > span{text-overflow:clip!important}
+/* 「いま：〇〇」がいちばん下の段でも入らないときだけ「いま：」を隠す（ピンの絵が「いま」の印・全文は title と data-kfull に） */
+html.v117nf #rdside .rd-here.v117n-short .v117n-ima{display:none}
+
+/* ───── note（12/14 aiw の知らせ）：22.12 nav のお知らせ（#v112navNote）が出た時を JS（rd_v117nav.js の placeNote）が知るための 1ms の animation
+   （見た目は何も変わらない＝印の変数を変えるだけ）。置き場所は JS が top／bottom を書く（中身・大きさ・9秒はそのまま）。切り替え＝<html> の v117nn ───── */
+html.v117nn .v112n-note.on{animation:v117nNoteIn 1ms linear 1}
+@keyframes v117nNoteIn{from{--v117n-k:0}to{--v117n-k:1}}
+
+/* ───── stick（12/14 まとめ役）：土台の送り先（scrollIntoView の block:end・入力欄と #chat）を、下に固定されたタブ（と入力欄に横で重なる固定のボタン）の上に。
+   値（下のタブの高さ＋8px）は rd_v117nav.js の sbSet が <html> の --v117n-sb に書く（無い幅は書かない＝今までどおり）。切り替え＝<html> の v117nk ───── */
+html.v117nk{scroll-padding-bottom:var(--v117n-sb,auto)}
