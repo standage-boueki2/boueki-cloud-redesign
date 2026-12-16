@@ -1,0 +1,55 @@
+/* 22.18 jny：① 次にやること（上の帯の7段の下に帯1つ）② 前回の続き ③ 上の帯を低く。色は rd・22.14 の変数だけ（赤は使わない）。動きなし。 */
+
+/* ① 次にやること：上の帯（#rdjny）の中の最後に横いっぱいの1行（#well の外） */
+#rdjny > .v118jb { display: block; width: 100%; min-width: 0; margin: 10px 0 0; padding: 8px 12px; border-radius: 14px; background: linear-gradient(90deg, rgba(31, 111, 209, .10), rgba(31, 111, 209, .03)); border: 1px solid rgba(31, 111, 209, .22); box-sizing: border-box; text-align: left; }
+#rdjny > .v118jb .v118jb-r { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+#rdjny > .v118jb .v118jb-l { flex: none; font: 700 16px/1.3 "Noto Sans JP", sans-serif !important; color: var(--v114-blueT, #1d5fc2); white-space: nowrap; }
+#rdjny > .v118jb .v118jb-go { display: inline-flex !important; align-items: center; gap: 8px; height: auto !important; min-height: 48px !important; max-width: 100%; margin: 0 !important; padding: 8px 18px !important; border: 0 !important; border-radius: 999px !important; background: var(--v114-blue, #1f6fd1) !important; color: #fff !important; font: 800 17px/1.3 "Noto Sans JP", sans-serif !important; cursor: pointer; text-align: left; box-shadow: 0 2px 6px rgba(31, 111, 209, .22); }
+#rdjny > .v118jb .v118jb-go:hover, #rdjny > .v118jb .v118jb-go:focus-visible { background: var(--v114-blueT, #1d5fc2) !important; }
+#rdjny > .v118jb .v118jb-gt { min-width: 0; overflow-wrap: anywhere; font-size: inherit !important; color: inherit !important; }
+#rdjny > .v118jb .v118jb-go svg { flex: none; }
+#rdjny > .v118jb .v118jb-ms { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+#rdjny > .v118jb .v118jb-ml { flex: none; font-size: 16px !important; font-weight: 600; color: var(--v114-orangeT, #c25600); white-space: nowrap; }
+#rdjny > .v118jb .v118jb-c { height: auto !important; min-height: 44px !important; max-width: 100%; margin: 0 !important; padding: 6px 14px !important; border: 1.5px solid var(--v114-orangeBd, #fbc88e) !important; border-radius: 999px !important; background: #fff !important; color: var(--v114-ink, #13233b) !important; font: 600 16px/1.3 "Noto Sans JP", sans-serif !important; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+#rdjny > .v118jb .v118jb-c:hover, #rdjny > .v118jb .v118jb-c:focus-visible { background: var(--v114-orangeBg, #fff3e6) !important; }
+#rdjny > .v118jb .v118jb-more { color: var(--v114-sub, #4a5a72) !important; }
+#rdjny > .v118jb .v118jb-one { display: inline-flex !important; align-items: center; gap: 8px; height: auto !important; min-height: 44px !important; max-width: 100%; margin: 0 0 0 auto !important; padding: 6px 14px !important; border: 1px solid var(--v114-blueBd, #c9ddf6) !important; border-radius: 999px !important; background: #fff !important; color: var(--v114-blueT, #1d5fc2) !important; font: 600 16px/1.3 "Noto Sans JP", sans-serif !important; cursor: pointer; text-align: left; }
+#rdjny > .v118jb .v118jb-ol { flex: none; font-weight: 700; font-size: inherit !important; }
+#rdjny > .v118jb .v118jb-ot { min-width: 0; color: var(--v114-ink, #13233b); overflow-wrap: anywhere; font-size: inherit !important; }
+#rdjny > .v118jb .v118jb-one svg { flex: none; width: 16px; height: 16px; }
+@media (max-width: 700px) {
+  #rdjny > .v118jb .v118jb-l, #rdjny > .v118jb .v118jb-ml, #rdjny > .v118jb .v118jb-c, #rdjny > .v118jb .v118jb-one { font-size: 17px !important; }
+  #rdjny > .v118jb .v118jb-go { width: 100%; justify-content: space-between; font-size: 17px !important; }
+  #rdjny > .v118jb .v118jb-one { margin-left: 0 !important; }
+}
+
+/* 同じことを言っていた部品は DOM に残して見えなくする（行き先は帯・7段・左のメニュー）。
+   display:none にしない：22.08 zud・22.17 well は「見えている今日の1手（getClientRects がある）」の後ろに自分の札を置き、
+   22.06 zt は今日の1手を見出しのすぐ後ろへ戻す → 消すと2つが場所を取り合って描き直しが止まらない（書類・出荷・受注の画面）。高さ 0・見えないだけにする */
+html.v118j-band #well > .z6-one[data-z6="one"],
+html.v118j-band.v118j-setup #well [data-k92cflow] { visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; box-shadow: none !important; }
+html.v118j-band #well > .rd-hero > .k-next,
+html.v118j-one #rdjny .k-jny-next { visibility: hidden !important; width: 0 !important; min-width: 0 !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; flex: 0 0 0 !important; box-shadow: none !important; }
+
+/* ② 前回の続き（上の帯のすぐ上に1行・しばらくで消える。22.14 の帯の左右の余白にそろえる） */
+.v118j-cont { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 var(--v114mr, 0) 8px var(--v114ml, 0); padding: 0 4px; font-size: 16px !important; line-height: 1.3; color: var(--v114-sub, #4a5a72); }
+.v118j-cont .v118j-cl { flex: none; padding: 2px 10px; border-radius: 999px; background: var(--v114-orangeBg, #fff3e6); color: var(--v114-orangeT, #c25600); font-weight: 700; font-size: inherit !important; }
+.v118j-cont .v118j-cn { min-width: 0; color: var(--v114-ink, #13233b); font-weight: 700; overflow-wrap: anywhere; font-size: inherit !important; }
+.v118j-cont .v118j-cb { height: auto !important; min-height: 44px !important; margin: 0 !important; padding: 4px 16px !important; border: 1px solid var(--v114-line2, #d5dfeb) !important; border-radius: 12px !important; background: #fff !important; color: var(--v114-blueT, #1d5fc2) !important; font: 700 16px/1.3 "Noto Sans JP", sans-serif !important; cursor: pointer; }
+@media (max-width: 700px) {
+  .v118j-cont, .v118j-cont .v118j-cb { font-size: 17px !important; }
+  /* スマホ幅（PC の画面）：3行にしない＝札・商品名（1行で切る）・［変える］を1行に（引き算） */
+  .v118j-cont { flex-wrap: nowrap; gap: 6px; }
+  .v118j-cont .v118j-cl { padding: 2px 8px; white-space: nowrap; }
+  .v118j-cont .v118j-cn { flex: 1 1 auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; overflow-wrap: normal; }
+  .v118j-cont .v118j-cb { flex: none; padding: 4px 12px !important; }
+}
+
+/* ③ 上の帯を低く（22.14 の形・文字・色はそのまま。すき間だけ詰める） */
+html.v118j-slim.v114h-jny #rdjny { padding-top: 10px !important; padding-bottom: 6px !important; }
+html.v118j-slim.v114h-jny #rdjny .k-jny-route { margin-top: 6px !important; padding-top: 12px !important; }
+html.v118j-slim.v114h-jny #rdjny .k-jny-st { padding-top: 6px !important; padding-bottom: 6px !important; row-gap: 4px !important; }
+html.v118j-slim.v114h-jny #rdjny .k-jny-st::before, html.v118j-slim.v114h-jny #rdjny .k-jny-st::after { top: 39px !important; }
+html.v118j-slim.v114h-home #rdjny { margin-bottom: 14px !important; }
+/* 「★ いまここ（現在地）」→「★ いまここ」（（現在地）は いまここ と同じ意味・22.14 の札の形はそのまま） */
+html.v118j-slim.v114h-jny.v114h-ja #rdjny .k-jny-st .k-jny-here .v100f-herel::after { content: none !important; }

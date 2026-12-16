@@ -1,0 +1,25 @@
+/* 22.18 aiw の見た目（logic_v2218aiw.js・rd_v118aiw.js）。色は刷新版の変数（--rd-*）だけ（赤は使わない）。文字 16px（スマホ 17px）。
+   セレクターは class・id で絞る。動きは無し（札・文字を置くだけ）。 */
+
+/* U-alt：登録データの代わりの答えの札（答えの頭に1語） */
+.bb .v118aiw-tag { margin: 0 0 8px; }
+.bb .v118aiw-tag span { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 16px; font-weight: 700; line-height: 1.6;
+  background: var(--rd-bg2, #EEF3FA); color: var(--rd-ink, #14233A); border: 1px solid var(--rd-line, #D5DEEA); }
+html.v110sp .bb .v118aiw-tag span { font-size: 17px; }
+
+/* R770：待つ間の吹き出し＝段階＋見込みの時間の1行（22.13 の同じ所の文は隠す・文を2つ並べない） */
+.v92ai-wait.v118aiw-w .v92ai-wt { display: none; }
+.v92ai-wait .v118aiw-wt { display: block; font-size: 16px; line-height: 1.6; color: var(--rd-ink, #14233A); }
+html.v110sp .v92ai-wait .v118aiw-wt { font-size: 17px; }
+
+/* N2：AI商社マンの画面では、上の帯「AI が混み合っているため…」を出さない（同じことは吹き出しに出る） */
+html.v118aiw-nb #v92aiLim { display: none; }
+
+/* N1：同じ質問の答えを待つ間の［送信］（押せない） */
+#aisend.v118aiw-off { opacity: .55; cursor: not-allowed; }
+
+/* U-web：タスクの Web調査メモで何も見つからなかった時は、1行＋［相談する］（22.13 の「確かめられなかったこと」「理由」「代わりの確かめ先」の文は隠す） */
+.v113ai-web.v118aiw-web .v113ai-wr { display: none; }
+.v113ai-web.v118aiw-web .v113ai-wa > p { display: none; }
+.v113ai-web .v118aiw-wl { margin: 0 0 8px; font-size: 16px; line-height: 1.6; color: var(--rd-ink, #14233A); }
+html.v110sp .v113ai-web .v118aiw-wl { font-size: 17px; }

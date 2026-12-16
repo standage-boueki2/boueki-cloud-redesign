@@ -1,0 +1,13 @@
+/* 22.18 zw（2026-12-16 大森さん「引き算美学で、初心者でもわかりやすいように、文字数少なめ、導線をシンプルに」）：画面の本文（上の帯より下）の引き算。
+   消した文・札・箱は DOM に残して見せないだけ（ほかの層が読む文字・数はそのまま）。押せる部品は隠さない（同じ行き先が同じ画面に見えている時だけ1つに）。畳む記号は使わない。
+   書き方の決まり：class・属性で絞る（ページの全部の要素に当たる形は使わない）。22.07 zu の「切り詰めた段落を全部見せる」（詳しさ 0,5,1）・22.16 zu（0,7,1）より強く。
+   印刷（PDF を画面から書き出す時）は 22.17 と同じ中身にする：隠すのは画面だけ・言い直しの短い文は印刷に出さない（見本の印・注意が PDF から消えないように）。 */
+@media screen {
+  html.v118zw [data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh] { display: none !important; }
+  html.v118zw [data-v118zn] { white-space: normal; }
+  /* 2回目 p_doc：PI の見本の下の1行（#dO の外・PDF には入らない） */
+  html.v118zw p.v118zw-brief { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-2, #3b4656); }
+}
+@media print {
+  html.v118zw [data-v118zn][data-v118zn][data-v118zn] { display: none !important; }
+}

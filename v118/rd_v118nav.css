@@ -1,0 +1,23 @@
+/* 22.18 nav（2026-12-16）：左のメニューを短く（R762・C7）・上の帯の下の版の札と見出しのパンくずを1つに（引き算）。決まりと切り替えは logic_v2218nav.js（window.V118NAV）。
+   色は rd の変数だけ。押せる部品は消さない（同じ行き先が見えている所に1つ残す）。畳む記号は使わない。 */
+
+/* ───── side：メニューの下の大きな札2つ（スタートガイド・用語集）。同じ2枚が「困ったとき」の中にある ───── */
+html.v118ns #rdside > .rd-start,
+html.v118ns #rdside > .v92misc-gl { display: none !important; }
+
+/* ───── hint：フッターの「⌨ Ctrl+K または /：…」（検索欄の title・困ったときの「画面・操作を検索する」と同じ） ───── */
+html.v118nh #rdside #sft .uxhint { display: none !important; }
+
+/* ───── badge：上の帯の下の「刷新版 今の版を開く」の札は見せず、「今の版を開く」はフッターの版の行の後ろ（a.v118n-old・JS が置く） ───── */
+html.v118nb.rd-nav #rdbadge.k-instrip { display: none !important; }
+/* スマホ専用の画面（v110sp）：札は左下の下のタブの上（22.10 zz）にあり、カードの文字に重なる。リンクは 600px 以下で元から隠れていて押せない＝行き先は無くならない（本番は 22.05 prod で元から無い） */
+html.v118nb.v110sp #rdbadge { display: none !important; }
+html.v118nb #rdside #sft .v118n-old { display: inline-flex; align-items: center; min-height: 28px; margin-top: 2px; font-size: 12px; font-weight: 700; color: var(--rd-blue, #1F6FD1); text-decoration: underline; text-underline-offset: 2px; }
+html.v118nb #rdside #sft .v118n-old:focus-visible { outline: 2px solid var(--rd-blue, #1F6FD1); outline-offset: 2px; border-radius: 4px; }
+/* 600px 以下（スマホ幅のパソコンの画面）は、22.17 の札と同じくリンクを出さない（rd：@media (max-width:600px) #rdbadge a{display:none}）＝指で押すには小さい行を足さない */
+@media (max-width: 600px) { html.v118nb #rdside #sft .v118n-old { display: none !important; } }
+
+/* ───── crumb：見出しの上の「すべての機能 › 〈グループ〉」。左のメニューが見えている幅だけ（「いま：〇〇」と同じ意味・同じ行き先） ───── */
+@media (min-width: 821px) {
+  html.v118nc .rd-hero .k-bc:has(> .k-bcb[data-kbc="@all"]) { display: none !important; }
+}
