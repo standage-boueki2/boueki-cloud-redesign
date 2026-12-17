@@ -1,0 +1,31 @@
+/* 22.19 case：案件の一覧・案件の詳細（rd_v119case.js） */
+/* ① 一覧の下の1行：ほかの商品の案件 */
+.v119c-oth { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 10px 0 0; padding: 10px 12px; border-top: 1px dashed var(--k-line, #DCE3EC); font-size: 15px; font-weight: 700; color: #13233B; }
+.v119c-otht { min-width: 0; overflow-wrap: anywhere; }
+.v119c-othb { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--v110-cust-line, #9CC2EE); border-radius: 10px; background: #fff; color: var(--v110-cust-deep, #0B4F9C); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.v119c-othb:hover, .v119c-othb:focus-visible { background: var(--v110-cust-soft, #EEF5FD); }
+.v119c-ot { display: inline-block; max-width: 100%; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: #FFF4E5; color: #8A4B00; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+/* 見出しの「商品」 */
+.v119c-hp { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 4px 0 0; font-size: 15px; color: #13233B; min-width: 0; }
+.v119c-hk { font-size: 13px; font-weight: 800; color: #5B6B82; }
+.v119c-hi { font-weight: 800; min-width: 0; overflow-wrap: anywhere; }
+.v119c-hn { padding: 1px 8px; border-radius: 999px; background: #EEF5FD; color: #0B4F9C; font-size: 13px; font-weight: 800; }
+.v119c-hp.oth .v119c-hn { background: #FFF4E5; color: #8A4B00; }
+/* ② 次にやること：ball の同じ1行は高さ0（DOM には残す）・1行目のボタンを主役に */
+[data-v110ball="case"][data-v119c-dup] { height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; visibility: hidden !important; }
+html.v119c-main [data-v113dash="next"] .v113d-nl > li:first-child { border-color: var(--v110-cust-line, #9CC2EE); background: var(--v110-cust-soft, #EEF5FD); }
+html.v119c-main [data-v113dash="next"] .v113d-nl > li:not(:first-child) .v113d-nb { min-height: 40px; background: #fff; color: var(--v110-cust-deep, #0B4F9C); border: 1px solid var(--v110-cust-line, #9CC2EE); font-size: 15px; }
+html.v119c-main [data-v113dash="next"] .v113d-nl > li:not(:first-child) .v113d-nb:hover, html.v119c-main [data-v113dash="next"] .v113d-nl > li:not(:first-child) .v113d-nb:focus-visible { background: var(--v110-cust-soft, #EEF5FD); }
+/* ③ 断られた理由を外したあとの並び（3つ→2つ） */
+@media (min-width: 901px) {
+  .v109p2-g3[data-v119c-g="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v109p2-g3[data-v119c-g="1"] { grid-template-columns: minmax(0, 1fr); }
+}
+.v119c-wl { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 6px; background: #FDECEC; color: #A61B1B; font-size: 12.5px; font-weight: 800; }
+/* ④ 商談の記録：未入力の1行 */
+html.rd .k-kv > dd.v119c-nd { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: #5B6B82; }
+.v119c-ndb { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--v110-cust-line, #9CC2EE); border-radius: 9px; background: #fff; color: var(--v110-cust-deep, #0B4F9C); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.v119c-ndb:hover, .v119c-ndb:focus-visible { background: var(--v110-cust-soft, #EEF5FD); }
+.k-cl[data-v119c-only] .k-v91smpbar { height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; visibility: hidden !important; }
+/* 主役を1つ：次にやること（この案件）の箱があるときは、上の操作の列の［返信する／やりとりを開く］を白いボタンに（行き先は同じ・22.13 の押した先もこのボタン） */
+html.rd.v119c-main .k-cdacts > .k-btn:not(.white) { background: #fff; color: var(--k-ink, #13233B); border-color: var(--k-line, #DCE3EC); box-shadow: var(--k-sh, 0 1px 2px rgba(19,35,59,.06)); }

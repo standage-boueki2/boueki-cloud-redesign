@@ -1,0 +1,25 @@
+/* 22.19 zxa（2026-12-17 引き算の2回目）：同じ画面で同じことを2回言う所を1つに（DOM は残して見せないだけ）。
+   書き方の決まり：class・属性で絞る（ページの全部の要素に当たる形は使わない）。印刷は 22.18.1 と同じ中身（隠すのは画面だけ・足した文字は印刷に出さない）。 */
+@media screen {
+  html.v119zxa [data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh] { display: none !important; }
+  html.v119zxa #well [data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh],
+  html.v119zxa #dw [data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh] { display: none !important; }
+  /* やりとりの受信箱の概要：札を1つ外した時は3つで並べる（狭い幅の2列の決まりはそのまま） */
+  html.v119zxa #well .k-tiles[data-v119xg="3"] { --n: 3 !important; }
+  /* ホームの案件の表：取引条件の値は列の見出しに1回（見出しの下の行）・狭い幅は表の上に1行 */
+  html.v119zxa #well table.k-cltbl th span.v119zxa-incv { display: block; margin-top: 2px; font-size: 16px; font-weight: 700; color: var(--rd-ink, #1B2A3D); white-space: nowrap; text-transform: none; letter-spacing: normal; }
+  html.v119zxa #well p.v119zxa-inct { margin: 6px 0 8px; font-size: 16px; color: var(--rd-ink2, #4a5566); }
+  html.v119zxa #well p.v119zxa-inct > b { font-weight: 700; color: var(--rd-ink, #1B2A3D); }
+  /* 困ったとき（#dw）の右上：文字「閉じる」・44px（22.19 aiw の AI の相談の窓と同じ形） */
+  html.v119zxa #dw .ib.cl.v119zxa-cl { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; width: auto; height: auto;
+    padding: 0 14px; border-radius: 12px; border: 1px solid var(--rd-line, #D5DEEA); background: var(--rd-card, #FFFFFF); color: var(--rd-ink, #14233A); font-size: 16px; font-weight: 700; line-height: 1; }
+  html.v119zxa #dw .ib.cl.v119zxa-cl > span.v119zxa-clt { line-height: 1; }
+}
+@media print {
+  html.v119zxa [data-v119xn][data-v119xn][data-v119xn] { display: none !important; }
+}
+
+/* 12/17 まとめ役：ホームの案件の表で取引条件を表の上に1回出した時、普段の表では空の「取引条件」の列ごと出さない（窓では見える） */
+html.v119zxa #well table.k-cltbl[data-v119xinc]:not([data-z7uwopen]) th[data-v109-inc],
+html.v119zxa #well table.k-cltbl[data-v119xinc]:not([data-z7uwopen]) td[data-v109-inc] { display: none !important; }
+html.v119zxa #well table.k-cltbl[data-z7uwopen] td[data-v109-inc] > span[data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh][data-v119xh] { display: inline !important; }

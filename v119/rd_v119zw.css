@@ -1,0 +1,13 @@
+/* 22.19 zw（2026-12-17 第28回 UAT）：画面の本文の重なりを1つに（消した文・札・箱は DOM に残して見せないだけ）と、D89 用語の言い換え。
+   書き方の決まり：class・属性で絞る（ページの全部の要素に当たる形は使わない）。印刷は 22.18.1 と同じ中身（隠すのは画面だけ・言い換えは印刷に出さない）。 */
+@media screen {
+  html.v119zw [data-v119zh][data-v119zh][data-v119zh][data-v119zh][data-v119zh][data-v119zh][data-v119zh] { display: none !important; }
+  /* id で display を決めている所（html.rd #uxsec{display:flex!important} など）にも勝つように #well つきも */
+  html.v119zw #well [data-v119zh][data-v119zh][data-v119zh][data-v119zh][data-v119zh][data-v119zh][data-v119zh] { display: none !important; }
+  html.v119zw [data-v119zn] { white-space: normal; }
+  /* D89：用語の後ろの短い言い換え（本文と同じ大きさ・少し薄い色） */
+  html.v119zw span.v119zw-tm { color: var(--rd-ink2, #4a5566); font-weight: 400; }
+}
+@media print {
+  html.v119zw [data-v119zn][data-v119zn][data-v119zn] { display: none !important; }
+}

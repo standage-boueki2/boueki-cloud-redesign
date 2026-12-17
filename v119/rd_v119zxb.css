@@ -1,0 +1,11 @@
+/* 22.19 zxb（12/17）：英中西の書類の画面（1200px）の横スクロール
+   原因：書類の1行（22.03 の v5320DocRows：丸の印＋名前・説明・札）の札（.p＝折り返さない）が英語で長く（例「Only if the condition applies: prepared by
+         you or the maker (template available)」）、行の中身（flex の子の span・min-width:auto）が札の幅より縮めず、カードの外へ出る（1259px＞1200px）。
+   直し：英中西のとき（html.v119zxb-wide＝V119ZXB.opt.wide・日本語では付かない）だけ、行の中身を縮められるようにし、札を折り返す。 */
+html.v119zxb-wide #well div[style*="padding:7px 0;border-bottom:1px dashed"] > span { min-width: 0; overflow-wrap: anywhere; }
+html.v119zxb-wide #well div[style*="padding:7px 0;border-bottom:1px dashed"] > span > .p { white-space: normal; max-width: 100%; }
+/* 西 1200 の食品：「＋ Añadir documento」（22.05 の v85doc-add）の選ぶ欄が、いちばん長い書類の名前の幅（897px）になり、画面の外へ出る（1208px）。
+   英中西の時だけ、欄と選ぶ欄を画面の幅に収める（日本語は今のまま）。 */
+html.v119zxb-wide #well details.v85doc-add { min-width: 0; max-width: 100%; }
+html.v119zxb-wide #well details.v85doc-add .v85doc-skipf { min-width: 0; max-width: 100%; }
+html.v119zxb-wide #well details.v85doc-add .v85doc-skipf > select { min-width: 0; max-width: 100%; }

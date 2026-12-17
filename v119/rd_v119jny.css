@@ -1,0 +1,44 @@
+/* 22.19 jny：7段の印（この先の 100% に✓・完了を付けない）・STEP03 の国の確定待ち・前提の1行・引き算。色は rd・22.14 の変数だけ。動きなし。 */
+
+/* ① この先（いまここより後ろ）の段は 100% でも「済み」の色・✓にしない（22.14 の「この先」と同じ色） */
+html.v114h-jny #rdjny .k-jny-st.v119-todo { --v114c: var(--v114-future); --v114l: var(--v114-futureLine); --v114r: var(--v114-futureLine); --v114pb: var(--v114-grayBg); --v114pf: var(--v114-sub); }
+html.v114h-jny #rdjny .k-jny-st.v119-todo:has(> .v110b-mk.stg) { --v114pb: var(--v114-greenBg); --v114pf: var(--v114-greenT); }
+html.v114h-jny #rdjny .k-jny-st.v119-todo:has(> .v110b-mk.cust) { --v114pb: var(--v114-blueBg); --v114pf: var(--v114-blueT); }
+html.v114h-jny #rdjny .k-jny-st.v119-todo .k-jny-ring .k-jny-ic { display: none !important; }
+
+/* ② STEP03：販売先国が決まるまで ％ と担当の札の代わりに「国の確定待ち」1つ（22.09 v105 の言葉。国を決めるのはお客様なので「STANDAGE の番」も出さない） */
+html.v114h-jny #rdjny .k-jny-st.v119-wait { --v114c: var(--v114-future); }
+html.v114h-jny #rdjny .k-jny-st.v119-wait > .v110b-mk { display: none !important; }
+html.v114h-jny #rdjny .k-jny-st.v119-wait .k-jny-pc { grid-column: 1 / -1; justify-self: center; font-size: 13.5px !important; height: auto !important; min-height: 26px; padding: 2px 12px !important; border-radius: 13px !important; background: var(--v114-grayBg) !important; color: var(--v114-sub) !important; white-space: normal; text-align: center; line-height: 1.2; max-width: 100%; box-sizing: border-box; }
+/* 段の幅が狭い時は、ほかの段の札と同じ大きさ（22.14 の 1279px・760px の決め）で、入らなければ2行に折る（隣の段に はみ出さない） */
+@media (max-width: 1279px) { html.v114h-jny #rdjny .k-jny-st.v119-wait .k-jny-pc { font-size: 12.5px !important; padding: 2px 9px !important; } }
+@media (max-width: 760px) { html.v114h-jny #rdjny .k-jny-st.v119-wait .k-jny-pc { font-size: 11px !important; min-height: 20px; padding: 2px 4px !important; border-radius: 10px !important; } }
+
+/* ③ 引き算：「100% 完了」は同じ意味が2つ →「完了」だけ（STEP01〜04 の済みの段） */
+html.v114h-jny #rdjny .k-jny-st.v119-pc100.done:has(> .v110b-mk.done) .k-jny-pc { display: none !important; }
+html.v114h-jny #rdjny .k-jny-st.v119-pc100.done > .v110b-mk.done { grid-column: 1 / -1; justify-self: center; border-radius: 999px !important; padding: 0 12px !important; }
+
+/* ④ 前提の1行（会社 › 商品 の次の段の左。右に伴走・成長度・？）。前提があるときは 1400px 以上も2段（22.14 の 1399px 以下と同じ並べ方）＝商品名が切れない */
+@media (min-width: 1400px) {
+  html.v114h-jny.v119j-prx #rdjny .k-jny-hd { display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px; }
+  html.v114h-jny.v119j-prx #rdjny .k-jny-prod { order: 1; flex: 1 1 100%; }
+  html.v114h-jny.v119j-prx #rdjny .k-jny-next { order: 2; margin: 0 !important; }
+  html.v114h-jny.v119j-prx #rdjny .v114h-per { order: 3; margin: 0 0 0 auto !important; }
+  html.v114h-jny.v119j-prx #rdjny .v101d-grow { order: 4; margin: 0 0 0 auto !important; }
+  html.v114h-jny.v119j-prx #rdjny .v114h-per + .v101d-grow { margin-left: 0 !important; }
+  html.v114h-jny.v119j-prx #rdjny .k-jny-tools { order: 5; margin: 0; }
+}
+#rdjny .k-jny-hd > .v119j-pr { order: 2; display: inline-flex !important; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; max-width: 100%; height: auto !important; min-height: 40px !important; margin: 0 !important; padding: 4px 16px !important; border: 1px solid var(--v114-line2, #d5dfeb) !important; border-radius: 999px !important; background: #fff !important; color: var(--v114-ink, #13233b) !important; font: 600 16px/1.3 "Noto Sans JP", sans-serif !important; cursor: pointer; white-space: nowrap; overflow: hidden; box-shadow: none !important; text-align: left; }
+#rdjny .k-jny-hd > .v119j-pr:hover, #rdjny .k-jny-hd > .v119j-pr:focus-visible { background: var(--v114-blueBg, #eef5ff) !important; }
+#rdjny .k-jny-hd > .v119j-pr .v119j-pl { flex: none; color: var(--v114-sub, #4a5a72); font-weight: 600; font-size: 14px !important; }
+#rdjny .k-jny-hd > .v119j-pr .v119j-pt { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: inherit !important; font-weight: 700; font-size: inherit !important; }
+#rdjny .k-jny-hd > .v119j-pr .v119j-pc { flex: none; padding: 1px 8px; border-radius: 999px; background: var(--v114-orangeBg, #fff3e6); color: var(--v114-orangeT, #c25600); font-weight: 700; font-size: 14px !important; }
+@media (max-width: 700px) {
+  #rdjny .k-jny-hd > .v119j-pr { flex: 1 1 100%; font-size: 17px !important; }
+}
+
+/* ⑤ 引き算：前回の続き（上の1行）は前提の1行の札にまとめた → 上の1行は見えなくする（DOM には残す・高さ 0） */
+html.v119j-c1 .v118j-cont { visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; }
+
+/* ⑥ 引き算：次にやることの帯の内側の箱（色の背景と枠）をやめて、上の帯の中の1段にする（箱の中の箱をなくす） */
+html.v119j-flat #rdjny > .v118jb { background: none !important; border: 0 !important; border-top: 1px solid var(--v114-line, #e6ecf3) !important; border-radius: 0 !important; margin-top: 8px !important; padding: 10px 4px 2px !important; }

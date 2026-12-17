@@ -1,0 +1,6 @@
+/* 22.19 sel（12/17・引き算〔ヘッダー〕）：会社・商品のボタンの窓の中の説明の1行（「このボタンの中に、…があります。」＝アプリの中の部品の説明）は出さない。
+   rd_bar の build() が 1.5秒ごとに文字と表示を書くので、消さずに CSS で隠す（V119SEL.opt.co = false か sw = false で元に戻る＝html.v119sel-co が外れる）。 */
+html.v119sel-co .bar .k-dd .k-ddnote{display:none!important}
+/* 会社のボタンの名前（短くした分、文字は 16px・スマホ幅 17px に。「…」で切らない＝全部見せる・全部の正式な名前は title） */
+html.v119sel-co .bar .k-co>span{font-size:16px}
+@media (max-width:767px){html.v119sel-co .bar .k-co>span{font-size:17px}}

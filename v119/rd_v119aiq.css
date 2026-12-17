@@ -1,0 +1,24 @@
+/* 22.19 aiq：答えの先頭の「結論」・通関統計の前提の国の行・7つのステップの並び（AI の答えの中だけ） */
+.v119aiq-k { margin: 0 0 10px; padding: 8px 12px; border-left: 4px solid var(--or, #f8951d); background: var(--or-soft, #fff4e6); border-radius: 6px; }
+.v119aiq-k p { margin: 2px 0; font-size: max(1.06em, 16px); line-height: 1.6; }
+.v119aiq-k p:first-child b:first-child { font-weight: 700; }
+.v119aiq-docs, .v119aiq-cases { margin: 4px 0 8px 1.2em; padding: 0; }
+.v119aiq-docs li, .v119aiq-cases li { margin: 3px 0; line-height: 1.6; }
+:is(#chat, #well, body) .v119aiq-cases .btn { margin-left: 6px; min-height: 44px; }
+.v119aiq-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+:is(#chat, #well, body) .v119aiq-act .btn { min-height: 44px; }
+.v119aiq-road { margin: 6px 0 8px 1.2em; padding: 0; }
+.v119aiq-road li { margin: 3px 0; line-height: 1.6; }
+.v119aiq-road li span { margin-left: 8px; color: var(--ink-2, #555); }
+.v119aiq-road li.is-now b, .v119aiq-road li.is-now span { color: var(--or-d, #c25e00); font-weight: 700; }
+.v119aiq-road li.is-gap span { color: var(--crit, #c62828); }
+tr.v119aiq-pin td { background: var(--or-soft, #fff4e6); font-weight: 700; }
+.v119aiq-out, .v119aiq-nodata { margin: 6px 0; font-weight: 700; }
+/* 文字は 16px（スマホ 17px）・押す所は 44px */
+.v119aiq-docs li, .v119aiq-cases li, .v119aiq-road li, .v119aiq-out, .v119aiq-nodata { font-size: max(1em, 16px); }
+:is(#chat, #well, body) .v119aiq-act .btn, :is(#chat, #well, body) .v119aiq-cases .btn { font-size: 16px; line-height: 1.4; }
+@media (max-width: 599px) {
+  .v119aiq-k p, .v119aiq-docs li, .v119aiq-cases li, .v119aiq-road li, .v119aiq-out, .v119aiq-nodata { font-size: max(1em, 17px); }
+  :is(#chat, #well, body) .v119aiq-act .btn, :is(#chat, #well, body) .v119aiq-cases .btn { font-size: 17px; }
+  :is(#chat, #well, body) .v119aiq-cases .btn { margin: 4px 0 0; }
+}

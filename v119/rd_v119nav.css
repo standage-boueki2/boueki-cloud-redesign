@@ -1,0 +1,25 @@
+/* 22.19 nav（2026-12-17）：入口の重なりを1つに（D810・引き算〔メニュー〕）。決まりと切り替えは logic_v2219nav.js（window.V119NAV）。
+   色は rd の変数だけ。押せる部品の行き先は消さない（同じ行き先が同じ帯の見えている所に1つ残る）。畳む記号は使わない。 */
+
+/* ───── dup：すべての機能の中の、よく使う5つと同じ行き先の項目（荷主） ───── */
+html.v119nd.rd-nav #rdallb .rd-ni[data-rdk="dash:home"],
+html.v119nd.rd-nav #rdallb .rd-ni[data-rdk="dash:prod"],
+html.v119nd.rd-nav #rdallb .rd-ni[data-rdk="today"],
+html.v119nd.rd-nav #rdallb .rd-ni[data-rdk="msg"],
+html.v119nd.rd-nav #rdallb .rd-ni[data-rdk="ai"],
+/* 物流会社（ホーム・見積受信箱・案件・出荷管理・AI物流マンに相談） */
+html.v119nd.rd-nav #rdallb .rd-ni[data-rdk="fhome"],
+html.v119nd.rd-nav #rdallb .rd-ni[data-rdk="finbox"],
+html.v119nd.rd-nav #rdallb .rd-ni[data-rdk="fcase"],
+html.v119nd.rd-nav #rdallb .rd-ni[data-rdk="fai"] { display: none !important; }
+
+/* ───── cnt：「すべての機能」の横の項目の数（26） ───── */
+html.v119nc.rd-nav #rdside .rd-allh .rd-allt > small { display: none !important; }
+
+/* ───── pair：本文の中で同じ働きの入口が2つ並ぶ所（JS が残す方を見てから印を付ける） ───── */
+html.rd .v119n-hide { display: none !important; }
+/* 押せない図：手順の札の番号・絵・文字は見えたまま、枠と地の色を外して「流れの図」に見せる（押せる札〔枠つき〕と見分けられるように） */
+html.rd .k-step.v119n-fig,
+html.rd .k-step.on.v119n-fig { cursor: default; border-color: transparent; background: transparent; box-shadow: none; }
+html.rd .k-step.v119n-fig:hover { box-shadow: none; border-color: transparent; }
+html.rd .k-step.on.v119n-fig b { color: var(--k-ink); }

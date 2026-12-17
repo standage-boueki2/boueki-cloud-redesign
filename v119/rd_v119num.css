@@ -1,0 +1,4 @@
+/* 22.19 num（12/17）：規制の画面の「出荷の進み具合」の表で、この商品と単位が違う行の商品名（数量の下に1行・logic_v2219num.js の regPass）。
+   色は rd の変数だけ。動きは無し。文字は表と同じ大きさ（16px 未満にしない）。 */
+.v119num-it { display: block; margin-top: 2px; color: var(--ink-2); font-weight: 400; font-size: max(16px, 1em); line-height: 1.35; white-space: normal; text-align: inherit; }
+@media (max-width: 600px) { .v119num-it { font-size: max(17px, 1em); } }
