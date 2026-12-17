@@ -4,7 +4,8 @@
    ・前提の1行（D86）：会社・商品の切り替え（sel の部品）のすぐ後ろに「前提 ベトナム · FOB 名古屋」。押すと書類の画面の「前提を直す」へ（国が未定なら販売先国の画面へ）。
    ・引き算：前回の続き（22.18 の上の1行）を前提の1行の札にまとめる／「100% 完了」→「完了」（同じ意味）／次にやることの帯の内側の箱をやめる（箱の中の箱）。
    描くのは：上の帯を描いた直後（RDX._jny に入る時＝22.09 の描き直しの直後に1回）・画面の切り替え（RDX.after と1秒後）・押したとき。中身が同じなら触らない。新しい見張り・繰り返しのタイマーは作らない。
-   切り替え：V119JNY.sw=false で 22.18.1 と同じ。V119JNY.opt.<mark|pct|det|prem|cont1|pc100|flat>=false で1つずつ。 */
+   切り替え：V119JNY.sw=false で 22.18.1 と同じ。V119JNY.opt.<mark|pct|det|prem|cont1|pc100|flat>=false で1つずつ。
+   22.19.1（12/17 大森さんの決め）：opt.next1（画面の段が この先 の時、帯の大きなボタンを今日の1手に＝次は1つ）・opt.next1done（済み）・opt.next1now（いまここ・抜け）・opt.nostep（本文の STEP の行を外し、7段のこの画面の段に下線）。false で 22.19 の形。 */
 (function () {
   "use strict";
   const W = window, D = document, H = D.documentElement;
@@ -23,10 +24,13 @@
   const lang = () => { const l = D.getElementById("lang"); return (l && l.value) || "ja"; };
 
   /* ───── 7段・詳しい欄 ───── */
-  function steps(bar, jd) {
+  function steps(bar, jd, sc) {
+    const si = on("nostep") && !sp() && sc && sc.no > 0 && SCR[curKey()] ? sc.no - 1 : -1; // 22.19.1：本文の STEP の行を外した画面は、7段の「この画面の段」に下線（文字は足さない）
     $$(".k-jny-st[data-jnys]", bar).forEach((b) => {
       const i = +b.getAttribute("data-jnys");
       const x = jd[i]; if (!x) return;
+      tog(b, "v119-scr", i === si);
+      if (i === si) { if (b.getAttribute("aria-current") !== "step") b.setAttribute("aria-current", "step"); } else if (b.getAttribute("aria-current") === "step") b.removeAttribute("aria-current");
       if (on("mark")) {
         const was = b.classList.contains("done");
         const want = x.st === "done";
@@ -95,12 +99,77 @@
     cnt("prem");
   }
 
+  /* ───── 22.19.1 決め2：本文の STEP の行を外す（opt.nostep） ─────
+     上の帯の7段がこの画面の段を示す（v119-scr の下線）ので、本文の「STEP 0n 名前 条件 n/m」の行は重なり。
+     対象：商品・販売先国・規制・営業資料（22.16 zu の stepH の図）・バイヤー開拓（22.08 zuc の p.z8c-step）・商談（22.16 zu の step6 の図と、その続きの zuc の「あと：〇〇」）。
+     どれも中に押せる部品は無い（zu は押せる部品を含む行を図にしない・zuc の db の行はボタン無し）。外した文は jny\removed.tsv。
+     スマホ専用の画面（7段の帯が無い）・書類（STEP 07 の行と書類の数＝zw の決め）・案件は外さない。 */
+  const SCR = { item: 1, cty: 1, "ops:reg": 1, deck: 1, db: 1, deal: 1 };
+  function noStep() {
+    const want = on() && on("nostep") && !sp() && !!SCR[curKey()];
+    tog(H, "v119j-nostep", want);
+  }
+
+  /* ───── 22.19.1 決め1：次の一手を1つに（opt.next1） ─────
+     画面の段が「この先」のとき（と「済み」のとき＝opt.next1done）、22.18 の「次にやること」の帯の大きなボタン（その画面の段の項目・見出しの次）と「今日の1手」（全体の次）が別の行き先を2つ出していた。
+     「いまここ」「抜け」の画面も同じ形（opt.next1now・12/17 まとめ役の続きの頼み）。今日の1手と同じ行き先の札は消し、もとの行き先が今日の1手と同じなら札は足さない（ボタンは増やさない・文字は足さない）。
+     → 大きなボタンを今日の1手の行き先にし（ラベルも「今日の1手」）、もとの大きなボタンの行き先は「足りない」の札の先頭へ（押す先は消さない）。
+     押したときの動きは 22.18 のまま（data-v118jb の main／one をそのまま使う）。22.18 が帯を作り直したら、そのたびに同じように直す。 */
+  const NEXTP = ["次は ", "Next: ", "下一步：", "Siguiente: "];
+  function nextOne(bar, sc) {
+    const box = $(":scope > .v118jb", bar);
+    if (!box) return;
+    // この先（大森さんの決め）・済み（opt.next1done）・いまここと抜け（opt.next1now）：どの画面も「次」は今日の1手の1つ（12/17 大森さん「1つにまとめる」）
+    const st = sc && sc.st;
+    const want = on() && on("next1") && !!sc && sc.no > 0 && (st === "todo" || (st === "done" && on("next1done")) || ((st === "now" || st === "gap") && on("next1now")));
+    if (box.__v119n1) {
+      if (want) return;
+      box.__v119n1 = 0; box.__sig = ""; // 22.18 に作り直してもらう（22.19 の形へ）
+      try { if (W.V118JNY && typeof W.V118JNY.paintBand === "function") W.V118JNY.paintBand(); } catch (e) { err("n1undo", e); }
+      cnt("next1undo");
+      return;
+    }
+    if (!want) return;
+    const go = $(".v118jb-go", box), one = $(":scope .v118jb-one", box), lab = $(".v118jb-l", box), gt = go && $(".v118jb-gt", go), ot = one && $(".v118jb-ot", one);
+    if (!go || !one || !gt || !ot) return; // 今日の1手が大きなボタンと同じ行き先（もともと1つ）
+    const oldT = gt.textContent || "", oldTitle = go.title || oldT;
+    const pre = NEXTP.find((x) => oldT.indexOf(x) === 0);
+    const sq = (x) => String(x || "").replace(/\s+/g, " ").trim();
+    const oldL = sq(pre ? oldT.slice(pre.length) : oldT), newL = sq(ot.textContent);
+    // 大きなボタン＝今日の1手
+    go.setAttribute("data-v118jb", "one");
+    gt.textContent = ot.textContent || "";
+    go.title = one.title || gt.textContent;
+    if (lab) lab.textContent = M("今日の1手", "Today's step", "今日一步", "Paso de hoy");
+    one.remove();
+    // 同じ行き先の札（今日の1手が、その画面の段の足りない項目の1つ）は残さない＝ボタンは1つだけ
+    $$(".v118jb-c", box).forEach((c) => { if (c !== go && sq(c.textContent) === newL) { c.remove(); cnt("next1dup"); } });
+    // もとの大きなボタンの行き先は札に（今日の1手と同じ行き先なら札は足さない）。文字は足さない
+    if (oldL && oldL !== newL) {
+      const chip = mk("button", "v118jb-c v119j-was", oldL);
+      chip.type = "button";
+      chip.setAttribute("data-v118jb", "main");
+      chip.title = pre ? M("この画面の次：", "After this screen: ", "此画面之后：", "Después de esta pantalla: ") + oldTitle : oldTitle;
+      const ms = pre ? null : $(".v118jb-ms", box);
+      const ml = ms && $(".v118jb-ml", ms);
+      if (ms) { if (ml) ml.after(chip); else ms.prepend(chip); } // その画面の段の足りない項目：「足りない」の札の先頭へ
+      else go.after(chip); // 「次は〇〇」（見出しの次）・「足りない」の札が無い画面：大きなボタンのすぐ後ろに札1つ
+    }
+    box.__v119n1 = 1;
+    box.setAttribute("data-v119n1", "1");
+    cnt("next1");
+  }
+  V.nextOne = nextOne;
+
   /* ───── 描く ───── */
   function fix() {
     const bar = D.getElementById("rdjny");
     tog(H, "v119j-flat", on() && on("flat"));
+    noStep();
     if (!bar) return;
     if (!on()) {
+      $$(".v119-scr", bar).forEach((b) => { b.classList.remove("v119-scr"); if (b.getAttribute("aria-current") === "step") b.removeAttribute("aria-current"); });
+      try { nextOne(bar, null); } catch (e) { err("next1", e); }
       if (DIRTY) { DIRTY = 0; try { if (typeof RD.jnyPaint === "function") RD.jnyPaint(true); } catch (e) { err("repaint", e); } } // 書き換えた札を 22.18.1 の形に描き直す
       $$(".v119j-pr", bar).forEach((x) => x.remove());
       $$(".v119-todo", bar).forEach((b) => { b.classList.remove("v119-todo"); b.classList.add("done"); });
@@ -113,8 +182,11 @@
     let R = null;
     try { R = V.R(); } catch (e) { R = null; }
     const jd = V.judge(R);
-    if (jd) { try { steps(bar, jd); } catch (e) { err("steps", e); } }
+    let sc = null;
+    try { sc = V.scr(curKey()); } catch (e) { sc = null; }
+    if (jd) { try { steps(bar, jd, sc); } catch (e) { err("steps", e); } }
     try { premise(bar); } catch (e) { err("prem", e); }
+    try { nextOne(bar, sc); } catch (e) { err("next1", e); }
     cnt("fix");
   }
   V.fix = fix;
@@ -172,7 +244,15 @@
   }, false);
 
   /* ───── いつ描くか ───── */
-  function pass() { try { V.wrap(); hook(); } catch (e) { err("wrap", e); } queue(); }
+  function wrapPass() { // 22.18 の帯（pass）がほかの層から呼ばれて作り直された時も、続けて直す
+    const J = W.V118JNY;
+    if (!J || typeof J.pass !== "function" || J.pass.__v119jny) return;
+    const p0 = J.pass;
+    const f = function () { const r = p0.apply(this, arguments); queue(); return r; };
+    f.__v119jny = 1;
+    J.pass = f;
+  }
+  function pass() { try { V.wrap(); hook(); wrapPass(); } catch (e) { err("wrap", e); } queue(); }
   V.pass = pass;
   let tm = 0, tm2 = 0;
   const a0 = RD.after;

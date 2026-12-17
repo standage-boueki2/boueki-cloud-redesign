@@ -20,7 +20,7 @@
   if (V.__v119jnyL) return;
   V.__v119jnyL = 1;
   if (V.sw == null) V.sw = true;
-  V.opt = Object.assign({ mark: true, pct: true, core6: true, prem: true, cont1: true, det: true, wrap8: true, regok: true }, V.opt || {});
+  V.opt = Object.assign({ mark: true, pct: true, core6: true, prem: true, cont1: true, det: true, wrap8: true, regok: true, next1: true, next1done: true, next1now: true, nostep: true }, V.opt || {});
   V.err = null;
   V.errs = [];
   V.n = {};

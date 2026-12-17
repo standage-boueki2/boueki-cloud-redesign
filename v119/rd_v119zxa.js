@@ -223,38 +223,77 @@
     return n;
   }
 
-  /* ───── dw：困ったとき（#dw）のいちばん下の［閉じる］ ───── */
+  /* ───── dw：窓（#dw）の閉じるを右上の1つに ─────
+     ① いちばん下の［閉じる］（closeDW だけ）：困ったときなど（AI の相談の窓には元から無い）
+     ② 22.19.1（12/17 大森さんの決め「右上の［閉じる］だけ」）：上の帯（22.09 v109p1）の［戻る］。中身は closeDW だけ（rd_v109pro1.js の dwBar）。
+        どの窓でも、右上の閉じるが見えている時だけ見せない。帯の［全画面／横に］は残す。Esc・外を押すはそのまま。 */
   function dw() {
     const d = Dc.getElementById("dw");
     const pn = Dc.getElementById("pn");
     if (!d || !pn || d.dataset.open !== "true") return 0;
-    if (pn.querySelector("#dwchat")) return 0; // AI の相談の窓は下の［閉じる］が無い（22.19 aiw が右上を「閉じる」に）
     const x = pn.querySelector(":scope > .ib.cl");
     if (!x || !vis(x)) return 0;
+    const chat = !!pn.querySelector("#dwchat");
     let n = 0;
-    if (on("dw")) {
+    if (on("dwback")) {
+      const bk = pn.querySelector(":scope > .v109p1-dwbar > .v109p1-back");
+      if (bk && !bk.hasAttribute(HID)) {
+        const had = Dc.activeElement === bk;
+        n += hide(bk, "dw-back", chat ? "#dw:ask" : "#dw", "no", "右上の［閉じる］（同じ closeDW）・Esc・窓の外を押す");
+        if (had) { try { x.focus({ preventScroll: true }); } catch (e) { /* 無視 */ } } // 見せなくした部品にフォーカスを残さない
+      }
+    }
+    if (!chat && on("dw")) {
       $$(":scope > div.rw", pn).forEach((rw) => {
         if (rw.hasAttribute(HID)) return;
         const bs = $$("button,a[href]", rw);
         if (bs.length !== 1 || String(bs[0].getAttribute("data-onclick") || "").replace(/\s+/g, "") !== "closeDW()") return;
+        const had = rw.contains(Dc.activeElement);
         n += hide(rw, "dw-close", "#dw", "no", "右上の［閉じる］（同じ closeDW）・Esc");
+        if (had) { try { x.focus({ preventScroll: true }); } catch (e) { /* 無視 */ } }
       });
     }
-    // 右上の［×］を「閉じる」の文字・44px に（AI の相談の窓と同じ形）
-    if (on("dwcl") && Dc.querySelector("[" + HID + "='dw-close']") && !x.classList.contains("v119aiw-cl") && !x.querySelector("[" + NEW + "='dwcl']")) {
+    // 右上の［×］を「閉じる」の文字・44px に（AI の相談の窓と同じ形）：全画面で、下の［閉じる］か上の［戻る］を外した窓。
+    //   横に開いた形（v109full でない）は右上に［⛶ 拡大］が並び、幅を広げると重なる（12/17 試験）ので 30px の［×］のまま
+    const full = d.classList.contains("v109full");
+    const cut = !!pn.querySelector(":scope > div.rw[" + HID + "='dw-close']") || !!pn.querySelector(":scope > .v109p1-dwbar > [" + HID + "='dw-back']");
+    const want = on("dwcl") && !chat && !x.classList.contains("v119aiw-cl") && full && cut;
+    const lab = x.querySelector("[" + NEW + "='dwcl']");
+    if (want && !lab) {
       x.classList.add("v119zxa-cl");
       const s = Dc.createElement("span"); s.setAttribute(NEW, "dwcl"); s.setAttribute("data-noi18n", "1"); s.className = "v119zxa-clt";
       s.textContent = L4("閉じる", "Close", "关闭", "Cerrar");
       x.appendChild(s);
       n++;
-    }
+    } else if (!want && lab) { lab.remove(); x.classList.remove("v119zxa-cl"); }
+    return n;
+  }
+
+  /* ───── cover：営業資料の表紙の見本（まだ作っていない時だけ）の文字を最小に ─────
+     22.19.1（12/17 大森さんの決め「表紙の見本だけ削る」）。見本は rd_v92all.js の k-cover（登録データから組む絵）。実際に作る営業資料の中身は変えない。
+     残す：会社名・商品名・強みの1つ目・原産地（Made in Japan／Origin: to be confirmed）・写真・根拠の確認の注意（v104b-cvn）。
+     見せない：上の「JAPAN」（下の原産地と同じ）・分類（LIQUOR など＝上の「業種」と同じ）・強みの2つ目から（作った資料の表紙と商品の画面にある）・入数と MOQ（商品の画面にある）。 */
+  function cover(well, k) {
+    if (k !== "deck") return 0;
+    const card = well.querySelector("#k-deckdone");
+    if (!card || !card.querySelector(".k-okbox.gy")) return 0; // 保存した資料があるとき（完成した営業資料）は触らない
+    let n = 0;
+    $$(".k-cover", card).forEach((c) => {
+      const hs = c.querySelector(":scope > .k-cvh > span");
+      if (hs && norm(hs.textContent)) n += hide(hs, "cv-head", k, "no", "表紙の下の「Made in Japan」（同じ原産地）");
+      const sm = c.querySelector(":scope > .k-cvb > div > small:not([data-v104b-cvn])");
+      if (sm && sm === (sm.parentElement && sm.parentElement.firstElementChild)) n += hide(sm, "cv-cat", k, "no", "この画面の上の「業種」（同じ分類）");
+      $$(":scope > .k-cvb > div > ul > li", c).slice(1).forEach((li) => { n += hide(li, "cv-li", k, "no", "作った営業資料の表紙・商品の画面の強み（登録の値はそのまま）"); });
+      const fs = $$(":scope > .k-cvf > span", c);
+      if (fs.length >= 2 && norm(fs[0].textContent)) n += hide(fs[0], "cv-spec", k, "no", "商品の画面の入数・MOQ（作った営業資料にも入る）");
+    });
     return n;
   }
 
   /* ───── 描く ───── */
   let busy = 0;
   function ok0() { return V.sw !== false && !!Dc.getElementById("well") && !fwd() && !locked() && !sp(); }
-  const G = { grow: ["grow-dup", "grow-ph"], msg: ["msg-need", "msg-quote"], deal: ["deal-tab"], inc: ["inc"], pi: ["pi-real"], dw: ["dw-close"], dwcl: ["dwcl"] };
+  const G = { grow: ["grow-dup", "grow-ph"], msg: ["msg-need", "msg-quote"], deal: ["deal-tab"], inc: ["inc"], pi: ["pi-real"], dw: ["dw-close"], dwcl: ["dwcl"], dwback: ["dw-back"], cover: ["cv-head", "cv-cat", "cv-li", "cv-spec"] };
   function paint() {
     if (busy) return;
     busy = 1;
@@ -264,12 +303,12 @@
       if (!H.classList.contains("v119zxa")) H.classList.add("v119zxa");
       Object.keys(G).forEach((g) => { if (V.opt[g] === false && Dc.querySelector(G[g].map((id) => "[" + HID + "='" + id + "'],[" + NEW + "='" + id + "']").join(","))) unGroup(G[g]); });
       if (V.opt.msg === false) $$("[data-v119xg]").forEach((e) => e.removeAttribute("data-v119xg"));
-      if (V.opt.dwcl === false || V.opt.dw === false) $$(".v119zxa-cl").forEach((e) => { e.classList.remove("v119zxa-cl"); $$("[" + NEW + "='dwcl']", e).forEach((s) => s.remove()); });
+      if (V.opt.dwcl === false) $$(".v119zxa-cl").forEach((e) => { e.classList.remove("v119zxa-cl"); $$("[" + NEW + "='dwcl']", e).forEach((s) => s.remove()); });
       const well = Dc.getElementById("well");
       const k = curKey();
       let n = 0;
       const run = (g, f) => { if (!on(g)) return; try { n += f(well, k) || 0; } catch (e) { err(g, e); } };
-      run("grow", grow); run("msg", msg); run("deal", deal); run("inc", inc); run("pi", pi);
+      run("grow", grow); run("msg", msg); run("deal", deal); run("inc", inc); run("pi", pi); run("cover", cover);
       try { n += dw(); } catch (e) { err("dw", e); }
       cnt("paint");
       if (n) cnt("did", n);

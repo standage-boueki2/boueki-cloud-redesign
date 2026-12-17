@@ -24,7 +24,8 @@
   V._err = (where, e) => { const m = where + "：" + String((e && e.message) || e).slice(0, 200); V.err = m; V.errs.push(m); if (V.errs.length > 20) V.errs.shift(); };
   V.n = {};
   V._cnt = (k, d) => { V.n[k] = (V.n[k] || 0) + (d || 1); };
-  V.opt = Object.assign({ grow: true, msg: true, deal: true, inc: true, pi: true, dw: true, dwcl: true, term: true }, V.opt || {});
+  // 22.19.1（12/17 大森さんの決め）：dwback＝窓（#dw）の上の［戻る］を見せない（右上の［閉じる］だけに）・cover＝営業資料の表紙の見本の文字を最小に
+  V.opt = Object.assign({ grow: true, msg: true, deal: true, inc: true, pi: true, dw: true, dwcl: true, term: true, dwback: true, cover: true }, V.opt || {});
   if (V.sw == null) V.sw = true;
 
   /* 言い換えの辞書の直し（22.19 zw の V119ZW.TERM を上書きする・sw／opt.term で元に戻る）。

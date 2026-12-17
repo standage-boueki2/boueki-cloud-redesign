@@ -42,3 +42,12 @@ html.v119j-c1 .v118j-cont { visibility: hidden !important; height: 0 !important;
 
 /* ⑥ 引き算：次にやることの帯の内側の箱（色の背景と枠）をやめて、上の帯の中の1段にする（箱の中の箱をなくす） */
 html.v119j-flat #rdjny > .v118jb { background: none !important; border: 0 !important; border-top: 1px solid var(--v114-line, #e6ecf3) !important; border-radius: 0 !important; margin-top: 8px !important; padding: 10px 4px 2px !important; }
+
+/* ⑦ 22.19.1 決め2（opt.nostep）：本文の「STEP 0n 名前 条件 n/m」の行を外す（上の帯の7段がこの画面の段を示す）。畳まない・▶ にしない＝外すだけ。
+   22.16 zu が元の行を隠すのと同じ形（display:none）。ほかの層の置き場所の目印ではない（zt・zud の目印には当てない） */
+html.v119j-nostep #well .v116zu-fig[data-v116zf="stepH"],
+html.v119j-nostep #well .v116zu-fig[data-v116zf="step6"],
+html.v119j-nostep #well p.z8c-step[data-z8c="db"],
+html.v119j-nostep #well .v101d-dh > span.z8c-left[data-z8c="deal"] { display: none !important; } /* 商談の「あと：〇〇 ほか1つ」は STEP 06 の行の続き（22.08 zuc）＝帯の「足りない」と同じ */
+/* 7段の「この画面の段」：名前の下に細い線（文字は足さない） */
+html.v114h-jny #rdjny .k-jny-st.v119-scr .k-jny-nm { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--v114c, #1f6fd1); }
