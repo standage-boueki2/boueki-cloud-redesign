@@ -30,7 +30,9 @@
   //   cap  … 「出荷までの流れ」の小見出し（すぐ下の4つのタブで分かる）
   //   cty・doc・reg・deck・db・today・item・ship・ord・deal・ai・msg … 画面ごとの重なり
   //   term … D89 用語の言い換え（その画面で初めて出た所だけ）
-  V.opt = Object.assign({ toc: true, cap: true, cty: true, doc: true, reg: true, deck: true, db: true, today: true, item: true, ship: true, ord: true, deal: true, ai: true, msg: true, term: true }, V.opt || {});
+  //   dbwhy … 22.19.2：AIバイヤー開拓の表の「合う理由・根拠」の列を空にしない（表は札「見本（架空）」・「全部の列を見る」の窓は全文＝No.692）。
+  //           22.16 zu が中身を札にまとめ、22.18 zw がその札も隠して、見出しだけの空の列になっていた（rd_v119zw.css・html.v119zw-dbwhy）
+  V.opt = Object.assign({ toc: true, cap: true, cty: true, doc: true, reg: true, deck: true, db: true, today: true, item: true, ship: true, ord: true, deal: true, ai: true, msg: true, term: true, dbwhy: true }, V.opt || {});
   if (V.sw == null) V.sw = true;
 
   const R = [];

@@ -98,7 +98,7 @@
     if (!L) return;
     const p = $("p.k-cdsm", sec);
     if (p) {
-      const tn = Array.from(p.childNodes).reverse().find((n) => n.nodeType === 3 && /[：:]/.test(txtOf(n)));
+      let tn = Array.from(p.childNodes).reverse().find((n) => n.nodeType === 3 && /[：:]/.test(txtOf(n)));
       if (tn) {
         const l = V.lang();
         const sep = l === "ja" || l === "zh" ? "：" : ": ";
@@ -106,6 +106,10 @@
         const nm = e ? e.nmL || e.name : "";
         const tail = e ? M(` → ${e.name} で ${e.rate}（原産地の証明が要る）`, ` → ${e.rate} under the ${nm} (proof of origin needed)`, ` → 适用${nm}为 ${e.rate}（需原产地证明）`, ` → ${e.rate} con el ${nm} (requiere prueba de origen)`) : "";
         // 元の「：8.0%」は空にして、すぐ後ろに1行の文（用語の印・訳を付けない span）を置く（用語の層が文の途中を割っても重ならない）
+        // 22.19.2（12/17）：用語の層が「関税」を印（abbr）にする前にここが先に走ると、文字のかたまりは「関税：0%（…）」のまま。
+        //   丸ごと空にすると行の頭の「関税」まで消えて「：0%（…）」だけになっていた（案件の詳細・t_must8 の「関税」）
+        //   →「：」の所で2つに分け、前（「関税」）は元の文字のまま触らない（用語の層が印にしてよい）。空にするのは後ろ（「：0%（…）」）だけ
+        if (!ORIG.has(tn)) { const ci = (tn.nodeValue || "").search(/[：:]/); if (ci > 0) { tn = tn.splitText(ci); cnt("dutySplit"); } }
         const want = sep + L.rate + tail;
         setT(tn, "");
         let sp = $(":scope > span.v119rule-duty", p);

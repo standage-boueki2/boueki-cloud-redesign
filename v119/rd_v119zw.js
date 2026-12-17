@@ -327,7 +327,7 @@
     if (n) cnt("unpaint", n);
     return n;
   }
-  V.unpaint = () => { unpaint(); H.classList.remove("v119zw"); };
+  V.unpaint = () => { unpaint(); H.classList.remove("v119zw"); H.classList.remove("v119zw-dbwhy"); };
 
   /* ───── 描く ───── */
   let busy = 0;
@@ -342,6 +342,7 @@
       const well = Dc.getElementById("well");
       if (!ok0()) { if (H.classList.contains("v119zw") || Dc.querySelector("[" + HID + "],[" + NEW + "]")) V.unpaint(); return; }
       if (!H.classList.contains("v119zw")) H.classList.add("v119zw");
+      { const dw = V.opt.dbwhy !== false; if (H.classList.contains("v119zw-dbwhy") !== dw) H.classList.toggle("v119zw-dbwhy", dw); } // 22.19.2：合う理由・根拠の列（css）
       let n = 0;
       for (const r of V.R || []) {
         if (!(grpOn(r) && onKey(r, k))) continue;

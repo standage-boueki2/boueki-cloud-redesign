@@ -11,3 +11,10 @@
 @media print {
   html.v119zw [data-v119zn][data-v119zn][data-v119zn] { display: none !important; }
 }
+
+/* 22.19.2（12/17）opt.dbwhy：AIバイヤー開拓の表の「合う理由・根拠」の列が、見出しだけで中身が空だった。
+   22.16 zu が中身（見本の例：…・公開情報（見本）・見本（架空）の会社です）を札「見本（架空）」1つにまとめ（全文は札の title）、
+   22.18 zw（db-smp2「見本の札と同じ」）がその札も隠した。22.19 zw（db-smp）で一覧の「見本（架空）」も隠したので、表の中に見本の印が無くなっていた。
+   → 表（その場）は札「見本（架空）」を見せる。「全部の列を見る」の窓（表に data-z7uwopen）は合う理由・根拠の全文（No.692）と札。 */
+html.v119zw-dbwhy.v119zw-dbwhy #v71ob table.v71tb td.v71why > span.v116zu-smp[data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh] { display: inline-flex !important; }
+html.v119zw-dbwhy.v119zw-dbwhy #v71ob table.v71tb[data-z7uwopen] td.v71why > span[data-v116zh="dbw"][data-v116zh][data-v116zh][data-v116zh][data-v116zh][data-v116zh][data-v116zh] { display: block !important; margin-bottom: 4px; }
