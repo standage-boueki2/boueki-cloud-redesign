@@ -1,0 +1,19 @@
+/* 22.21 zw（2026-12-18 夜・引き算の4回目）：画面の本文の重なり・説明の文・長いボタンの文字を1つに・短く（消した文・札・箱は DOM に残して見せないだけ）。
+   書き方の決まり：属性で絞る（ページの全部の要素に当たる形は使わない）。印刷は 22.20.1 と同じ中身（隠すのは画面だけ）。 */
+@media screen {
+  html.v121zw [data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh] { display: none !important; }
+  html.v121zw #well [data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh] { display: none !important; }
+  html.v121zw [data-v121wn] { white-space: normal; }
+  /* 言い直しの文字は 16px 以上（元の文が 12〜14px の所でも） */
+  html.v121zw #well [data-v121wn] { font-size: max(16px, 1em); }
+}
+@media print {
+  html.v121zw [data-v121wn][data-v121wn][data-v121wn] { display: none !important; }
+}
+/* #well の直下の箱は display:none にしない（ほかの層が「見えている箱の後ろ」に置き直すのを取り合わないように）
+   → 箱は置いたまま、高さ 0・見えない・押せない（22.20 zw の one-dup と同じ形） */
+@media screen {
+  html.v121zw #well > [data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh][data-v121wh] {
+    display: block !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important;
+  }
+}

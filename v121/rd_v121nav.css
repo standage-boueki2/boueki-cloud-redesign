@@ -1,0 +1,73 @@
+/* 22.21 nav（2026-12-18）：属性B 向けに左のメニューの最初に見える項目を減らす・設定の画面に「文字の大きさ」「言語」。決まりと切り替えは logic_v2221nav.js（window.V121NAV）。
+   色は rd の変数だけ。押せる部品は 44px 以上・文字 16px 以上（スマホ 17px）。畳む記号（ⓘ・▶・…）は使わない。 */
+
+/* ───── logo：ロゴは絵だけ（押せる「ホームへ」はすぐ下の［案件］と同じ行き先）。絵は #rdside の ::before（rd がメニューを作り直しても消えない） ───── */
+html.v121nlg.rd.rd-nav #rdside > .rd-logo { display: none !important; }
+html.v121nlg.rd.rd-nav #rdside::before {
+  content: ""; display: block; flex: none; box-sizing: content-box;
+  width: 176px; height: 56px; margin: 2px 6px 14px; padding: 0;
+  background: url("../rd/img/logo.png") left center / contain no-repeat;
+}
+
+/* ───── chip：「荷主向け」「物流会社向け」の札（設定の画面の「このアプリ」の行へ） ───── */
+html.v121nch.rd.rd-nav #rdside > .k-modechip { display: none !important; }
+
+/* ───── aibdg：［AI商社マン］の横の「提案 15」（22.16 sug の ::after・22.07 の 💡） ───── */
+html.v121nai.rd.rd-nav #rdside .rd-ni[data-rdk="ai"]::after,
+html.v121nai.rd.rd-nav #rdside .rd-ni[data-rdk="fai"]::after,
+html.v121nai.rd.rd-nav #rdside .rd-ni[data-rdk="ai"][data-z7utip]::after { content: none !important; display: none !important; }
+
+/* ───── allbdg：閉じた「すべての機能」の横の数（中の受信箱の承認の数） ───── */
+html.v121nal.rd.rd-nav #rdside .rd-allh > .rd-bdg { display: none !important; }
+
+/* ───── here：閉じた「すべての機能」の下の［📍 いま：〇〇］（すぐ上の［すべての機能］と同じ動き・名前は画面の見出しと同じ） ───── */
+html.v121nhr.rd.rd-nav #rdside .rd-here { display: none !important; }
+
+/* ───── foot：フッターは［ログアウト］と「残り◯日（◯/◯ まで）」だけ ─────
+   アプリが #sft を文字で書き直した直後（JS が包む前）も文字が見えないよう、#sft の文字の大きさを 0 にして、見せる物だけ大きさを戻す */
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft { font-size: 0; line-height: 0; padding-top: 0; }
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > br,
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > .v121n-ft:not(.v121n-rest),
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > #v90ver,
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > a.v118n-old,
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > .uxhint { display: none !important; }
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > .v121n-rest {
+  display: block; margin: 2px 2px 0; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--k-ink2, #44546A); white-space: normal; overflow-wrap: anywhere;
+}
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > .v120n-lo { line-height: 1.2; }
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > #v104verSide { font-size: 16px; line-height: 1.4; }
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > #v104verSide .v104ver-new { font-size: 16px; min-height: 44px; }
+html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > #v104verSide .v104ver-hist { display: none; }
+@media (max-width: 600px) { html.v121nft.rd.rd-nav #rdside .rd-sftw #sft > .v121n-rest { font-size: 17px; } }
+
+/* ───── set：設定の画面の「よく使う設定」（文字の大きさ・言語・このアプリ） ───── */
+html.rd .v121n-set {
+  display: flex; flex-direction: column; gap: 12px; margin: 0 0 16px; padding: 16px 20px; box-sizing: border-box;
+  border: 1px solid var(--k-line, #D9E2EC); border-radius: 16px; background: #fff;
+}
+html.rd .v121n-set .v121n-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; min-width: 0; }
+html.rd .v121n-set .v121n-row > b { flex: none; min-width: 7.5em; font-size: 16px; font-weight: 800; color: var(--k-ink, #1B2B3A); }
+html.rd .v121n-set .v121n-seg { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+html.rd .v121n-set .v121n-seg > button {
+  min-height: 44px; padding: 0 16px; box-sizing: border-box; border: 1px solid var(--k-line, #D9E2EC); border-radius: 12px; background: #fff;
+  color: var(--k-ink, #1B2B3A); font: inherit; font-size: 16px; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap;
+}
+html.rd .v121n-set .v121n-seg > button:hover { background: var(--rd-bg2, #EAF2FB); }
+html.rd .v121n-set .v121n-seg > button[aria-pressed="true"] { background: var(--rd-blue, #1F6FD1); border-color: var(--rd-blue, #1F6FD1); color: #fff; }
+html.rd .v121n-set .v121n-seg > button:focus-visible,
+html.rd .v121n-set .v121n-app a:focus-visible { outline: 2px solid var(--rd-blue, #1F6FD1); outline-offset: 2px; }
+html.rd .v121n-set .v121n-app { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--k-ink2, #44546A); overflow-wrap: anywhere; }
+html.rd .v121n-set .v121n-app > b { margin-right: 8px; color: var(--k-ink, #1B2B3A); font-weight: 800; }
+html.rd .v121n-set .v121n-app a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rd-blue, #1F6FD1); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 600px) {
+  html.rd .v121n-set { padding: 14px; }
+  html.rd .v121n-set .v121n-row > b { min-width: 0; width: 100%; font-size: 17px; }
+  html.rd .v121n-set .v121n-seg > button, html.rd .v121n-set .v121n-app { font-size: 17px; }
+}
+
+/* ───── team：設定の画面の説明の文（JS が印 .v121n-cut を付ける） ───── */
+/* 22.07 zu の「畳みを開いたまま」（html.z7u.zs [data-zsf][data-zsf][data-zsf]{display:revert!important}）より強く（同じ !important の中で詳しさが上） */
+html.v121ntm.rd.rd .v121n-cut.v121n-cut.v121n-cut.v121n-cut.v121n-cut { display: none !important; }
+
+/* ───── mob：スマホ専用の画面の「その他」の最後の「ほかの機能は、パソコンの画面で使えます」（すぐ下の［💻 パソコンの画面で見る］と同じこと） ───── */
+html.v121nmb #v110mob .v110p-set > p.v110p-note:last-child { display: none !important; }

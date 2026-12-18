@@ -1,0 +1,73 @@
+/* 22.21 sel（R803 残り）：ログインの後、データがそろうまで（html.v121sel-hold）成長度の数と段（Lv）を「—」に。場所はそのまま（がたつかない）。
+   数の要素は visibility:hidden（読み上げにも出ない）にして、同じ場所に「—」を重ねる。そろったら印が外れ、その画面を1回描き直して決まった値を出す。 */
+html.v121sel-hold #well .k-lvchip > b,
+html.v121sel-hold .g2ctr b,
+html.v121sel-hold #gai .lv,
+html.v121sel-hold [data-v121sel-g] .k-tag.or + b,
+html.v121sel-hold [data-v121sel-g] b.n,
+html.v121sel-hold [data-v120num="sum"] .v120n-sh b {
+  visibility: hidden;
+  position: relative;
+}
+html.v121sel-hold #well .k-lvchip > b::after,
+html.v121sel-hold .g2ctr b::after,
+html.v121sel-hold #gai .lv::after,
+html.v121sel-hold [data-v121sel-g] .k-tag.or + b::after,
+html.v121sel-hold [data-v121sel-g] b.n::after,
+html.v121sel-hold [data-v120num="sum"] .v120n-sh b::after {
+  content: "—";
+  visibility: visible;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rd-ink3, #6b6b6b);
+  font-size: inherit;
+}
+/* 段（Lv.2 駆け出し など）・成長の帯・内訳の点・棒：場所はそのまま、見せない */
+html.v121sel-hold #well .k-lvchip > span > span,
+html.v121sel-hold .g2stage,
+html.v121sel-hold [data-v121sel-g] .k-tag.or,
+html.v121sel-hold [data-v121sel-g] .k-bar i,
+html.v121sel-hold [data-v120num="sum"] .v120n-bar,
+html.v121sel-hold [data-v120num="sum"] .v120n-lg b,
+html.v121sel-hold .g2ring svg .gseg.fg {
+  visibility: hidden;
+}
+/* 22.13 num の「この画面で変わった」印（+3 など）：そろう前の途中の値どうしの差なので、伏せている間は出さない（札の幅も変わらない） */
+html.v121sel-hold #well .k-lvchip[data-v113nd]::after,
+html.v121sel-hold #rdjny .v101d-grow[data-v113nd]::after {
+  content: none !important;
+}
+/* band：そろう前の上の帯の成長度の札（22.21 sel が「—」で出す）。数・段は見せず、場所はそのまま */
+html.v121sel-hold #rdjny .v101d-grow b {
+  visibility: hidden;
+  position: relative;
+}
+html.v121sel-hold #rdjny .v101d-grow b::after {
+  content: "—";
+  visibility: visible;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rd-ink3, #6b6b6b);
+}
+html.v121sel-hold #rdjny .v101d-grow .v101d-grows {
+  visibility: hidden;
+}
+/* band：帯の札が出る形の時、ホームの同じ札（22.09 pro2 が重なりとして消す方）は伏せている間ははじめから見せない（出て消える がたつきを作らない） */
+html.v121sel-hold[data-v121sel-band] #well > [data-rdhero] .k-lvchip[data-rdk="ai"] {
+  display: none !important;
+}
+/* AI商社マンの画面の成長の箱：6つの分野の％・点・段階の帯・「あと n点」も、そろう前は途中の値なので見せない（場所はそのまま・輪の真ん中だけ「—」） */
+html.v121sel-hold #well .c.grow .growwrap {
+  visibility: hidden;
+}
+/* 22.08 の「成長の変化」（前に見たとき → いま・分野ごとの差の表・🤖 のボタンの ▲n）：そろう前の途中の値どうしの差なので、伏せている間は見せない（場所はそのまま） */
+html.v121sel-hold .v801lvchg,
+html.v121sel-hold .v801lvd {
+  visibility: hidden !important;
+}

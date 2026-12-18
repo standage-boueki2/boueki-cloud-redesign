@@ -1,0 +1,22 @@
+/* 22.21 fwd：AI の上限の1行（ログインの画面・ホーム）と、ログインの画面の引き算（html.v121fwd-lgtx の時だけ・V121FWD.opt.lgtx=false で戻る） */
+.v121fwd-aiq {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--rd-line, #e6d6b8);
+  background: var(--rd-warn-bg, #fff7e8);
+  color: var(--ink, #1f2937);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+/* #well は flex で、ほかの子は order で並ぶ → いちばん上に置く（DOM の先頭だけでは下に回る） */
+#well > #v121fwd-aiqh { margin: 0 0 12px; order: -1000; flex: none; width: 100%; box-sizing: border-box; }
+@media (max-width: 600px) { .v121fwd-aiq { font-size: 17px; } }
+/* ログインの画面の引き算：同じことを2回言う文・入れる欄の例と同じ文を出さない（畳みではない＝押しても出ない・下の removed.tsv に行き先） */
+html.v121fwd-lgtx #lgv .k-lgsteps .k-step > span > small { display: none; }
+/* #k-lgcode（21.92 rd_v92all の codeNote・日本語だけ）：1つ目＝見出しの「（体験用・デモ用のコード）」と同じこと／2つ目＝入れる欄の例（アクセスコード（例：BC-XXXX-XXXX））と同じこと。
+   ※ の注（k-sm：お客様ごとのコードの終わりの日・存在しないコードの試行）は残す */
+html.v121fwd-lgtx #lgv #k-lgcode > p.k-ok,
+html.v121fwd-lgtx #lgv #k-lgcode > p:not([class]) { display: none; }
+html.v121fwd-lgtx #lgv .k-lghelp > .k-hs { display: none; }
