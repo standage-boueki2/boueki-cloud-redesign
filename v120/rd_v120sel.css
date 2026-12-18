@@ -1,0 +1,28 @@
+/* 22.20 sel（rd）：R796・引き算（ヘッダー）。html に付く印（logic_v2220sel.js が付け外し）の時だけ効く＝V120SEL.sw=false・opt を外すと 22.19.2 と同じ。 */
+
+/* ───── lbl：上の帯の［全商品から選ぶ］。22.14 は元の文字（全部の商品から選ぶ）を大きさ 0 で残し、::before で「全商品から選ぶ」を見せていた
+   （読み上げ・ページの文字では「全商品から選ぶ全部の商品から選ぶ」と2つ続く）。ボタンの文字そのものを「全商品から選ぶ」にして、::before はやめる ───── */
+html.v120sel-lbl.v114h-ja #rdjny .v112n-jall::before { content: none !important; }
+html.v120sel-lbl #rdjny .v112n-jall, html.v120sel-lbl #rdjny .v112n-jall .v114o { font-size: 16px !important; }
+@media (max-width: 767px) { html.v120sel-lbl #rdjny .v112n-jall, html.v120sel-lbl #rdjny .v112n-jall .v114o { font-size: 17px !important; } }
+
+/* ───── co：右上の会社のボタン。名前を省略記号（…）で切らず、2行まで折る（2行に入らない名前は JS が短い名前に） ───── */
+html.v120sel-co .bar.k-bar2 .k-co { height: auto !important; min-height: 46px; padding-top: 4px; padding-bottom: 4px; }
+html.v120sel-co .bar.k-bar2 .k-co > span { min-width: 0; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; line-height: 1.2; text-align: left; }
+
+/* ───── dd：右上の窓の中の重なりを外す・押す所を 44px・16px に ───── */
+/* ［🔍 会社・商品を検索］＝［全商品から選ぶ］と同じ働き（商品名・会社名・品番で探す窓）→ ［全商品から選ぶ］がある時は出さない */
+/* （22.10 の body.dashv の「#pfind を見せる」の決まりより強く：id を2つ重ねる） */
+html.v120sel-dd body .bar .k-dd .k-ddr[data-z="a"]:has(.v112n-ddb) > #pfind#pfind { display: none !important; }
+/* 見出し「追加」＝下のボタン［＋ 新しい会社の商品を登録］と同じ意味 */
+html.v120sel-dd .bar .k-dd h4:has(+ .k-ddr[data-z="b"]) { display: none !important; }
+html.v120sel-dd .bar .k-dd .k-ddr[data-z="b"] { margin-top: 12px; }
+/* 選ぶ欄：窓の幅いっぱい（今は 240px で商品名が早く切れる） */
+html.v120sel-dd .bar .k-dd .k-ddr > #psw { width: 100% !important; max-width: none !important; height: auto !important; min-height: 44px; font-size: 16px !important; }
+/* ［全商品から選ぶ］：文字を縦の真ん中に（今は上に寄っていた） */
+html.v120sel-dd .bar .k-dd .k-ddr > .v112n-ddb { align-items: center; justify-content: flex-start; min-height: 44px; height: auto; margin: 0; padding: 8px 14px; line-height: 1.3; white-space: normal; text-align: left; }
+html.v120sel-dd .bar .k-dd #v56upldNewco, html.v120sel-dd .bar .k-dd #lgout { height: auto !important; min-height: 44px; font-size: 16px; }
+html.v120sel-dd .bar .k-dd #lgout::after { font-size: 16px; }
+@media (max-width: 767px) {
+  html.v120sel-dd .bar .k-dd .k-ddr > #psw, html.v120sel-dd .bar .k-dd .k-ddr > .v112n-ddb, html.v120sel-dd .bar .k-dd #v56upldNewco, html.v120sel-dd .bar .k-dd #lgout, html.v120sel-dd .bar .k-dd #lgout::after { font-size: 17px !important; }
+}

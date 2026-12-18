@@ -1,0 +1,80 @@
+/* 22.20 jny（rd）：上の帯（#rdjny）の文字の重なり・切れをなくす（R790s）＋引き算。
+   html.v120j-fit の時だけ（V120JNY.sw=false・opt.fit=false で外れる＝22.19.2 と同じ）。
+   7段の並べ方は rd_v120jny.js が「はみ出しが無くなる一番軽い形」を選んで html に付ける：
+     （なし）22.14 の形 → v120j-L1 札を縦に積む → v120j-L2 ＋文字を1段小さく（12px 以上） → v120j-L3 4つ＋3つの2段 → v120j-L4 ＝L3＋L2 の文字＋いまここ の札を2行に折ってよい。
+   省略記号（…）は使わない：会社名・前提・商品名は2行に折る。色は 22.14 の変数だけ。動きなし。 */
+
+/* ───── 0. どの幅でも：12px 未満を作らない（22.14 の 760px 以下・22.19 の STEP03 の 11px・22.10 の 10.5px） ───── */
+@media (max-width: 760px) {
+  html.v120j-fit #rdjny .k-jny-pc, html.v120j-fit #rdjny .k-jny-st > .v110b-mk, html.v120j-fit #rdjny .k-jny-st > .v110b-mk .v110b-mt, html.v120j-fit #rdjny .k-jny-st > .v110b-mk .v110b-ms { font-size: 12px !important; }
+  html.v120j-fit #rdjny .k-jny-pc, html.v120j-fit #rdjny .k-jny-st > .v110b-mk { height: auto !important; min-height: 20px; line-height: 1.25; }
+  html.v120j-fit.v114h-ja #rdjny .k-jny-st > .v110b-mk.done .v110b-mt::after { font-size: 12px !important; }
+  html.v120j-fit #rdjny .k-jny-st.v119-wait .k-jny-pc { font-size: 12px !important; }
+  html.v120j-fit #rdjny .k-jny-st .k-jny-here { font-size: 12px !important; padding: 0 6px !important; }
+}
+
+/* ───── 1. 会社 › 商品 の行：入らない時は2行（会社・商品を それぞれの行に）。会社名・商品名は省略記号で切らずに折る ───── */
+html.v120j-fit #rdjny .k-jny-prod { flex-wrap: wrap !important; row-gap: 8px !important; }
+html.v120j-fit #rdjny .v112n-jco { max-width: none !important; height: auto !important; min-height: 44px; white-space: normal !important; overflow: visible !important; padding-top: 4px; padding-bottom: 4px; }
+html.v120j-fit #rdjny .v112n-jcn { overflow: visible !important; text-overflow: clip !important; white-space: normal !important; overflow-wrap: anywhere; line-height: 1.3; }
+html.v120j-fit #rdjny .k-jny-psel { field-sizing: content; width: auto !important; max-width: 100% !important; flex: 0 1 auto !important; text-overflow: clip !important; }
+html.v120j-fit #rdjny .v112n-jall { flex: none; }
+/* 会社と商品が別の行になった時（JS が v120j-pw2）：それぞれ角の丸い1つの枠に（22.14 の 760px 以下と同じ形） */
+html.v120j-fit #rdjny .k-jny-prod.v120j-pw2 .v112n-jco { border-right: 1px solid var(--v114-line2) !important; border-radius: 12px !important; }
+html.v120j-fit #rdjny .k-jny-prod.v120j-pw2 .v112n-jco::after { display: none !important; }
+html.v120j-fit #rdjny .k-jny-prod.v120j-pw2 .k-jny-psel, html.v120j-fit #rdjny .k-jny-prod.v120j-pw2 .v120j-pw { border-left: 1px solid var(--v114-line2) !important; border-radius: 12px !important; padding-left: 12px !important; }
+/* 商品名が選ぶ欄の幅に入らない時（JS が v120j-pw で包む）：名前は折れる文字で見せ、選ぶ欄は同じ場所に重ねて押せる（見た目は透明・押すと元の選び肢） */
+html.v120j-fit #rdjny .v120j-pw { position: relative; display: flex; align-items: center; flex: 1 1 100%; min-width: 0; min-height: 44px; margin: 0; padding: 6px 34px 6px 12px; border: 1px solid var(--v114-line2); border-radius: 12px; background: #fff; color: var(--v114-ink); font-size: 16px; font-weight: 500; line-height: 1.35; cursor: pointer; }
+html.v120j-fit #rdjny .v120j-pw::after { content: "▾"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--v114-sub); pointer-events: none; }
+html.v120j-fit #rdjny .v120j-pn { min-width: 0; white-space: normal; overflow-wrap: anywhere; pointer-events: none; }
+html.v120j-fit #rdjny .v120j-pw > .k-jny-psel { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; opacity: 0; cursor: pointer; font-size: 16px !important; }
+html.v120j-fit #rdjny .v120j-pw:focus-within { outline: 2px solid var(--v114-blue); outline-offset: 2px; }
+html.v120j-fit #rdjny .v120j-pw:hover { background: #f7f9fc; }
+
+/* 前提の1行：省略記号をやめて折る */
+html.v120j-fit #rdjny .k-jny-hd > .v119j-pr { white-space: normal !important; overflow: visible !important; }
+html.v120j-fit #rdjny .k-jny-hd > .v119j-pr .v119j-pt { overflow: visible !important; text-overflow: clip !important; white-space: normal !important; overflow-wrap: anywhere; text-align: left; }
+/* 伴走・成長度：入らない幅では折る（22.14 の 760px 以下と同じ） */
+html.v120j-fit #rdjny .v114h-per, html.v120j-fit #rdjny .v101d-grow { max-width: 100%; }
+
+/* ───── 2. 引き算（opt.cut）：会社 › 商品の枠の「（見本）」が2つ → 商品の名前の方だけ（JS が v120j-smp1） ───── */
+html.v120j-cut #rdjny .k-jny-prod.v120j-smp1 .v112n-jco .v112n-tag { display: none !important; }
+
+/* ───── 3. 7段：L1 札（％・担当）を縦に積む・札の文字は折れる ───── */
+html.v120j-fit:is(.v120j-L1, .v120j-L2, .v120j-L3, .v120j-L4) #rdjny .k-jny-st { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "no" "ring" "nm" "pc" "mk" !important; row-gap: 6px !important; padding-left: 3px !important; padding-right: 3px !important; }
+html.v120j-fit:is(.v120j-L1, .v120j-L2, .v120j-L3, .v120j-L4) #rdjny .k-jny-st .k-jny-pc,
+html.v120j-fit:is(.v120j-L1, .v120j-L2, .v120j-L3, .v120j-L4) #rdjny .k-jny-st > .v110b-mk { grid-column: 1 !important; justify-self: center !important; max-width: 100%; height: auto !important; min-height: 24px; padding: 2px 10px !important; border-radius: 12px !important; white-space: normal !important; text-align: center; line-height: 1.2; }
+html.v120j-fit:is(.v120j-L1, .v120j-L2, .v120j-L3, .v120j-L4) #rdjny .k-jny-st > .v110b-mk .v110b-mt { white-space: normal !important; }
+html.v120j-fit:is(.v120j-L1, .v120j-L2, .v120j-L3, .v120j-L4) #rdjny .k-jny-nm { overflow-wrap: break-word; word-break: normal; padding: 0 2px; }
+html.v120j-fit:is(.v120j-L1, .v120j-L2, .v120j-L3, .v120j-L4) #rdjny .k-jny-no { white-space: normal !important; }
+
+/* ───── 4. L2・L4 文字を1段小さく（12px 以上）・「★ 」をやめる（いまここ の札を段の幅に入れる） ───── */
+html.v120j-fit:is(.v120j-L2, .v120j-L4) #rdjny .k-jny-nm { font-size: 13px !important; line-height: 1.25; }
+html.v120j-fit:is(.v120j-L2, .v120j-L4) #rdjny .k-jny-no { font-size: 12px !important; }
+html.v120j-fit:is(.v120j-L2, .v120j-L4) #rdjny .k-jny-pc, html.v120j-fit:is(.v120j-L2, .v120j-L4) #rdjny .k-jny-st > .v110b-mk { font-size: 12px !important; padding: 2px 6px !important; }
+html.v120j-fit.v114h-ja:is(.v120j-L2, .v120j-L4) #rdjny .k-jny-st > .v110b-mk.done .v110b-mt::after { font-size: 12px !important; }
+html.v120j-fit:is(.v120j-L2, .v120j-L4) #rdjny .k-jny-st.v119-wait .k-jny-pc { font-size: 12px !important; padding: 2px 6px !important; }
+html.v120j-fit:is(.v120j-L2, .v120j-L4) #rdjny .k-jny-st .k-jny-here { font-size: 12px !important; padding: 0 6px !important; }
+html.v120j-fit:is(.v120j-L2, .v120j-L4) #rdjny .k-jny-st .k-jny-here .v100f-herel::before { content: "" !important; }
+/* L4 だけ：いまここ の札が段の幅より広い時は2行に折る（札の下の端は 22.14 と同じ所＝上へ伸びる。上に余白を足して上の行の文字に重ねない） */
+html.v120j-fit.v120j-L4 #rdjny .k-jny-st .k-jny-here { max-width: 100% !important; height: auto !important; min-height: 22px; top: auto !important; bottom: calc(100% - 11px) !important; white-space: normal !important; line-height: 1.15; padding-top: 2px !important; padding-bottom: 2px !important; text-align: center; justify-content: center; }
+html.v120j-fit.v120j-L4 #rdjny .k-jny-st .k-jny-here .v100f-herel { white-space: normal !important; }
+html.v120j-fit.v120j-L4 #rdjny .k-jny-route { padding-top: 22px !important; }
+@media (max-width: 760px) { html.v120j-fit.v120j-L4 #rdjny .k-jny-st .k-jny-here { bottom: calc(100% - 8px) !important; min-height: 20px; } }
+
+/* ───── 5. L3・L4 4つ＋3つの2段（段の幅を広く）。段のあいだの線は行の端で切る ───── */
+html.v120j-fit:is(.v120j-L3, .v120j-L4) #rdjny .k-jny-ol { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; row-gap: 22px !important; }
+html.v120j-fit:is(.v120j-L3, .v120j-L4) #rdjny .k-jny-li:nth-child(4) .k-jny-st::after,
+html.v120j-fit:is(.v120j-L3, .v120j-L4) #rdjny .k-jny-li:nth-child(5) .k-jny-st::before { display: none !important; }
+html.v120j-fit.v120j-L4 #rdjny .k-jny-ol { row-gap: 30px !important; }
+
+/* ───── 6. いまここ の札が上の行（会社・前提・伴走）に届く時だけ、7段の上の余白を足す（JS が測って v120j-hp1／hp2） ───── */
+html.v120j-fit #rdjny .k-jny-route.v120j-hp1 { padding-top: 34px !important; }
+html.v120j-fit #rdjny .k-jny-route.v120j-hp2 { padding-top: 46px !important; }
+
+/* ───── 7. スマホ専用の画面（22.10 mob）の上：商品名が選ぶ欄に入らない時（JS が .v120j-pwm で包む）。見た目は 22.10 の選ぶ欄と同じ・名前は折る ───── */
+html.v120j-fit #v110mob .v120j-pwm { position: relative; display: flex; align-items: center; width: 100%; max-width: 100%; min-height: 48px; padding: 4px 30px 4px 8px; border: 1px solid var(--rd-line, #E3EAF3); border-radius: 10px; background: var(--rd-bg, #F3F7FC); font-size: 17px; font-weight: 700; line-height: 1.3; cursor: pointer; }
+html.v120j-fit #v110mob .v120j-pwm::after { content: "▾"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--rd-ink2, #4A5A72); pointer-events: none; }
+html.v120j-fit #v110mob .v120j-pwm .v120j-pn { min-width: 0; white-space: normal; overflow-wrap: anywhere; pointer-events: none; }
+html.v120j-fit #v110mob .v120j-pwm > select.v110p-psw { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; opacity: 0; cursor: pointer; }
+html.v120j-fit #v110mob .v120j-pwm:focus-within { outline: 3px solid var(--rd-bl, #1F6FD1); outline-offset: 2px; }

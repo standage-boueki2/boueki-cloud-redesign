@@ -1,0 +1,26 @@
+/* 22.20 aiw の見た目（logic_v2220aiw.js・rd_v120aiw.js）。色は刷新版の変数（--rd-*）だけ（赤は使わない）。文字 16px（スマホ 17px）。ボタン 44px。
+   セレクターは class・id で絞る。吹き出しの頭の1行の見た目は 22.19 aiw（.v119aiw-st・.v119aiw-chip・.v119aiw-btn）と同じ class を使う。 */
+
+/* R783 窓の吹き出しの待つ間の1行（AI が答えを作っています（0:03／目安 約11秒）＋［登録データで先に答える］） */
+#dwchat .bb .v120aiw-st[data-v120aiw-st="wait"] .v120aiw-wt { flex: 1 1 auto; min-width: 0; }
+#dwchat .bb .v120aiw-st[data-v120aiw-st="wait"]:only-child { margin-bottom: 0; }
+
+/* R800 全画面の窓の上の帯：右上の［閉じる］（右から 10px・文字「閉じる」）の幅とすき間を右にとる。［横に開く］と重ならない（22.19.1 の「閉じるは右上だけ」はそのまま） */
+@media (min-width: 821px) {
+  html.v120aiw-bar #dw.v109full .v109p1-dwbar { padding-right: max(var(--v120aiw-clr, 128px), calc((100% - 1200px) / 2)) !important; }
+}
+/* R800 幅 820 以下（スマホ幅のパソコンの画面）：窓の見出しの行（.dwhead）も、右上の［閉じる］の幅とすき間を右にとる（見出しと重ならない） */
+@media (max-width: 820px) {
+  html.v120aiw-bar #dw #pn.dwr > .dwhead { padding-right: var(--v120aiw-clr, 128px) !important; }
+}
+
+/* R782・R800 窓で聞いた質問の分だけの右下の考え中は出さない（同じことが吹き出しの1行に出る） */
+html.v120aiw-nt #aiThink { display: none !important; }
+/* R800 窓が開いている間：右下の考え中（ほかの仕事）・右上の知らせは窓に重ねない。横に開いた形で左に場所があれば窓の左へ、無ければ閉じるまで出さない */
+html.rd.v120aiw-dws #aiThink { right: calc(var(--v120aiw-pw, 440px) + 16px) !important; }
+html.v120aiw-dws #v116aiw-card { right: calc(var(--v120aiw-pw, 440px) + 16px); }
+html.v120aiw-dwf #aiThink, html.v120aiw-dwf #v116aiw-card { display: none !important; }
+/* R800 窓が画面いっぱいの間は、左下の「AI が訳しています」（#ai18nst）も窓の質問欄に重ねない（閉じると出る） */
+html.v120aiw-dwf #ai18nst { display: none !important; }
+/* R782 窓が開いている間は、後ろの画面の上の帯（AI の状態）を出さない（窓の吹き出しの頭の1行と2つにしない） */
+html.v120aiw-dwopen #v92aiLim { display: none !important; }

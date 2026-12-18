@@ -1,0 +1,17 @@
+/* 22.20 zx（2026-12-18・引き算の2回目）：画面の本文の重なり・説明の文を1つに（消した文・札・箱は DOM に残して見せないだけ）。
+   書き方の決まり：属性で絞る（ページの全部の要素に当たる形は使わない）。印刷は 1回目と同じ中身（隠すのは画面だけ）。 */
+@media screen {
+  html.v120zx [data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh] { display: none !important; }
+  html.v120zx #well [data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh] { display: none !important; }
+  html.v120zx [data-v120xn] { white-space: normal; }
+}
+@media print {
+  html.v120zx [data-v120xn][data-v120xn][data-v120xn] { display: none !important; }
+}
+/* #well の直下の箱（案件の詳細の上のボール）は display:none にしない（ほかの層が「見えている箱の後ろ」に置き直すのを取り合わないように）
+   → 箱は置いたまま、高さ 0・見えない・押せない（22.20 zw の one-dup と同じ形） */
+@media screen {
+  html.v120zx #well > [data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh][data-v120xh] {
+    display: block !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important;
+  }
+}

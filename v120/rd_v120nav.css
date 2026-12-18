@@ -1,0 +1,40 @@
+/* 22.20 nav（2026-12-17）：ログアウトの入口（R804）・左のメニューの同じ意味に見える所（R796）。決まりと切り替えは logic_v2220nav.js（window.V120NAV）。
+   色は rd の変数だけ。押せる部品は 44px 以上・文字 16px（スマホ 17px）。畳む記号は使わない。 */
+
+/* ───── lo：左のメニューのいちばん下（フッター #sft の頭）の［ログアウト］ ───── */
+html.rd #sft > .v120n-lo {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 44px; min-height: 44px; margin: 0 0 8px; padding: 0 14px; box-sizing: border-box;
+  border: 1px solid var(--k-line, #D9E2EC); border-radius: 12px; background: #fff;
+  color: var(--k-ink, #1B2B3A); font: inherit; font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: 0;
+  cursor: pointer; white-space: normal; text-align: center;
+}
+html.rd #sft > .v120n-lo svg { flex: none; color: var(--rd-ink2, #44546A); }
+html.rd #sft > .v120n-lo:hover { background: var(--rd-bg2, #EAF2FB); }
+html.rd #sft > .v120n-lo:focus-visible { outline: 2px solid var(--rd-blue, #1F6FD1); outline-offset: 2px; }
+html.rd #sft > .v120n-lo[aria-busy="true"] { opacity: .6; cursor: progress; }
+
+/* 低い画面（高さ 880px 以下＝1536×864・1200×800・1366×768・スマホ幅の引き出し 390×844 など）：ボタンを足しても 22.18 の「フッターの全部がメニューを動かさずに見える」を保つため、
+   フッターの上の余白・行の間・ボタンの下の間・「今の版を開く」の高さを少しだけ詰める（文字の大きさは変えない） */
+@media (max-height: 880px) {
+  html.v120nl.rd #rdside .rd-sftw #sft { padding-top: 0; line-height: 1.4; }
+  html.v120nl.rd #sft > .v120n-lo { margin-bottom: 4px; }
+  html.v120nl.v118nb #rdside #sft .v118n-old { min-height: 24px; margin-top: 0; }
+}
+
+/* ───── lotop：設定の画面（メンバー・権限・セキュリティ）の見出しの右の［ログアウト］ ───── */
+html.rd .rd-hero .v120n-lo2 {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none;
+  min-height: 44px; margin-left: auto; padding: 0 18px; box-sizing: border-box;
+  border: 1px solid var(--k-line, #D9E2EC); border-radius: 12px; background: #fff;
+  color: var(--k-ink, #1B2B3A); font: inherit; font-size: 16px; font-weight: 800; line-height: 1.2;
+  cursor: pointer; white-space: nowrap;
+}
+html.rd .rd-hero .v120n-lo2 svg { flex: none; color: var(--rd-ink2, #44546A); }
+html.rd .rd-hero .v120n-lo2:hover { background: var(--rd-bg2, #EAF2FB); }
+html.rd .rd-hero .v120n-lo2:focus-visible { outline: 2px solid var(--rd-blue, #1F6FD1); outline-offset: 2px; }
+html.rd .rd-hero .v120n-lo2[aria-busy="true"] { opacity: .6; cursor: progress; }
+@media (max-width: 600px) { html.rd .rd-hero .v120n-lo2, html.rd #sft > .v120n-lo { font-size: 17px; } }
+
+/* ───── gempty：中の項目が全部見えないグループの名前（物流会社の「ホーム」＝22.19 でホーム・AI物流マンに相談を上の5つに一本化） ───── */
+html.v120ng.v119nd.rd-nav #rdallb .rd-grp:not(:has(> .rd-ni:not([data-rdk="dash:home"]):not([data-rdk="dash:prod"]):not([data-rdk="today"]):not([data-rdk="msg"]):not([data-rdk="ai"]):not([data-rdk="fhome"]):not([data-rdk="finbox"]):not([data-rdk="fcase"]):not([data-rdk="fai"]))) { display: none !important; }

@@ -1,0 +1,36 @@
+/* 22.20 case：案件の一覧・案件の詳細（rd_v120case.js）。文字は 16px 以上（スマホ 17px）・押せる部品は 44px 以上・赤は使わない */
+/* ④ R759：一覧の範囲の言葉（タブの行の頭） */
+.k-clcard > .v120c-sc { margin: 12px 18px 0; padding: 0; font-size: 16px; font-weight: 800; color: #13233B; line-height: 1.5; }
+/* ① R798：一覧の行の品番 */
+html.rd .k-cltbl td.c-who > .v120c-md { display: block; margin-top: 2px; font-size: 16px; font-weight: 700; color: #5B6B82; line-height: 1.45; overflow-wrap: anywhere; }
+html.rd .k-cltbl td.c-who > .v120c-md.mis { color: #8A4B00; }
+/* ①② 詳細の頭：品番・この案件の国 */
+.v120c-hp { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: #13233B; min-width: 0; }
+.v120c-hp > span { min-width: 0; overflow-wrap: anywhere; }
+.v120c-hmd { font-weight: 700; color: #13233B; }
+.v120c-hmis { font-weight: 800; color: #8A4B00; }
+.v120c-hpc { padding: 1px 10px; border-radius: 999px; background: #EEF5FD; color: #0B4F9C; font-weight: 800; }
+/* ④ 流れ（接触→初回受注）の範囲 */
+.v120c-fsc { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; background: #EEF5FD; color: #0B4F9C; font-size: 16px; font-weight: 800; line-height: 1.6; vertical-align: middle; }
+/* ③ CS0：0件の時（6つの手順・「次は」・件数0のタブと絞り込みは外す＝行き先は上の帯の7段と［今日の1手］） */
+.k-cl[data-v120c-zero] .k-cltool,
+.k-cl[data-v120c-zero] .k-stchips,
+.k-cl[data-v120c-zero] .v109p1-chips,
+.k-cl[data-v120c-zero] .k-clempty .k-clsteps,
+.k-cl[data-v120c-zero] .k-clempty > div > p:not(.v120c-z1),
+.k-cl[data-v120c-zero] .k-clempty > div > .k-btn:not(.v120c-zgo),
+.k-cl[data-v120c-zero] .k-clempty .k92c-why { display: none !important; }
+.k-cl[data-v120c-zero] .k-clempty p.v120c-z1 { margin: 6px 0 12px; font-size: 16px; font-weight: 700; color: #13233B; line-height: 1.6; }
+html.rd .k-cl[data-v120c-zero] .v120c-zb { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 16px; }
+/* html.rd .k-btn（15px）より強く */
+html.rd .k-cl[data-v120c-zero] .v120c-zb > .k-btn { min-height: 48px; padding: 0 20px; font-size: 17px; }
+@media (max-width: 600px) {
+  .k-clcard > .v120c-sc { margin: 10px 12px 0; }
+  .k-clcard > .v120c-sc, html.rd .k-cltbl td.c-who > .v120c-md, .v120c-hp, .v120c-fsc, .k-cl[data-v120c-zero] .k-clempty p.v120c-z1 { font-size: 17px; }
+  html.rd .k-cl[data-v120c-zero] .v120c-zb { justify-content: center; font-size: 17px; }
+  html.rd .k-cl[data-v120c-zero] .v120c-zb > .k-btn { width: 100%; justify-content: center; }
+}
+/* ① ボードのカードの品番 */
+.v109p1-card > .v120c-md { display: block; margin-top: 2px; font-size: 16px; font-weight: 700; color: #5B6B82; line-height: 1.4; overflow-wrap: anywhere; text-align: left; }
+.v109p1-card > .v120c-md.mis { color: #8A4B00; }
+@media (max-width: 600px) { .v109p1-card > .v120c-md { font-size: 17px; } }

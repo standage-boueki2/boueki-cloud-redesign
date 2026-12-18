@@ -1,0 +1,4 @@
+/* 22.20 rule：書類の画面の「この PI：香港（案件 〇〇）」の1行と、PI の品名の行の型番（2行目） */
+.v92f-case > span.v120rule-pi { min-width: 0; flex: 1 1 260px; overflow-wrap: anywhere; }
+.v92f-case > span.v120rule-pi > b { font-weight: 700; }
+#dO .doc td > span.v120rule-mdl { overflow-wrap: anywhere; }

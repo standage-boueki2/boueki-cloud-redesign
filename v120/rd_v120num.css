@@ -1,0 +1,33 @@
+/* 22.20 num：数のそろい（logic_v2220num.js・rd_v120num.js） */
+/* ホームの数の4枚：会社ぜんぶの数（範囲の言葉つき） */
+#well .v110b-k > .v120n-co { display: block; font-size: 16px; line-height: 1.35; color: var(--ink-2, #4A5A72); font-weight: 600; margin-top: 2px; white-space: normal; }
+/* あなたの番の内訳 */
+#well .v110b-top > .v120n-turn { font-size: 16px; line-height: 1.4; color: var(--ink-2, #4A5A72); align-self: center; white-space: normal; min-width: 0; flex: 0 1 auto; overflow-wrap: anywhere; }
+#well .v110b-k > .v120n-co { min-width: 0; overflow-wrap: anywhere; }
+/* ホームの4枚：札ごとの範囲の言葉（num が「この商品」と「この会社」を分けたので、札の名前の横に出る）。英西で長いときは折り返す（横すべりにしない） */
+html.v114h-home #well .v110b-kpi .v110b-kl:has(> .v113d-sc) { flex-wrap: wrap; row-gap: 4px; white-space: normal; min-width: 0; }
+html.v114h-home #well .v110b-kpi .v110b-kl > .v113d-sc { flex: 0 1 auto; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+/* 価格表の値（単価の文のすぐ後ろ） */
+#well .v120n-pl { font-size: 16px; color: var(--ink-2, #4A5A72); font-weight: 600; white-space: normal; }
+/* 成長の箱：合計の図 */
+#well .c.grow .v120n-sum { margin: 6px 0 12px; padding: 10px 12px; border: 1px solid var(--line, #E3EAF3); border-radius: 12px; background: var(--surface-2, #F8FBFE); }
+#well .c.grow .v120n-sh { margin: 0 0 8px; font-size: 16px; line-height: 1.45; }
+#well .c.grow .v120n-sh b { font-size: 18px; }
+#well .c.grow .v120n-eq { color: var(--ink-2, #4A5A72); margin-left: 4px; white-space: normal; }
+#well .c.grow .v120n-bar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; background: var(--rd-line, #E3EAF3); }
+#well .c.grow .v120n-bar > .v120n-seg { display: block; height: 100%; min-width: 2px; }
+#well .c.grow .v120n-bar > .v120n-seg + .v120n-seg { box-shadow: inset 2px 0 0 var(--surface, #fff); }
+#well .c.grow .v120n-lg { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; font-size: 16px; line-height: 1.4; }
+#well .c.grow .v120n-lg > li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+#well .c.grow .v120n-lg > li > i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+#well .c.grow .growcat .v120n-cp { display: block; flex-basis: 100%; font-size: 16px; line-height: 1.4; color: var(--ink-2, #4A5A72); font-weight: 600; margin-top: 2px; }
+#well .c.grow .v120n-dw { display: block; font-size: 16px; color: var(--ink-2, #4A5A72); }
+/* 成長の箱：「満点になると 成長度 +n%」（num が書き直した行）も 16px */
+#well .c.grow .g2gos[data-v120num="gos"] { font-size: 16px; line-height: 1.45; }
+/* fix2 qsc：分析・レポートの札「見積を出している案件」の内訳（一覧のタブと同じ言葉） */
+#well .c .v120n-qsc { margin: 2px 0 4px; font-size: 16px; line-height: 1.4; color: var(--ink-2, #4A5A72); font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  #well .c .v120n-qsc { font-size: 17px; }
+  #well .c.grow .g2gos[data-v120num="gos"] { font-size: 17px; }
+  #well .v110b-k > .v120n-co, #well .v110b-top > .v120n-turn, #well .v120n-pl, #well .c.grow .v120n-sh, #well .c.grow .v120n-lg, #well .c.grow .growcat .v120n-cp, #well .c.grow .v120n-dw { font-size: 17px; }
+}

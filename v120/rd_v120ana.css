@@ -1,0 +1,64 @@
+/* 22.20 ana（分析・レポート〔dash:rep〕・2026-12-18）：見た目だけ。色は rd の変数だけ（赤は使わない）。文字 16px 以上（スマホ幅 17px）・押す所 44px 以上。
+   html.v120ana-on … 層が動いている（V120ANA.sw）。html.v120ana-cut … 引き算（opt.cut）。html.v120ana-per … 期間（opt.per）。 */
+
+/* 見せない（文字は DOM に残す） */
+html.v120ana-on .v120ana-off{display:none!important}
+/* 引き算：分析・レポートだけ（ほかの画面と同じ箱・空の箱）。後から差し込まれる箱なので、見出しの印（data-k）で分析・レポートを見分ける */
+html.v120ana-cut #well:has(> [data-rdhero][data-k="dash:rep"]) > .v88prop,
+html.v120ana-cut #well:has(> [data-rdhero][data-k="dash:rep"]) > section.v38wait,
+html.v120ana-cut #well:has(> [data-rdhero][data-k="dash:rep"]) > #ux32setup,
+html.v120ana-cut #well:has(> [data-rdhero][data-k="dash:rep"]) > #v103v1expo:has(.v103v1-none){display:none!important}
+/* 期間の1行と同じことを言う 21.90 の1行（📏 下の5つの数の期間：…） */
+html.v120ana-per #well:has(> [data-rdhero][data-k="dash:rep"]) .v90ana-per{display:none!important}
+
+/* ① 期間の1行と月ごとの内訳 */
+.v120ana-per{margin-bottom:11px;padding:12px 16px}
+.v120ana-pl{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:16px;line-height:1.6;color:var(--ink)}
+.v120ana-pl > b{font-weight:700}
+.v120ana-pv{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.v120ana-pw{color:var(--ink-2)}
+.v120ana-pk{margin:6px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.v120ana-mos{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 10px}
+.v120ana-mo{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;font-size:16px;line-height:1.3}
+.v120ana-mo > b{font-weight:700}
+.v120ana-ml{color:var(--ink-2)}
+.v120ana-bw{display:flex;align-items:flex-end;justify-content:center;width:26px;height:40px}
+.v120ana-b{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--bl)}
+.v120ana-h1{height:10%}.v120ana-h2{height:20%}.v120ana-h3{height:30%}.v120ana-h4{height:40%}.v120ana-h5{height:50%}
+.v120ana-h6{height:60%}.v120ana-h7{height:70%}.v120ana-h8{height:80%}.v120ana-h9{height:90%}.v120ana-h10{height:100%}
+
+/* ② 記録が無い時（1行とボタン1つ） */
+.v120ana-empty{margin-bottom:11px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.v120ana-et{margin:0;font-size:16px;font-weight:700;color:var(--ink)}
+#well .v120ana-empty .btn.v120ana-btn{min-height:44px;font-size:16px;padding:8px 16px;line-height:1.3}
+
+/* ③ 通関統計の表（分析・レポート・AI の答え・推奨FOB の窓で同じ形） */
+.v120ana-stat{margin-bottom:11px}
+.v120ana-stat > h3{margin:0 0 4px}
+.v120ana-sum{margin:0 0 6px;font-size:16px;line-height:1.6;color:var(--ink)}
+.v120ana-cap{margin:8px 0 4px;font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
+.v120ana-sl{margin:4px 0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.v120ana-src{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--ink-3)}
+.v120ana-tw{overflow-x:auto;max-width:100%}
+table.v120ana-st{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+table.v120ana-st th,table.v120ana-st td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.v120ana-st th{font-weight:700;color:var(--ink-2);background:var(--surface-2)}
+table.v120ana-st .num{text-align:right;font-variant-numeric:tabular-nums}
+table.v120ana-st tr.v120ana-pin td{background:var(--or-soft);font-weight:700}
+/* 文字の大きさを土台の決まり（body.dens-compact #well table th{12px} など）より強く：:is(#well,div,section) で ID の強さにそろえる */
+/* 表の見出し：アプリ本体の v83uiScale（12px 未満の規則を 12px!important に置き換える）などの !important に負けないよう、表のセルだけ !important */
+html body :is(#well,div,section) table.v120ana-st.v120ana-st :is(th,td){font-size:16px!important}
+html body :is(#well,div,section) :is(.v120ana-per,.v120ana-empty,.v120ana-stat) :is(p,span,b,li,small,strong),
+html body :is(#well,div,section) :is(p.v120ana-cap,p.v120ana-sl,p.v120ana-src,p.v120ana-sum,p.v120ana-note){font-size:16px}
+html body :is(#well,div,section) p.v120ana-note{margin:6px 0 0;line-height:1.6;color:var(--ink-2)}
+html body :is(#well,div,section) .v120ana-per .v120ana-pl .v120ana-pv{font-size:18px}
+@media (max-width:640px){
+  html body :is(#well,div,section) table.v120ana-st.v120ana-st :is(th,td){font-size:17px!important}
+  html body :is(#well,div,section) :is(.v120ana-per,.v120ana-empty,.v120ana-stat) :is(p,span,b,li,small,strong),
+  html body :is(#well,div,section) :is(p.v120ana-cap,p.v120ana-sl,p.v120ana-src,p.v120ana-sum,p.v120ana-note){font-size:17px}
+  html body :is(#well,div,section) .v120ana-per .v120ana-pl .v120ana-pv{font-size:18px}
+}
+@media (max-width:640px){
+  .v120ana-pl,.v120ana-pk,.v120ana-mo,.v120ana-et,#well .v120ana-empty .btn.v120ana-btn,.v120ana-sum,.v120ana-cap,.v120ana-sl,.v120ana-src,table.v120ana-st{font-size:17px}
+  table.v120ana-st th,table.v120ana-st td{padding:6px 6px}
+}

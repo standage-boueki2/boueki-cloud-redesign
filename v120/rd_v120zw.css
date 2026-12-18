@@ -1,0 +1,16 @@
+/* 22.20 zw（2026-12-17 第29回 UAT）：画面の本文の重なり・説明の文を1つに（消した文・札・箱は DOM に残して見せないだけ）。
+   書き方の決まり：class・属性で絞る（ページの全部の要素に当たる形は使わない）。印刷は 22.19.2 と同じ中身（隠すのは画面だけ）。 */
+@media screen {
+  html.v120zw [data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh] { display: none !important; }
+  /* id で display を決めている所にも勝つように #well つきも */
+  html.v120zw #well [data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh] { display: none !important; }
+  html.v120zw [data-v120zn] { white-space: normal; }
+  /* 出荷・受注の本文の「今日の1手」の箱（規則 one-dup）：display:none にすると、22.08 zud（STEP の行）と 22.17 well が「見えている今日の1手の後ろ」に
+     置こうとして見出しの後ろを 22.07 ord と取り合い、置き直しが回り続ける（描き直し 56〜154回）。→ 箱は置いたまま、高さ 0・見えない・押せない（visibility:hidden）にする */
+  html.v120zw #well > section.v107o-one.v107o-one[data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh][data-v120zh] {
+    display: block !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important;
+  }
+}
+@media print {
+  html.v120zw [data-v120zn][data-v120zn][data-v120zn] { display: none !important; }
+}
