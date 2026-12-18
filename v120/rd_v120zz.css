@@ -1,0 +1,16 @@
+/* 22.20.1 zz（2026-12-18 昼）：1024×768 のホームの横すべり（22.20 で 22px・22.19.2 で 30px）を 0 に。
+   原因：ホームの数の4枚（#well .v110b-kpi・22.14 home の4列の札）の値 b.v110b-kv に、22.10 ball の `.v110b-kv { white-space: nowrap }` が残っていた。
+     22.14 home は値に overflow-wrap: anywhere を付けたが、nowrap が効いたままなので折り返さない。
+     「金額の記録なし（1件）」「相手 5社中 確度「高」1社」（19px・203〜224px）が、1024 では幅 151px の札から右へはみ出し、4枚目の値の右端が 1046px（画面は 1024px）。
+     1440〜1100 でも値が札の外へはみ出して隣の札に重なっていた（画面の外までは出ないので横すべりにはならない）。
+   直し（html の印は rd_v120zz.js が付け外しする・V121ZZ.sw = false で 22.20 と同じ）：
+   kvw … 値（文字）を札の中で折り返す。日本語は言葉の切れ目（空白・括弧）で折り、2行の長さをそろえる（text-wrap: balance）。数（¥18,400,000 など）は今まで通り1行。
+   kv2 … 4枚の並びの幅が 780px より狭い時（1024・1100 など、左のメニューがある狭い PC）は 2×2 に（22.14 の「画面 900px 以下は 2×2」と同じ形）。
+          4列だと札が 151〜170px になり、札の名前（受注予定の金額＝134px）も ¥18,400,000（25px で 152px）も札に入らないため。
+          並びの幅で決める（画面の幅ではなく）：左のメニューの幅（248〜262px）を引いた残りで決まるため。900px 以下は 22.14 のまま（触らない）。
+          しかけ：clamp(4列の最小, (780px − 並びの幅) × 999, 2列の最小)。並びが 780px 以上なら負の数＝4列の最小、狭ければ大きな数＝2列の最小（auto-fit で列の数が決まる）。
+          4列の最小＝25% − 13px（隙間 16px×3 を4つに分けた 12px より 1px 余裕＝端数で3列に落ちない）・2列の最小＝50% − 9px（同じく 8px より 1px 余裕）。 */
+html.v121zz-kvw.v114h-home #well .v110b-kpi .v110b-kv[data-v114t="txt"] { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; max-width: 100%; }
+@media (min-width: 901px) {
+  html.v121zz-kv2.v114h-home #well .v110b-kpi { grid-template-columns: repeat(auto-fit, minmax(clamp(calc(25% - 13px), calc((780px - 100%) * 999), calc(50% - 9px)), 1fr)) !important; }
+}

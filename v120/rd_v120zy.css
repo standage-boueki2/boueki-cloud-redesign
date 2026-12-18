@@ -1,0 +1,19 @@
+/* 22.20.1 zy（2026-12-18・引き算の3回目）：画面の本文の重なり・説明の文を1つに（消した文・札・箱は DOM に残して見せないだけ）。
+   書き方の決まり：属性で絞る（ページの全部の要素に当たる形は使わない）。印刷は 22.20 と同じ中身（隠すのは画面だけ）。 */
+@media screen {
+  html.v121zy [data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh] { display: none !important; }
+  html.v121zy #well [data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh] { display: none !important; }
+  html.v121zy [data-v121yn] { white-space: normal; }
+  /* 言い直しの文字は 16px 以上（元の文が 12〜14px の所でも。帯〔#rdjny〕の中には zy の言い直しは無い） */
+  html.v121zy #well [data-v121yn] { font-size: max(16px, 1em); }
+}
+@media print {
+  html.v121zy [data-v121yn][data-v121yn][data-v121yn] { display: none !important; }
+}
+/* #well の直下の箱（案件の詳細の上のボール）は display:none にしない（ほかの層が「見えている箱の後ろ」に置き直すのを取り合わないように）
+   → 箱は置いたまま、高さ 0・見えない・押せない（22.20 zw の one-dup と同じ形） */
+@media screen {
+  html.v121zy #well > [data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh][data-v121yh] {
+    display: block !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important;
+  }
+}
