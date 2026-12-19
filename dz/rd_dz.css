@@ -158,3 +158,35 @@ html.rd.dz.v90adm .rd-hero .rd-port{height:112px}
 }
 /* チェックやラジオの色をオレンジに */
 html.rd.dz input[type=checkbox],html.rd.dz input[type=radio]{accent-color:var(--dz-or)}
+
+/* ───── 12. 追加の画像（07 スマホの補足 13枚・08 最後の2枚）にそろえる（2026-12-19 夜） ─────
+   食い違うときは 08（最後の PC の案）を正とする：済み＝緑、次にやること＝薄いオレンジ＋オレンジの枠＋オレンジの主ボタン。
+   07 からは、08 と食い違わないもの（選んだ絞り込み＝紺、スマホの下のタブ＝紺、入力欄の枠＝オレンジ、これからの段＝白い丸＋灰の輪）を入れる */
+html.rd.dz{--dz-navy:#13294B;--dz-navy2:#1E3A64}
+/* 12-1 ログイン（08-01）：カードの頭のアイコンを色の付いた丸の中に／体験・デモのカードも白い地に */
+html.rd.dz #lgv .k-lgp .k-lgph > svg{box-sizing:border-box;width:44px!important;height:44px!important;padding:10px;border-radius:50%;background:var(--dz-blue-soft);color:var(--dz-blue);flex:0 0 auto}
+html.rd.dz #lgv .k-lgp.warm .k-lgph > svg{background:#FFF1E3;color:var(--dz-or)}
+html.rd.dz #lgv .k-lgp.warm{background:#fff!important;border-color:var(--dz-line)!important}
+/* 12-2 ジャーニー（08-02・07）：これからの段＝白い丸＋灰の輪（アイコンは濃い灰）／済み→いまここの線は緑からオレンジへ */
+html.rd.dz.v114h-jny #rdjny .k-jny-st:not(.done):not(.now):not(.gap) .k-jny-ring{background:#fff!important;box-shadow:0 0 0 4px #fff,inset 0 0 0 2px #C9D3E0!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st:not(.done):not(.now):not(.gap) .k-jny-ring .k-jny-ic{color:var(--dz-ink2)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li:has(> .k-jny-st.done) + .k-jny-li > .k-jny-st.now{--v114l:linear-gradient(90deg,#86CFA0,var(--dz-or))}
+/* いまここの段の札の地：薄いオレンジ（07・08 の「進行中」のカード） */
+html.rd.dz.v114h-jny #rdjny .k-jny-st.now:not(.open){background:linear-gradient(180deg,#FFF7EF,#fff)!important}
+/* 12-3 ホームの「あなたのタスク」の今日の1手（08-02 の次にやること）：青い枠 → 薄いオレンジの地＋オレンジの枠、「詳細を見る」＝オレンジ、「最優先」＝赤い札 */
+html.rd.dz.v114h-home #well > .v110b-home .v113d-one{border-color:var(--dz-or) var(--dz-or) transparent!important;background:var(--dz-peach)!important;color:var(--dz-or-d)!important}
+html.rd.dz.v114h-home #well > .v110b-home .v113d-one + .v110b-go{border-color:var(--dz-or)!important;background:var(--dz-peach)!important}
+html.rd.dz.v114h-home #well > .v110b-home .v110b-go .v110b-arr{background:var(--dz-grad)!important;box-shadow:0 3px 8px rgba(242,106,0,.28)}
+html.rd.dz.v114h-home #well > .v110b-home .v110b-go:hover{box-shadow:0 4px 12px rgba(242,106,0,.18)!important}
+html.rd.dz.v114h-home.v114h-ja #well > .v110b-home .v113d-one::after{background:#E5484D!important;color:#fff!important}
+/* 12-4 絞り込みのタブ（07 の「すべて」など）：選んだもの＝紺の塗り＋白い字、ほか＝白地に灰の枠のピル */
+html.rd.dz .k-tabs .k-tab{border:1px solid #D5DCE6!important;border-radius:999px!important;background:#fff}
+html.rd.dz .k-tabs .k-tab.on{background:var(--dz-navy)!important;border-color:var(--dz-navy)!important;color:#fff!important;box-shadow:none!important}
+html.rd.dz .k-tabs .k-tab.on b{background:#fff!important;color:var(--dz-navy)!important}
+html.rd.dz .k-tabs .k-tab.on svg{color:#fff!important}
+/* 12-5 スマホ専用の形の下のタブ（07 の受信箱・サービス・用語集）：選んだもの＝紺の字と上の紺の線 */
+html.rd.dz #v110mob .v110p-tabs button[aria-selected="true"]{color:var(--dz-navy)!important}
+html.rd.dz #v110mob .v110p-tabs button[aria-selected="true"]::before{background:var(--dz-navy)!important}
+/* 12-6 入力欄：押して入力中は、オレンジの枠と薄いオレンジの輪（07 の検索ダイアログ） */
+html.rd.dz input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):focus-visible,
+html.rd.dz select:focus-visible,html.rd.dz textarea:focus-visible{border-color:var(--dz-or)!important;box-shadow:0 0 0 3px rgba(245,114,0,.18)!important;outline:none!important}
