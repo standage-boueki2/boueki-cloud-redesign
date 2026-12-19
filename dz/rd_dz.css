@@ -113,7 +113,7 @@ html.rd.dz.v114h-jny #rdjny .k-jny-st.now .k-jny-no{transform:translateY(-1px)}
 html.rd.dz.v114h-jny #rdjny .k-jny-st.now .k-jny-here{margin-top:-8px!important}
 html.rd.dz.v114h-jny #rdjny .k-jny-st.now .k-jny-ring{width:38px!important;height:38px!important;margin:-6px!important;background:var(--dz-grad)!important;box-shadow:0 0 0 4px #fff,0 0 0 9px rgba(245,114,0,.20),0 6px 14px rgba(245,114,0,.35)!important}
 /* これから（まだの段）：薄い灰色の輪＋灰色のアイコン */
-html.rd.dz.v114h-jny #rdjny .k-jny-st:not(.done):not(.now):not(.gap) .k-jny-ring{background:#EEF1F5!important;box-shadow:0 0 0 4px #fff,inset 0 0 0 1.5px #D5DCE6!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st:not(.done):not(.now):not(.gap) .k-jny-ring{background-color:#EEF1F5!important;box-shadow:0 0 0 4px #fff,inset 0 0 0 1.5px #D5DCE6!important}
 /* 途中の段（抜けがある）：白の中に、進んだ分だけ色の付いた輪 */
 html.rd.dz.v114h-jny #rdjny .k-jny-st.gap .k-jny-ring{background:conic-gradient(var(--v114c) calc(var(--p,0) * 1%),#E3E8EF 0)!important}
 html.rd.dz.v114h-jny #rdjny .k-jny-st.gap .k-jny-ring::after{content:""!important;display:block!important;position:absolute!important;top:4px!important;left:4px!important;right:4px!important;bottom:4px!important;width:auto!important;height:auto!important;border:0!important;border-radius:50%!important;background:#fff!important;z-index:0}
@@ -168,7 +168,7 @@ html.rd.dz #lgv .k-lgp .k-lgph > svg{box-sizing:border-box;width:44px!important;
 html.rd.dz #lgv .k-lgp.warm .k-lgph > svg{background:#FFF1E3;color:var(--dz-or)}
 html.rd.dz #lgv .k-lgp.warm{background:#fff!important;border-color:var(--dz-line)!important}
 /* 12-2 ジャーニー（08-02・07）：これからの段＝白い丸＋灰の輪（アイコンは濃い灰）／済み→いまここの線は緑からオレンジへ */
-html.rd.dz.v114h-jny #rdjny .k-jny-st:not(.done):not(.now):not(.gap) .k-jny-ring{background:#fff!important;box-shadow:0 0 0 4px #fff,inset 0 0 0 2px #C9D3E0!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st:not(.done):not(.now):not(.gap) .k-jny-ring{background-color:#fff!important;box-shadow:0 0 0 4px #fff,inset 0 0 0 2px #C9D3E0!important}
 html.rd.dz.v114h-jny #rdjny .k-jny-st:not(.done):not(.now):not(.gap) .k-jny-ring .k-jny-ic{color:var(--dz-ink2)!important}
 html.rd.dz.v114h-jny #rdjny .k-jny-li:has(> .k-jny-st.done) + .k-jny-li > .k-jny-st.now{--v114l:linear-gradient(90deg,#86CFA0,var(--dz-or))}
 /* いまここの段の札の地：薄いオレンジ（07・08 の「進行中」のカード） */

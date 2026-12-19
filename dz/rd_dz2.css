@@ -1,0 +1,327 @@
+/* dz2：デザイン案（redesign_01〜08 の全画像）の「並び・大きさ・部品」に作り変える層。刷新版（別URL）だけ。
+   rd_dz.css（色と形）のあとに読む。すべて html.rd.dz の下（?dz=0・RDDZ.off() で元に戻る）。
+   決まり：ボタン・欄・リンクは消さない／隠さない（置き場所と見た目だけを変える）。数字は作らない（アプリが出す文字だけを使う）。
+   主な形（案の共通の形）：白い上のヘッダー（ロゴ・検索・ベル・会社）＋その下に横並びのメニュー／中央に寄せた広い余白／
+   大きな絵入りのステップ／大きな「次にやること」のカード／ロボットの吹き出し／大きな数字のカード／白い角丸のカード。 */
+
+html.rd.dz{
+  --dz2-bg:#F4F7FB; --dz2-ink:#14233B; --dz2-sub:#5A6B82; --dz2-line:#E2E8F0;
+  --dz2-navy:#13294B; --dz2-blue:#1D4ED8; --dz2-blue-soft:#EAF2FE;
+  --dz2-or:#F57200; --dz2-peach:#FFF5EA; --dz2-peach-line:#F9C58F;
+  --dz2-green:#16A34A; --dz2-green-soft:#E6F6EC; --dz2-red:#E5484D;
+  --dz2-sh:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+  --dz2-r:18px; --dz2-max:1240px;
+}
+
+/* ───── A. 画面の地（薄い青みの灰色と、右上の淡いオレンジ） ───── */
+html.rd.dz body:not(.locked){
+  background:radial-gradient(900px 420px at 100% 0%,rgba(255,170,90,.10),transparent 60%),
+             linear-gradient(180deg,#F8FAFD 0%,var(--dz2-bg) 40%,#F1F4F9 100%)!important;
+  color:var(--dz2-ink);
+}
+
+/* ───── B. PC（幅 960px 以上）：上に白いヘッダー（ロゴ・検索・言語・文字の大きさ・ベル・会社）。
+         荷主・物流会社（html.rd-nav）は、その下に横並びのメニュー（前の左のメニューそのもの）。
+         管理者（項目が29あるため）は、ヘッダーの下に左の白いメニュー。 ───── */
+@media (min-width:960px){
+  html.rd.dz body:not(.locked){padding:0!important;margin:0!important}
+  html.rd.dz body:not(.locked) .app{display:block!important;padding:64px 0 40px!important;margin:0!important;max-width:none!important;min-height:100vh;box-sizing:border-box}
+  html.rd.dz.rd-nav body:not(.locked):not(.narrow) .app{padding-top:120px!important}
+
+  /* 1段目：白いヘッダー。ロゴの右側を .bar が受け持つ（ロゴの所は空ける） */
+  html.rd.dz body:not(.locked) .app > .main > .bar{
+    position:fixed!important;top:0!important;left:300px!important;right:0!important;height:64px!important;z-index:60!important;
+    margin:0!important;padding:0 24px 0 8px!important;box-sizing:border-box;
+    display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;
+    background:#fff!important;border:0!important;border-bottom:1px solid var(--dz2-line)!important;border-radius:0!important;box-shadow:none!important}
+  html.rd.dz body:not(.locked) .app > .main > .bar #ham{margin-right:auto!important}
+  html.rd.dz body:not(.locked) .app > .main > .bar #uxsearch{flex:0 1 420px!important;width:auto!important;min-width:200px;height:44px!important;border-radius:12px!important;background:#F6F8FB!important;border:1px solid #D9E1EC!important}
+  html.rd.dz body:not(.locked) .app > .main > .bar :is(#lang,.k-dens,#bell,.k-co){height:44px!important;border-radius:12px!important}
+  html.rd.dz body:not(.locked) .app > .main > .bar .k-co{max-width:260px}
+  /* ロゴの所の白い地と下の線（左 300px） */
+  html.rd.dz body:not(.locked) .app::before{content:"";position:fixed;top:0;left:0;width:300px;height:64px;background:#fff;border-bottom:1px solid var(--dz2-line);z-index:56;box-sizing:border-box}
+
+  /* ── 荷主・物流会社：2段目の横並びのメニュー ── */
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side{
+    position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;height:120px!important;
+    z-index:59!important;margin:0!important;padding:64px 24px 0!important;box-sizing:border-box;overflow:visible!important;transform:none!important;
+    display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:6px!important;
+    background:#fff!important;border:0!important;border-bottom:1px solid var(--dz2-line)!important;border-radius:0!important;
+    box-shadow:inset 0 64px 0 0 #fff,inset 0 65px 0 0 var(--dz2-line),0 6px 16px rgba(16,24,40,.04)!important}
+  html.rd.dz.rd-nav body.narrow:not(.locked) .app > aside.side{display:none!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side > #rdside{flex-direction:row!important;align-items:stretch!important;gap:6px!important;width:100%!important;height:56px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;overflow:visible!important;position:static!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side > #rdside::before{position:fixed!important;top:10px!important;left:24px!important;width:150px!important;height:44px!important;margin:0!important;background-position:left center!important;background-size:contain!important;background-repeat:no-repeat!important;z-index:61}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side nav{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:4px!important;height:100%!important;margin:0!important;padding:0!important;width:auto!important;overflow:visible!important;position:static!important;top:auto!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-mains{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:2px!important;margin:0!important;padding:0!important;border:0!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side :is(.rd-ni.rd-main,.rd-allh){
+    height:56px!important;min-height:0!important;width:auto!important;margin:0!important;padding:0 14px!important;border-radius:0!important;
+    display:inline-flex!important;align-items:center!important;gap:8px!important;white-space:nowrap!important;
+    background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;box-shadow:none!important;
+    color:var(--dz2-sub)!important;font-weight:700!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side :is(.rd-ni.rd-main,.rd-allh) span{font-size:15px!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side :is(.rd-ni.rd-main,.rd-allh):hover{color:var(--dz2-ink)!important;background:#F6F8FB!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-ni.rd-main[aria-current="true"]{color:var(--dz2-blue)!important;background:linear-gradient(180deg,#fff 0%,var(--dz2-blue-soft) 100%)!important;border-bottom-color:var(--dz2-navy)!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-ni.rd-main svg{width:19px!important;height:19px!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-ni.rd-main :is(.rd-bdg,.k-v96bdg){position:static!important;margin-left:2px!important;transform:none!important}
+  /* 「すべての機能」は、押すとメニューの下に大きな一覧を開く */
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-all{position:relative!important;margin:0 0 0 6px!important;padding:0!important;border:0!important;border-left:1px solid var(--dz2-line)!important;display:flex!important;align-items:stretch!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-allh{padding-left:16px!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-allb:not([hidden]){
+    position:absolute!important;top:56px!important;left:0!important;width:min(960px,calc(100vw - 80px))!important;max-height:calc(100vh - 150px)!important;overflow:auto!important;z-index:70!important;
+    display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:6px 14px!important;align-content:start;
+    background:#fff!important;border:1px solid var(--dz2-line)!important;border-radius:18px!important;padding:18px!important;box-shadow:0 18px 48px rgba(16,24,40,.16)!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-allb .rd-grp{margin:0!important;padding:0 0 8px!important;break-inside:avoid}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-allb .rd-ni{height:auto!important;min-height:38px!important;border-radius:10px!important;padding:6px 10px!important;width:100%!important}
+  /* 空き・ログアウト・残り日数は2段目の右へ */
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-sp{display:block!important;flex:1 1 auto!important;height:auto!important;min-height:0!important;border:0!important;background:none!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side :is(.rd-sftw,.rd-sftw #sft){position:static!important;margin:0 0 0 auto!important;padding:0!important;width:auto!important;height:auto!important;border:0!important;background:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .rd-sftw #sft{margin:0!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .v120n-lo{flex:0 0 auto!important;white-space:nowrap!important;height:38px!important;width:auto!important;padding:0 14px!important;border-radius:10px!important;margin:0!important}
+  html.rd.dz.rd-nav body:not(.locked) .app > aside.side .v121n-rest{width:auto!important;white-space:nowrap;margin:0!important;padding:4px 10px!important;border-radius:999px!important;background:var(--dz2-peach)!important;color:#B45309!important;font-size:12px!important;font-weight:700}
+
+  /* ── 管理者：ヘッダーの下に左の白いメニュー（固定・中だけ動く） ── */
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > aside.side{
+    position:fixed!important;top:64px!important;left:0!important;bottom:0!important;width:284px!important;height:auto!important;z-index:57!important;
+    margin:0!important;padding:16px 14px 16px!important;box-sizing:border-box;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;
+    background:#fff!important;border:0!important;border-right:1px solid var(--dz2-line)!important;border-radius:0!important;box-shadow:none!important}
+  html.rd.dz:not(.rd-nav) body.narrow:not(.locked) .app > aside.side{display:none!important}
+  html.rd.dz:not(.rd-nav) body:not(.locked):not(.narrow) .app > .main{margin-left:284px!important}
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > aside.side > .logo{position:fixed!important;top:8px!important;left:20px!important;height:48px!important;width:260px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;z-index:61!important;align-items:center!important}
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > aside.side > .logo img{height:34px!important;width:auto!important;max-width:256px;object-fit:contain}
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > aside.side .k-modechip{margin:0 0 12px!important;border-radius:12px!important;background:var(--dz2-blue-soft)!important;color:var(--dz2-navy)!important;border:1px solid #CFE0FA!important;font-weight:800}
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > aside.side nav#nav .ngrp{font-size:12px!important;font-weight:800!important;color:#8A97AA!important;letter-spacing:.04em;margin:14px 6px 4px!important;padding:0!important;border:0!important}
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > aside.side nav#nav .nb{border-radius:12px!important;min-height:40px!important;margin:2px 0!important;font-size:14px!important;line-height:1.35!important;padding-top:7px!important;padding-bottom:7px!important;color:var(--dz2-ink)!important;font-weight:700!important;background:transparent!important;border:0!important}
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > aside.side nav#nav .nb:hover{background:#F4F7FB!important}
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > aside.side nav#nav .nb:is(.on,[aria-current="page"],[aria-current="true"]){background:var(--dz2-blue-soft)!important;color:var(--dz2-blue)!important;box-shadow:inset 3px 0 0 var(--dz2-navy)!important}
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > aside.side #sft{position:static!important;margin:18px 4px 0!important;font-size:11px!important;line-height:1.6!important;color:#8A97AA!important}
+
+  /* 本文：中央に寄せて、左右に余白 */
+  html.rd.dz body:not(.locked) .app > .main{display:block!important;width:auto!important;max-width:var(--dz2-max)!important;margin:0 auto!important;padding:0 32px!important;box-sizing:border-box;min-width:0}
+  html.rd.dz:not(.rd-nav) body:not(.locked):not(.narrow) .app > .main{max-width:none!important;margin-right:0!important}
+  html.rd.dz:not(.rd-nav) body:not(.locked):not(.narrow) .app > .main > :is(.stage,#v57demobar){max-width:var(--dz2-max);margin-left:auto!important;margin-right:auto!important}
+  html.rd.dz:not(.rd-nav) body:not(.locked) .app > .main > #rdbadge{width:fit-content!important;max-width:var(--dz2-max)}
+  html.rd.dz body:not(.locked) .app > .main > .stage{padding:0!important;margin:0!important;overflow:visible!important}
+  html.rd.dz body:not(.locked) .app > .main > .stage > #well{max-width:none!important;margin:0!important;padding:0 0 24px!important}
+  html.rd.dz body:not(.locked) .app > .main > :is(#v57demobar,#rdbadge){margin-top:16px!important}
+}
+
+/* ───── C. デモの帯・お知らせの帯（細い1本の帯に） ───── */
+html.rd.dz #v57demobar{border-radius:14px!important;border:1px solid #CFE0FA!important;background:#F3F8FF!important;box-shadow:none!important}
+
+/* ───── D. 画面の見出し（大きな太字の題＋その下に一言。案の「トライアル管理／お試し利用中の…」の形） ───── */
+html.rd.dz #well .rd-hero:not(.v113d-hero){background:transparent!important;border:0!important;box-shadow:none!important;padding:20px 0 6px!important;margin:8px 0 10px!important;min-height:0!important;align-items:center!important}
+html.rd.dz #well .rd-hero .rd-ht h1{font-size:30px!important;line-height:1.3!important;font-weight:800!important;color:var(--dz2-ink)!important;letter-spacing:.01em}
+html.rd.dz #well .rd-hero .rd-bot{width:56px!important;height:56px!important;border-radius:50%!important;object-fit:cover;background:#EAF1FB;box-shadow:0 0 0 4px #fff,0 4px 14px rgba(16,24,40,.08)}
+html.rd.dz #well .rd-hero .k-bc{margin-bottom:4px!important}
+html.rd.dz #well .rd-hero .k-bc :is(.k-bcb,.k-bcc){border-radius:999px!important;padding:2px 10px!important;background:#EEF2F7!important;color:var(--dz2-sub)!important;font-size:12px!important}
+
+/* ───── E. カード（白・角丸18・薄い枠・やわらかい影・広い内側の余白） ───── */
+html.rd.dz #well :is(.k-card,.c){border-radius:var(--dz2-r)!important;border:1px solid var(--dz2-line)!important;box-shadow:var(--dz2-sh)!important;background:#fff!important}
+html.rd.dz #well > .c,html.rd.dz #well > .g2 > .c,html.rd.dz #well .rd-p2 > .c{padding:24px 28px!important}
+html.rd.dz #well :is(.c,.k-card) > h3,html.rd.dz #well :is(.c,.k-card) .k-h :is(h2,h3){font-size:19px!important;font-weight:800!important;color:var(--dz2-ink)!important}
+
+/* ───── F. ボタン（主＝オレンジの塗り・副＝白に灰の枠・大きく押しやすく） ───── */
+html.rd.dz #well .btn,html.rd.dz .dw .btn{min-height:44px;border-radius:12px!important;font-weight:700!important}
+html.rd.dz #well .btn:not(.g):not(.gai):not(.askai){background:linear-gradient(180deg,#FF8A1F 0%,#F26A00 100%)!important;color:#fff!important}
+html.rd.dz #well .btn.g{background:#fff!important;border:1px solid #D3DBE6!important;color:var(--dz2-ink)!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important}
+html.rd.dz #well .btn.g:hover{border-color:#B8C4D4!important;background:#F8FAFC!important}
+
+/* ───── G. 貿易ジャーニー（ホームの7段）：大きな絵入りの丸・太字の名前・状態の札 ───── */
+html.rd.dz.v114h-jny #rdjny{background:transparent!important;border:0!important;box-shadow:none!important;padding:18px 0 8px!important;margin:16px 0 0!important}
+/* 進行中の取引の札（会社・商品・前提）：白い横長の帯 */
+html.rd.dz.v114h-jny #rdjny .k-jny-hd{background:#fff!important;border:1px solid var(--dz2-line)!important;border-radius:var(--dz2-r)!important;box-shadow:var(--dz2-sh)!important;padding:14px 20px!important;margin:0 0 8px!important;row-gap:10px!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-hd .v112n-jcn{font-size:18px!important;font-weight:800!important;color:var(--dz2-ink)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-hd .k-jny-psel{font-size:17px!important;font-weight:800!important;color:var(--dz2-ink)!important;border-radius:12px!important;height:44px!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-hd .v101d-grow{background:var(--dz2-peach)!important;border:1px solid var(--dz2-peach-line)!important;border-radius:999px!important;box-shadow:none!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-route{background:transparent!important;border:0!important;box-shadow:none!important;padding:26px 0 6px!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-ol{align-items:flex-start!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li > .k-jny-st{grid-template-rows:auto auto auto auto!important;height:auto!important;padding:4px 2px 10px!important;border-radius:16px!important;background:transparent!important;border:0!important;box-shadow:none!important;min-height:0!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li > .k-jny-st:hover{background:rgba(255,255,255,.7)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li > .k-jny-st.now,html.rd.dz.v114h-jny #rdjny .k-jny-li > .k-jny-st.now:not(.open){background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li > .k-jny-st :is(.k-jny-ring)::after,html.rd.dz.v114h-jny #rdjny .k-jny-li > .k-jny-st.gap .k-jny-ring::after{content:none!important;display:none!important}
+/* 丸（88px・白・絵）と、つなぐ線（丸の中心の高さ・太く） */
+html.rd.dz.v114h-jny #rdjny .k-jny-st .k-jny-ring{
+  width:84px!important;height:84px!important;min-width:84px;border-radius:50%!important;margin:6px auto 8px!important;position:relative!important;
+  background:#fff center/58% no-repeat!important;box-shadow:0 0 0 3px #D3DDEA,0 6px 16px rgba(16,24,40,.06)!important;border:0!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st .k-jny-ring .k-jny-ic{opacity:0!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st .k-jny-ring::after{content:none!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li:nth-child(1) .k-jny-ring{background-image:url(img/st1.svg)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li:nth-child(2) .k-jny-ring{background-image:url(img/st2.svg)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li:nth-child(3) .k-jny-ring{background-image:url(img/st3.svg)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li:nth-child(4) .k-jny-ring{background-image:url(img/st4.svg)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li:nth-child(5) .k-jny-ring{background-image:url(img/st5.svg)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li:nth-child(6) .k-jny-ring{background-image:url(img/st6.svg)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-li:nth-child(7) .k-jny-ring{background-image:url(img/st7.svg)!important}
+/* 済み＝緑の輪＋右上に緑のチェック／途中＝青い輪／いまここ＝オレンジの太い輪と光 */
+html.rd.dz.v114h-jny #rdjny .k-jny-st.done .k-jny-ring{box-shadow:0 0 0 4px var(--dz2-green),0 6px 16px rgba(22,163,74,.14)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st.done .k-jny-ring::before{content:"✓"!important;position:absolute!important;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--dz2-green);color:#fff;font-size:15px;font-weight:900;line-height:26px;text-align:center;box-shadow:0 0 0 3px #fff;display:block!important;opacity:1!important;transform:none!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st.gap .k-jny-ring{box-shadow:0 0 0 4px #8FB3E8,0 6px 16px rgba(29,78,216,.10)!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st.now .k-jny-ring{width:96px!important;height:96px!important;min-width:96px;margin-top:0!important;background-color:#fff!important;
+  box-shadow:0 0 0 7px var(--dz2-or),0 0 0 15px rgba(245,114,0,.16),0 10px 26px rgba(242,106,0,.28)!important;margin-bottom:16px!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st:not(.done):not(.now):not(.gap) .k-jny-ring{box-shadow:0 0 0 3px #D3DDEA!important;opacity:.95}
+/* つなぐ線（段の ::before・::after）：丸の中心（上から 4+20+6+42＝72px）に太く */
+html.rd.dz.v114h-jny #rdjny .k-jny-li > .k-jny-st::before,html.rd.dz.v114h-jny #rdjny .k-jny-li > .k-jny-st::after{top:70px!important;bottom:auto!important;height:5px!important;border-radius:3px!important}
+/* 名前・番号・札 */
+html.rd.dz.v114h-jny #rdjny .k-jny-st .k-jny-no{font-size:12px!important;font-weight:800!important;letter-spacing:.08em;color:#8A97AA!important;transform:none!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st .k-jny-nm{font-size:17px!important;font-weight:800!important;color:var(--dz2-ink)!important;line-height:1.35!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st.now .k-jny-nm{color:#C2570A!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st .v110b-mk{border-radius:999px!important;font-size:12.5px!important;font-weight:800!important;padding:3px 10px!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st .v110b-mk.done{background:var(--dz2-green-soft)!important;color:#15803D!important;border:0!important}
+html.rd.dz.v114h-jny #rdjny .k-jny-st .k-jny-here{background:linear-gradient(180deg,#FF8A1F,#F26A00)!important;color:#fff!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 4px 10px rgba(242,106,0,.3)!important;margin-top:-30px!important}
+
+/* ───── H. ホーム：「次にやること」の大きなカード（dz2 の JS が今日の1手から作る。元のタスクの欄もそのまま） ───── */
+html.rd.dz .dz-next{display:none}
+html.rd.dz.dz-home .dz-next{display:block;margin:18px 0 0;background:#fff;border:1px solid var(--dz2-line);border-radius:22px;box-shadow:var(--dz2-sh);padding:26px 30px 30px}
+html.rd.dz .dz-next-h{display:flex;align-items:baseline;gap:10px;margin:0 0 16px}
+html.rd.dz .dz-next-h b{font-size:26px;font-weight:900;color:var(--dz2-ink);display:inline-flex;align-items:center;gap:10px}
+html.rd.dz .dz-next-h b::before{content:"";width:30px;height:30px;background:url(img/clock.svg) center/contain no-repeat;display:inline-block;transform:translateY(3px)}
+html.rd.dz .dz-next-h span{font-size:15px;color:var(--dz2-sub);font-weight:600}
+html.rd.dz .dz-next-in{position:relative;background:linear-gradient(180deg,#FFF7EE 0%,#FFF1E2 100%);border:2px solid var(--dz2-peach-line);border-radius:18px;padding:22px 26px 24px 26px;display:grid;grid-template-columns:1fr 150px;gap:6px 20px}
+html.rd.dz .dz-next-in > *{grid-column:1}
+html.rd.dz .dz-next-in .dz-pri{justify-self:start;background:var(--dz2-red);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:5px 14px}
+html.rd.dz .dz-next-in .dz-tt{font-size:28px;line-height:1.35;font-weight:900;color:var(--dz2-ink);margin:8px 0 0}
+html.rd.dz .dz-next-in .dz-ss{font-size:16px;color:#3E4C61;margin:2px 0 6px}
+html.rd.dz .dz-next-in .dz-bot{grid-column:2;grid-row:1 / span 3;align-self:end;justify-self:end;width:132px;height:auto;margin-bottom:-6px}
+html.rd.dz .dz-next-in .dz-bts{grid-column:1 / -1;display:grid;gap:10px;margin-top:12px}
+html.rd.dz .dz-next-in .dz-go{height:60px;border:0;border-radius:14px;background:linear-gradient(180deg,#FF8A1F 0%,#F26A00 100%);color:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(242,106,0,.28);letter-spacing:.02em}
+html.rd.dz .dz-next-in .dz-go:hover{filter:brightness(1.05)}
+html.rd.dz .dz-next-in .dz-ask{height:52px;border:1px solid #CBD5E1;border-radius:14px;background:#fff;color:var(--dz2-ink);font-size:17px;font-weight:800;cursor:pointer}
+html.rd.dz .dz-next-in .dz-ask:hover{background:#F8FAFC}
+html.rd.dz .dz-next-in :is(.dz-go,.dz-ask):focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+
+/* ロボットの吹き出しと、相談の札 */
+html.rd.dz .dz-help{display:none}
+html.rd.dz.dz-home .dz-help{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:22px 0 6px}
+html.rd.dz .dz-help .dz-bub{position:relative;background:#fff;border:1px solid var(--dz2-line);border-radius:18px;box-shadow:var(--dz2-sh);padding:16px 22px;font-size:16px;line-height:1.7;color:var(--dz2-ink);max-width:620px}
+html.rd.dz .dz-help .dz-bub::after{content:"";position:absolute;right:-9px;bottom:26px;width:16px;height:16px;background:#fff;border-right:1px solid var(--dz2-line);border-top:1px solid var(--dz2-line);transform:rotate(45deg)}
+html.rd.dz .dz-help .dz-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+html.rd.dz .dz-help .dz-chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;color:var(--dz2-ink);font-weight:700;font-size:15px;cursor:pointer}
+html.rd.dz .dz-help .dz-chip:hover{border-color:#94A3B8;background:#F8FAFC}
+html.rd.dz .dz-help .dz-chip svg{width:18px;height:18px}
+html.rd.dz .dz-help img{width:120px;height:auto;flex:0 0 auto}
+
+/* ───── I. ホーム：数字のカード（大きな数字・右下に絵） ───── */
+html.rd.dz #well .v110b-kpi{gap:16px!important;margin:18px 0 6px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html.rd.dz #well .v110b-kpi .v110b-k{position:relative;background:#fff!important;border:1px solid var(--dz2-line)!important;border-radius:var(--dz2-r)!important;box-shadow:var(--dz2-sh)!important;padding:20px 22px 22px!important;min-height:132px;overflow:hidden}
+html.rd.dz #well .v110b-kpi .v110b-k .v110b-kl{font-size:15px!important;font-weight:800!important;color:var(--dz2-ink)!important}
+html.rd.dz #well .v110b-kpi .v110b-k .v110b-kv{font-size:34px!important;font-weight:900!important;color:var(--dz2-ink)!important;line-height:1.2!important;margin-top:10px!important;position:relative;z-index:1}
+html.rd.dz #well .v110b-kpi .v110b-k .v110b-kv[data-v114t="txt"]{font-size:20px!important}
+html.rd.dz #well .v110b-kpi .v110b-k::after{content:"";position:absolute;right:14px;top:12px;width:46px;height:46px;background:center/contain no-repeat;opacity:.95;pointer-events:none}
+html.rd.dz #well .v110b-kpi .v110b-k[data-kk="open"]::after{background-image:url(img/k_open.svg)}
+html.rd.dz #well .v110b-kpi .v110b-k[data-kk="talk"]::after{background-image:url(img/k_talk.svg)}
+html.rd.dz #well .v110b-kpi .v110b-k[data-kk="amt"]::after{background-image:url(img/k_amt.svg)}
+html.rd.dz #well .v110b-kpi .v110b-k[data-kk="prob"]::after{background-image:url(img/k_prob.svg)}
+
+/* ───── J. ホーム：3つの欄（あなたの番・STANDAGE の番・最近完了）を白いカードに ───── */
+html.rd.dz #well .v110b-home{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:20px!important}
+html.rd.dz #well .v110b-home .v110b-g2{gap:18px!important}
+html.rd.dz #well .v110b-home .v110b-col{background:#fff!important;border:1px solid var(--dz2-line)!important;border-radius:var(--dz2-r)!important;box-shadow:var(--dz2-sh)!important;padding:20px!important}
+html.rd.dz #well .v110b-home .v110b-col.cust{border-top:4px solid #3B82F6!important}
+html.rd.dz #well .v110b-home .v110b-col.stg{border-top:4px solid var(--dz2-green)!important}
+html.rd.dz #well .v110b-home .v110b-col.done{border-top:4px solid #94A3B8!important}
+html.rd.dz #well .v110b-home :is(.v110b-line,.v110b-go){border-radius:14px!important}
+
+/* ───── K. 物流会社・管理者の「今日の1手」（.z6-one）も、大きな「次にやること」の形に ───── */
+html.rd.dz #well .z6-one{border-radius:22px!important;border:2px solid var(--dz2-peach-line)!important;background:linear-gradient(180deg,#FFF7EE 0%,#FFF1E2 100%)!important;box-shadow:var(--dz2-sh)!important;padding:24px 28px!important;position:relative}
+html.rd.dz #well .z6-one :is(h2,h3,b,strong):first-of-type{font-size:22px!important}
+html.rd.dz #well .z6-one .btn:not(.g){min-height:52px!important;font-size:17px!important;padding:0 26px!important}
+
+/* ───── L. 一覧の行・表（行どうしの間を広げ、見出しを読みやすく） ───── */
+html.rd.dz #well table th{background:#F6F8FB!important;color:var(--dz2-sub)!important;font-weight:800!important}
+html.rd.dz #well table :is(th,td){padding-top:12px!important;padding-bottom:12px!important}
+html.rd.dz #well .k-tabs{gap:8px!important}
+
+/* ───── M. 右下の「AIに質問」：白い縁取りの丸いボタン ───── */
+html.rd.dz #askfab#askfab:not([hidden]){box-shadow:0 10px 24px rgba(29,78,216,.28),0 0 0 4px #fff!important}
+
+/* ───── N. ほかの画面の「今日の1手」の帯（.v118jb）：大きな「次にやること」の帯に ───── */
+html.rd.dz #rdjny .v118jb,html.rd.dz .v118jb{background:linear-gradient(180deg,#FFF7EE 0%,#FFF1E2 100%)!important;border:2px solid var(--dz2-peach-line)!important;border-radius:20px!important;box-shadow:var(--dz2-sh)!important;padding:18px 22px 18px 104px!important;margin:14px 0 4px!important;position:relative;min-height:92px;box-sizing:border-box;display:flex;align-items:center}
+html.rd.dz .v118jb::before{content:"";position:absolute;left:18px;bottom:6px;width:74px;height:86px;background:url(img/robot.svg) center bottom/contain no-repeat}
+html.rd.dz .v118jb .v118jb-r{gap:10px 12px!important;flex-wrap:wrap;align-items:center!important;width:100%}
+html.rd.dz .v118jb .v118jb-l{font-size:15px!important;font-weight:900!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:var(--dz2-red)!important;border-radius:999px!important;padding:5px 14px!important;border:0!important}
+html.rd.dz .v118jb .v118jb-go{min-height:52px!important;padding:0 24px!important;border-radius:14px!important;font-size:18px!important;font-weight:900!important;background:linear-gradient(180deg,#FF8A1F 0%,#F26A00 100%)!important;color:#fff!important;border:0!important;box-shadow:0 8px 18px rgba(242,106,0,.26)!important}
+html.rd.dz .v118jb .v118jb-go .v118jb-gt{font-size:18px!important}
+html.rd.dz .v118jb .v118jb-ml{font-size:13px!important;font-weight:800!important;color:#9A4A06!important}
+html.rd.dz .v118jb .v118jb-c{min-height:40px!important;border-radius:999px!important;background:#fff!important;border:1px solid #F1C9A0!important;color:var(--dz2-ink)!important;font-weight:700!important;padding:0 14px!important}
+
+/* ───── O. あいさつの見出し（物流会社のホーム「こんばんは！」など）と、今日の1手（.z6-one）＝ロボットが指さす帯 ───── */
+html.rd.dz #well .rd-hero h1{font-size:30px!important;font-weight:900!important}
+html.rd.dz #well .z6-one{padding:22px 26px 22px 130px!important;min-height:112px;display:flex!important;align-items:center!important;gap:18px!important}
+html.rd.dz #well .z6-one::before{content:""!important;position:absolute!important;left:22px;bottom:4px;width:92px;height:106px;background:url(img/robot.svg) center bottom/contain no-repeat!important;display:block!important}
+html.rd.dz #well .z6-one .z6-one-l{background:#fff!important;border:1px solid #F3D3B0!important;border-radius:16px!important;padding:14px 18px!important;font-size:19px!important;font-weight:900!important;color:var(--dz2-ink)!important;flex:1 1 auto}
+html.rd.dz #well .z6-one .z6-one-l > span:first-child{font-size:20px!important;font-weight:900!important}
+html.rd.dz #well .z6-one .z6-one-s{font-size:15px!important;font-weight:600!important;color:var(--dz2-sub)!important}
+html.rd.dz #well .z6-one .z6-one-b{min-height:58px!important;border-radius:14px!important;font-size:18px!important;font-weight:900!important;background:linear-gradient(180deg,#FF8A1F 0%,#F26A00 100%)!important;color:#fff!important;border:0!important;box-shadow:0 8px 18px rgba(242,106,0,.26)!important;padding:0 24px!important;flex:0 0 auto}
+
+/* ───── P. 物流会社・管理者のカードとタイル（白・角丸・大きな数字） ───── */
+html.rd.dz #well .rd-card{border-radius:var(--dz2-r)!important;border:1px solid var(--dz2-line)!important;box-shadow:var(--dz2-sh)!important;background:#fff!important}
+html.rd.dz #well .rd-card.rd-warm{background:linear-gradient(180deg,#FFFBF6 0%,#fff 60%)!important;border-color:#F6D9B8!important}
+html.rd.dz #well .rd-card .rd-ch h2{font-size:20px!important;font-weight:900!important;color:var(--dz2-ink)!important}
+html.rd.dz #well .rd-tile{border-radius:16px!important;border:1px solid var(--dz2-line)!important;background:#fff!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important;transition:box-shadow .15s,transform .15s}
+html.rd.dz #well .rd-tile:hover{box-shadow:0 10px 24px rgba(16,24,40,.10)!important;transform:translateY(-2px)}
+html.rd.dz #well .rd-tile :is(b,strong,.n,.rd-tn){font-weight:900!important}
+
+/* ───── R. ログイン（案 batch13_01 の形）：大きな題・右にロボットと吹き出し・浮かぶ小さな絵・2枚の白い大きなカード・欄の上の見出し ───── */
+html.rd.dz #lgv .k-lgtop{position:relative;background:url(img/st7.svg) 47% 6%/64px no-repeat,url(img/st2.svg) 66% 0%/50px no-repeat,url(img/dock.svg) 99% 98%/54px no-repeat!important;border:0!important;box-shadow:none!important;padding:18px 0 22px!important;min-height:250px}
+html.rd.dz #lgv .k-lgtop .k-lgport,html.rd.dz #lgv .k-lgtop .k-lgbot{display:none!important}
+html.rd.dz #lgv .k-lgtop .k-lgcatch{max-width:760px}
+html.rd.dz #lgv .k-lgtop .k-lgcatch h1{font-size:44px!important;line-height:1.25!important;font-weight:900!important;color:var(--dz2-ink)!important;letter-spacing:.01em;margin:10px 0 12px!important}
+html.rd.dz #lgv .k-lgtop .k-lgcatch p{font-size:18px!important;line-height:1.7!important;color:#4B5A70!important}
+html.rd.dz #lgv .k-lgtop .k-chips .k-chip{background:#fff!important;border:1px solid var(--dz2-line)!important;border-radius:999px!important;font-weight:700!important}
+html.rd.dz #lgv .k-lgtop::before{content:"";position:absolute;right:8px;top:70px;width:132px;height:166px;background:url(img/robot.svg) center bottom/contain no-repeat}
+html.rd.dz.v114h-ja #lgv .k-lgtop::after{content:"AI商社マンへようこそ！\A あなたの貿易をカンタンにします。"}
+html.rd.dz #lgv .k-lgtop::after{content:"Welcome to AI Trade Partner!\A We make your exports easy.";white-space:pre;position:absolute;right:150px;top:96px;background:#fff;border:1px solid var(--dz2-line);border-radius:16px;padding:12px 18px;font-size:15px;line-height:1.7;color:var(--dz2-ink);box-shadow:var(--dz2-sh)}
+@media (max-width:1100px){html.rd.dz #lgv .k-lgtop::after{display:none}}
+@media (max-width:760px){html.rd.dz #lgv .k-lgtop::before{width:84px;height:106px;top:0;right:0}html.rd.dz #lgv .k-lgtop .k-lgcatch h1{font-size:30px!important;padding-right:84px}html.rd.dz #lgv .k-lgtop{background-image:none!important}}
+html.rd.dz #lgv .lgc{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 0 0!important}
+html.rd.dz #lgv .lgc .lgtabs{max-width:560px;margin:14px auto 18px!important;background:#EEF2F7!important;border-radius:999px!important;padding:5px!important;border:0!important}
+html.rd.dz #lgv .lgc .lgtabs .btn{border-radius:999px!important;min-height:46px!important}
+html.rd.dz #lgv .k-lg2.two{gap:26px!important}
+html.rd.dz #lgv .k-lgp{background:#fff!important;border:1px solid var(--dz2-line)!important;border-radius:26px!important;box-shadow:0 2px 4px rgba(16,24,40,.03),0 18px 40px rgba(16,24,40,.08)!important;padding:30px 34px 30px!important}
+html.rd.dz #lgv .k-lgp .k-lgph{align-items:center!important;gap:14px!important;margin-bottom:10px!important}
+html.rd.dz #lgv .k-lgp .k-lgph > svg{width:56px!important;height:56px!important;padding:13px!important}
+html.rd.dz #lgv .k-lgp .k-lgph b{font-size:24px!important;font-weight:900!important;color:var(--dz2-ink)!important;display:flex!important;flex-direction:column!important;line-height:1.3!important}
+html.rd.dz #lgv .k-lgp .k-lgph b small{font-size:15px!important;font-weight:600!important;color:var(--dz2-sub)!important;margin:2px 0 0!important}
+html.rd.dz #lgv .dz-lbl{display:block;font-size:15px;font-weight:800;color:var(--dz2-ink);margin:16px 0 8px}
+html.rd.dz #lgv .lgin{height:56px!important;border-radius:14px!important;font-size:17px!important;border:1px solid #CBD5E1!important;background-color:#fff!important}
+html.rd.dz #lgv :is(#v65a-go,#lg-go){min-height:60px!important;border-radius:16px!important;font-size:19px!important;font-weight:900!important;margin-top:14px!important}
+html.rd.dz:not(.dz) .dz-lbl{display:none}
+
+/* ───── S. スマホの画面（#v110mob：承認・返信・AIに聞く・タスク）：案 batch04 の形。
+         上にロゴの白いヘッダー・大きな太字の見出し・白い大きなカード・いちばん上の1件は薄いオレンジの「まずこれ」の形、下のタブは白でオレンジ ───── */
+html.rd.dz #v110mob{background:linear-gradient(180deg,#F8FAFE 0%,#F1F5FB 100%)!important}
+html.rd.dz #v110mob header.v110p-hd{position:relative!important;flex-wrap:wrap;padding:54px 10px 10px 14px!important;background:#fff!important;border-bottom:1px solid var(--dz2-line)!important;box-shadow:0 4px 14px rgba(16,24,40,.05)!important}
+html.rd.dz #v110mob header.v110p-hd::before{content:"";position:absolute;left:14px;top:5px;width:210px;height:42px;background:url(../rd/img/logo.png) left center/contain no-repeat}
+html.rd.dz #v110mob header.v110p-hd::after{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--dz2-line)}
+html.rd.dz #v110mob header.v110p-hd .v110p-ic{border-radius:14px!important;background:#F4F7FB!important;border:1px solid var(--dz2-line)!important}
+html.rd.dz #v110mob .v110p-h{display:flex!important;align-items:center;gap:10px;font-size:26px!important;font-weight:900!important;color:var(--dz2-ink)!important;margin:4px 2px 14px!important;line-height:1.3!important}
+html.rd.dz #v110mob .v110p-h::before{content:"";flex:none;width:36px;height:36px;border-radius:12px;background:#FFF1E2 url(img/clock.svg) center/22px no-repeat}
+html.rd.dz #v110mob .v110p-card{border-radius:20px!important;border-top:1px solid var(--dz2-line)!important;border-right:1px solid var(--dz2-line)!important;border-bottom:1px solid var(--dz2-line)!important;padding:18px 18px 16px!important;margin-bottom:14px!important;box-shadow:0 2px 4px rgba(16,24,40,.03),0 10px 24px rgba(16,24,40,.06)!important}
+html.rd.dz #v110mob .v110p-card .v110p-ct{font-size:17px!important;font-weight:800!important;line-height:1.5!important;color:var(--dz2-ink)!important}
+html.rd.dz #v110mob .v110p-card .v110p-tag{border-radius:999px!important;padding:2px 12px!important;font-weight:800!important}
+html.rd.dz #v110mob #v110p-main > button.v110p-card:first-of-type{background:linear-gradient(180deg,#FFF9F1 0%,#FFF0DF 100%)!important;border-color:var(--dz2-peach-line)!important;border-left-color:var(--dz2-or)!important}
+html.rd.dz #v110mob #v110p-main > button.v110p-card:first-of-type::after{content:"Open →";display:block;margin-top:14px;height:50px;line-height:50px;border-radius:14px;text-align:center;background:linear-gradient(180deg,#FB8A1E 0%,#F06B00 100%);color:#fff;font-weight:900;font-size:17px;box-shadow:0 8px 18px rgba(245,114,0,.25)}
+html.rd.dz.v114h-ja #v110mob #v110p-main > button.v110p-card:first-of-type::after{content:"開いて確認する →"}
+html.rd.dz #v110mob nav.v110p-tabs{background:#fff!important;border-top:1px solid var(--dz2-line)!important;box-shadow:0 -6px 18px rgba(16,24,40,.06)!important}
+html.rd.dz #v110mob nav.v110p-tabs > button{color:var(--dz2-sub)!important;font-weight:700!important}
+html.rd.dz #v110mob nav.v110p-tabs > button[aria-selected="true"]{color:var(--dz2-or)!important;font-weight:900!important}
+html.rd.dz #v110mob nav.v110p-tabs > button[aria-selected="true"]::before{background:var(--dz2-or)!important;border-radius:0 0 4px 4px}
+html.rd.dz #v110mob nav.v110p-tabs > button[aria-selected="true"] .v110p-ti{background:#FFF1E2;border-radius:12px}
+/* 見出しの絵をタブごとに（承認＝書類とペン・返信＝吹き出し・AIに聞く＝ロボット・タスク＝時計） */
+html.rd.dz #v110mob:has(.v110p-tabs [data-v110="tab:appr"][aria-selected="true"]) .v110p-h::before{background-image:url(img/st6.svg);background-size:26px}
+html.rd.dz #v110mob:has(.v110p-tabs [data-v110="tab:reply"][aria-selected="true"]) .v110p-h::before{background-image:url(img/k_talk.svg);background-size:26px;background-color:var(--dz2-blue-soft)}
+html.rd.dz #v110mob:has(.v110p-tabs [data-v110="tab:ai"][aria-selected="true"]) .v110p-h::before{background-image:url(img/robot.svg);background-size:30px;background-color:var(--dz2-blue-soft)}
+
+/* ───── T. タブレット（600〜959px）：上の帯（検索・ベル・会社）を、白い1本のヘッダーとして本文のいちばん上に（デモの帯より上）。会社名は折らない ───── */
+@media (min-width:600px) and (max-width:959.98px){
+  html.rd.dz body:not(.locked) .app > .main{display:flex!important;flex-direction:column!important;min-width:0}
+  html.rd.dz body:not(.locked) .app > .main > *{min-width:0}
+  html.rd.dz body:not(.locked) .app > .main > .bar{order:-1;position:sticky!important;top:0!important;z-index:40!important;margin:12px 0 8px!important;padding:8px 12px!important;background:#fff!important;border:1px solid var(--dz2-line)!important;border-radius:16px!important;box-shadow:var(--dz2-sh)!important;flex-wrap:nowrap!important}
+  html.rd.dz body:not(.locked) .app > .main > .bar #uxsearch{flex:1 1 160px!important;min-width:0!important;height:44px!important;border-radius:12px!important;background:#F6F8FB!important;border:1px solid #D9E1EC!important}
+  html.rd.dz body:not(.locked) .app > .main > .bar :is(.k-co,.k-co *){white-space:nowrap!important}
+  html.rd.dz body:not(.locked) .app > .main > .bar .k-co{flex:0 1 auto!important;max-width:220px;overflow:hidden;height:44px!important;border-radius:12px!important}
+}
+
+/* ───── U. 「次にやること」「わからないことは」の2枚は .stage（横並びの箱）の中の #well の前に置く：それぞれ1行を占め、#well と右の欄は次の行に ───── */
+html.rd.dz .stage:has(> #dznext){flex-wrap:wrap!important;align-content:flex-start}
+html.rd.dz .stage > :is(#dznext,#dzhelp){flex:1 0 100%!important;width:100%!important;max-width:100%!important;box-sizing:border-box;align-self:auto!important}
