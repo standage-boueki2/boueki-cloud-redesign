@@ -133,12 +133,13 @@
    上の白いバーが固定（position:fixed）なので、21.89 の「バーの下の帯」に入らず、画面に固定で浮いていた。
    → 本文の一番上（デモの帯の上）に置き、ページと一緒に動かす。本文はその分（40px）下げる。札の文字とリンクはそのまま ───── */
 @media (min-width:960px){
-  html.rd.dz.dz3.rd-nav body:not(.locked) > #rdbadge:not(.k-instrip){
+  html.rd.dz.dz3 body:not(.locked) > #rdbadge:not(.k-instrip){
     position:absolute!important;top:76px!important;bottom:auto!important;right:auto!important;
     left:calc(var(--dz3-w) + 32px + max(0px, (100vw - var(--dz3-w) - 64px - var(--dz2-max)) / 2))!important;
     z-index:5!important;margin:0!important;max-width:calc(100vw - var(--dz3-w) - 64px)!important;box-sizing:border-box;
     padding:4px 12px!important;font-size:12px!important;line-height:1.5!important;border-radius:999px!important;opacity:.92!important;white-space:normal!important;transition:left .18s ease}
-  html.rd.dz.dz3.rd-nav body:not(.locked):has(> #rdbadge:not(.k-instrip)) .app > .main{padding-top:40px!important}
+  html.rd.dz.dz3 body:not(.locked):has(> #rdbadge:not(.k-instrip)) .app > .main{padding-top:40px!important}
+  /* 管理者（左のメニューがもとの形・.rd-nav なし）も同じ置き場所に（12/20 管理者で、左下の札が本文のカードにかかっていた） */
 }
 
 /* ───── E. AI の処理中の表示（#aiThink）：右下の「AIに質問」・7段の近くを覆っていた（他AI の新しい指摘）
@@ -191,7 +192,12 @@ html.rd.dz.dz3.v118j-band #well > .z6-one[data-z6="one"]{visibility:hidden!impor
 }
 
 /* ───── H. 12px 未満の文字（Claude の比較 #3）：管理者の左下（ログアウト・残り日数 11px） ───── */
-html.rd.dz.dz3:not(.rd-nav) body:not(.locked) .app > aside.side #sft :is(span,small,b,button,a){font-size:12px!important}
+/* 管理者の左下（コンソール名・著作権・版）は #sft の地の文が 11px、版の行（.v104ver-side）も 11px だった（12/20 管理者で測った） */
+html.rd.dz.dz3:not(.rd-nav) body:not(.locked) .app > aside.side #sft,
+html.rd.dz.dz3:not(.rd-nav) body:not(.locked) .app > aside.side #sft :is(span,small,b,button,a,div,p){font-size:12px!important}
+
+/* ───── J. 「刷新版 今の版を開く」の札のリンク：押す所が高さ 18px だった → 24px に（文字の大きさ・見た目の位置は同じ） ───── */
+html.rd.dz.dz3 #rdbadge a{display:inline-flex!important;align-items:center;min-height:24px;padding:0 2px;vertical-align:middle}
 
 /* ───── I. スマホのロゴのヘッダー（dz2 の S）：ロゴの行が 52px あり、1画面目のカードが1枚減っていた（Claude の比較 #7）
    → ロゴを小さく（高さ 42→28px）、行を 52→38px に。見出しの下の余白も少し詰める。並び・ボタンはそのまま ───── */

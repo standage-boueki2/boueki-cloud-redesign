@@ -55,3 +55,7 @@ html.v123f #v1811ov .v1811o .top > .k { font-size: 12.5px !important; width: 24p
 html.v123f #well .v105ftag { font-size: 12px !important; }
 html.v123f #well .v105fbls, html.v123f #well .v105fbls :is(abbr, span, b) { font-size: 12.5px !important; }
 html.v123f #well .v106fnoown { font-size: 12px !important; }
+
+/* 管理者コンソールの札（.p）：土台の .p は折り返さない（nowrap）ため、メンバー管理の「メール未登録：メンバー管理の方 0 名・代表の方 6 名（…）」の長い札が、
+   幅 1100px 以下で画面の右へはみ出し、ページ全体が横にすべっていた（12/20 管理者で測った・1024px で 168px）。短い札は今までどおり1行 */
+html.v123f :is(#v16adm, #admmem) span.p { white-space: normal; max-width: 100%; box-sizing: border-box; }
