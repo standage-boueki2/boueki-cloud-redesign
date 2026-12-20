@@ -1,0 +1,51 @@
+/* 22.22 fix（第31回 UAT の直し）の見た目。切り替えは <html> の v122f（V122FIX.sw = false で外れる）と、要素の印 data-v122hide・data-v122*。色は rd の変数だけ */
+
+/* この層が伏せた所（場所ごと出さない） */
+html.v122f [data-v122hide] { display: none !important; }
+
+/* H1 ホーム：同じカードの件数を1つに（「（タスクの画面 10件）」を出さない。読み上げは「あなたの番 n件」のボタンが持つ） */
+html.v122f #well .v110b-top > .v120n-turn { display: none !important; }
+/* H1 ホーム：「期限 期限 1/2」の重なり（22.14 home の ::before「期限 」と 22.21 zy の言い直し「期限 」の2つ）→ ::before の1つだけ */
+html.v122f.v114h-home.v114h-ja #well > .v110b-home .v110b-line .v110b-dw [data-v121yn="hm-dw"] { display: none !important; }
+/* H1 ホーム：数の札の「この商品」（22.14 home の ::after・札の右下）が「この会社（見本） 9」（22.20 num の下の1行）と重なる → 右上へ */
+html.v122f.v114h-home #well .v110b-kpi > .v110b-k[data-v114sc]:has(> .v120n-co)::after { top: 14px; bottom: auto; }
+@media (max-width: 1100px) {
+  html.v122f.v114h-home #well .v110b-kpi > .v110b-k[data-v114sc]:has(> .v120n-co)::after { top: 9px; }
+}
+
+/* 左のメニュー：ログアウトをいつも見える所に（「すべての機能」を開いてメニューが長い時も、メニューの下に止めて出す）。
+   スクロールするのは #rdside（flex・overflow auto）。ログアウトの入れ物 .rd-sftw はその子 */
+html.v122f aside.side #rdside > .rd-sftw {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--rd-card, #fff);
+  box-shadow: 0 -8px 12px -10px rgba(20, 34, 58, .25);
+}
+/* 左のメニュー（すべての機能）：同じ STEP の番号を続けて出さない（「07」が4つ並んでいた）→ まとまりの最初の1つだけ */
+html.v122f.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ops:doc"] ~ .rd-ni[data-rdk="ops:ship"]::before,
+html.v122f.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ops:doc"] ~ .rd-ni[data-rdk="ops:ord"]::before,
+html.v122f.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ops:doc"] ~ .rd-ni[data-rdk="ops:file"]::before,
+html.v122f.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="ops:doc"] ~ .rd-ni[data-rdk="ship"]::before,
+html.v122f.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="item"] ~ .rd-ni[data-rdk="up"]::before,
+html.v122f.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="dash:prod"] ~ .rd-ni[data-rdk="item"]::before,
+html.v122f.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="db"] ~ .rd-ni[data-rdk="deal"]::before,
+html.v122f.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="db"] ~ .rd-ni[data-rdk="msg"]::before,
+html.v122f.rd.v113ns #rdside .rd-allb .rd-ni[data-rdk="deal"] ~ .rd-ni[data-rdk="msg"]::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 商品の札：「HSコード ? 9401.69」の ? の丸が文字に食い込む → 札の中の言葉は ? を出さない（点線と押すと説明はそのまま） */
+html.v122f.rd #well .k-chip .k-term::after,
+html.v122f.rd #well .k-chip abbr[data-kterm]::after { content: none !important; display: none !important; }
+
+/* 分析：全部 0 の時の「累計受注金額 ¥0」の1行 */
+html.v122f #well .v120ana-empty .v122-cum { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; font-size: 16px; color: var(--rd-ink2, #46546b); }
+html.v122f #well .v120ana-empty .v122-cum b { font-size: 22px; color: var(--rd-ink, #14223A); font-feature-settings: "tnum"; }
+
+/* 書類：仮の出港日で数えると期限が過ぎている行（今すぐ） */
+html.v122f #well #v85doc span[data-v122now] { color: var(--rd-or, #F26C0B); font-weight: 800; }
+
+/* 推奨外の札（商品の画面の進出希望国の表） */
+html.v122f #well .v122-out { margin-left: 6px; }

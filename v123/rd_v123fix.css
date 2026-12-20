@@ -1,0 +1,57 @@
+/* 22.23 fix（2版比較 UAT の直し）の見た目。切り替えは <html> の v123f（V123FIX.sw = false で外れる）と v123q（AI の契約の上限の間）。色は rd の変数だけ */
+
+/* L2 デモの帯：22.22 L1 が隠した右の「次のログインは、いつも同じ初期状態から始まります」（左の「選んだ商品は次も開きます」と食い違う）が、
+   22.07 zu の html.z7u.zs [data-zsf][data-zsf][data-zsf]{display:revert!important}（強さ 0,5,1）に負けて出ていた → 22.22 の隠しの印を同じ強さより上で効かせる */
+html.v123f [data-v122hide][data-v122hide][data-v122hide][data-zsf][data-zsf] { display: none !important; }
+
+/* 期限切れの1行：「10件（この会社）があります。」の「（」に、範囲の札の小さな図（22.16 num の 3つの箱・::before）が重なって「10件▮▮」に見える
+   → この1行は文の形（22.14 home の「（」「）があります。」）なので、図は出さない（範囲は文字の「この会社」で分かる） */
+html.v123f.v114h-home.v114h-ja #well > .v113d-late .v113d-sc::before {
+  background: none !important; width: auto !important; height: auto !important; margin-right: 0 !important; border-radius: 0 !important; display: inline !important;
+}
+
+/* R1 返信カード：定型の文の札。理由（1文）を1行で読み、ボタンは文の下の行に（文の途中にボタンを座らせない） */
+html.v123f .v106b-tpl .v106b-why { flex: 1 1 100%; }
+html.v123f .v106b-tpl .v106b-re { margin-left: 0; }
+
+/* STEP 07「書類・出荷・入金」：この画面の段の印（22.19 jny の下線）が、名前が2行に折れた時に2行目の字にかかる → 下線をやめ、名前の下に線を1本 */
+html.v123f.v114h-jny #rdjny .k-jny-st.v119-scr .k-jny-nm {
+  text-decoration: none !important;
+  border-bottom: 3px solid var(--v114c, currentColor);
+  padding-bottom: 2px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 用語集のリンク（見出しを低くした所の「📖 用語集で見る」）：行の高さが 1 で、下線が字の下の画にかかり取消線のように見える → 下線を字から離す */
+html.v123f.rd p.k-termhint .k-link {
+  text-underline-offset: .28em;
+  text-decoration-thickness: 1px;
+  line-height: 1.6;
+}
+/* 札の形（枠と薄い背景・22.03 zs）の時は、札そのものが押せる印なので下線は出さない（枠の下の線と重なって2本に見えた） */
+html.v123f.zs p.k-termhint.k-hint2[data-zsth] .k-link { text-decoration: none; }
+
+/* A2 AI の契約の上限の間：残りの % の行（STANDAGE の AI の今日の残り・取り分・先に上限に届きそうな方・共有の上限の残り）は出さない
+   （上限は AI の会社側の契約。STANDAGE の残りとは別なので、並べると「使えないのに残り 99%」に見える）。代わりに1行（rd_v123fix.js） */
+html.v123f.v123q :is(.v96ai-ms, .v97ai-first, #v82shpCap),
+html.v123f.v123q .v107ai-rem > b:not([data-v123add]) { display: none !important; }
+html.v123f [data-v123add="a2"], html.v123f [data-v123add="a2c"] { display: none; }
+html.v123f.v123q [data-v123add="a2"] { display: inline; color: var(--rd-or, #B54708); font-weight: 800; }
+html.v123f.v123q [data-v123add="a2c"] { display: block; color: var(--rd-or, #B54708); font-weight: 700; }
+
+/* P2 商品一覧：件数の横の「＋ 下に ほかの会社・見本 n件」 */
+html.v123f #well .v123-pn { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--rd-ink2, #46546b); white-space: nowrap; }
+
+/* 商談：選ぶ欄（□）と ☆ の押す所を広げる（20px・24px → 24px・32px） */
+html.v123f #well .v33selc > input[type="checkbox"] { width: 24px; height: 24px; }
+html.v123f #well button.b30star { min-width: 32px; min-height: 32px; }
+
+/* 商品の登録：3つの入口の番号の丸（11px・20px の丸）→ 12.5px・24px の丸 */
+html.v123f #v1811ov .v1811o .top > .k { font-size: 12.5px !important; width: 24px !important; height: 24px !important; }
+
+/* 物流会社 案件・出荷：他社の見積の札（9.75px）・説明（11.25px）・「貴社の見積なし」（10.9px）→ 12px 以上 */
+html.v123f #well .v105ftag { font-size: 12px !important; }
+html.v123f #well .v105fbls, html.v123f #well .v105fbls :is(abbr, span, b) { font-size: 12.5px !important; }
+html.v123f #well .v106fnoown { font-size: 12px !important; }
