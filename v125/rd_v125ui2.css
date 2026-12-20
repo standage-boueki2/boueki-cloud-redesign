@@ -1,0 +1,13 @@
+/* 22.25 ui2（両版に共通・2つのレポートの C51）。切り替えは <html> の v125u2-nm・v125u2-cp（V125UI2.sw=false・opt で外れる＝22.24 と同じ）。
+
+   C51-1 やりとりの一覧の相手名：22.18 zw の「ms-draft」（AI の下書きの作り方の文「…の返信メール文案を作成しました。***」を一覧で出さない）の
+         選び方 `div.th-rowlist span` が、相手名（.th-t）と状態の札を入れた外側の span ごと隠していた（酒類の 3〜5件目＝AI の下書きの行。①も同じ）。
+         → 相手名を入れた span は出し、中の下書きの文（.th-s）だけを出さない（22.18 が隠したかった所だけ）。 */
+html.v118zw.v125u2-nm div.th-rowlist button.th-row > span[data-v118zh="ms-draft"][data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh][data-v118zh]:has(> .th-t) { display: revert !important; }
+html.v118zw.v125u2-nm div.th-rowlist button.th-row > span[data-v118zh="ms-draft"]:has(> .th-t) > .th-s { display: none !important; }
+
+/* C51-2 入力欄（22.19 fx19 の .composer.fx19c・sticky・高さ約 300px）が、やりとりの一覧の下の行を覆う（①も同じ）。
+   → 画面の下に止めるのは、入力欄を使っている間（中を押した・中でキーを押した＝.v125u2-on・書きかけがある）だけ。使っていない時は本文の流れの中（覆わない）。
+     画面を開いた時にアプリが入力欄へ自動でカーソルを置くだけでは「使っている」にしない（それで一覧を覆っていた）。
+     中の部品・ボタン・文字は今までどおり（置き方だけ）。スマホのキーボードの時の決まり（body.kbopen）はそのまま。 */
+html.v125u2-cp #well .c > .composer.fx19c:not(.v125u2-on):not(:has(textarea:not(:placeholder-shown))) { position: relative !important; bottom: auto !important; }

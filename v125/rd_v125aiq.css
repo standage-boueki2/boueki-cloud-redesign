@@ -1,0 +1,5 @@
+/* 22.25 aiq（両版）：C23 定型の文のカード。［承認して送る］は押せない形（薄く・指の形にしない・大きさは変えない）。
+   書き換えた見出し「ひな形（…）：直してから送る」は 16px（スマホ 17px）で読めるように（もとの .v72lbl は 12px）。 */
+#v72ok[data-v125aiq="tpl"][disabled] { opacity: .5; cursor: not-allowed; }
+#v72rp:has(#v72ok[data-v125aiq="tpl"]) p.v72lbl { font-size: 16px !important; font-weight: 700; }
+@media (max-width: 599px) { #v72rp:has(#v72ok[data-v125aiq="tpl"]) p.v72lbl { font-size: 17px !important; } }

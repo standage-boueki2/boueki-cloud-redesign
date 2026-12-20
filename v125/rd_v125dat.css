@@ -1,0 +1,5 @@
+/* 22.25 dat：C14 総評の最後の推奨の文（22.07）は、22.09 の箱に同じ推奨の行がある時だけ出さない（rd_v125dat.js が印を付ける） */
+#well .v107c-sn.v125d-hide { display: none !important; }
+/* 追加（12/21）C06②：ホームの「この商品の案件」の上の事実の1行（16px・スマホ 17px） */
+#well section.k-clcard > p.v125d-cn { font-size: 16px; line-height: 1.6; margin: 4px 0 8px; }
+@media (max-width: 600px) { #well section.k-clcard > p.v125d-cn { font-size: 17px; } }

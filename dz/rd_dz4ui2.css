@@ -1,0 +1,121 @@
+/* 22.25 dz4 ui2：刷新版（別URL・html.dz）だけ。2つのレポート（他AI の 2版比較・Duet の 2画面 UAT）の刷新版の画面・導線の直し C50・C52〜C58。
+   dz3 の後ろに読む。すべて html.rd.dz の下で、直しごとの印（rd_dz4ui2.js が付ける・DZ4UI2.opt で外れる）がある時だけ効く。
+   決まり：ボタン・欄・リンクは消さない（同じ行き先が同じ画面に見えている時の片方だけ外す＝C53）。文字は増やさない。数字は作らない。 */
+
+/* ───── C57 「刷新版 今の版を開く」の札（#rdbadge・rd.js）：お客様（荷主・物流会社）の画面とログインの画面では出さない。
+   社内の確かめの行き先は残す：管理者の画面では今までどおり出す／URL に ?rdbadge=1 を付けると、お客様の画面でも出る（DZ4UI2 が印を付けない）。
+   本文の上の 40px の空き（dz3 の D が札の分だけ下げていた）も、札を出さない時は戻す。 ───── */
+html.rd.dz.dz4u2-b body.locked #rdbadge,
+html.rd.dz.dz4u2-b body:has(#lgv) #rdbadge,
+html.rd.dz.dz4u2-b.rd-nav #rdbadge { display: none !important; }
+@media (min-width:960px){
+  html.rd.dz.dz3.dz4u2-b.rd-nav body:not(.locked):has(> #rdbadge:not(.k-instrip)) .app > .main { padding-top: 0 !important; }
+}
+
+/* ───── C58 ログインの画面：PC（幅 960px 以上・高さ 1100px 未満）では、ログインのカードを右の列に（題・3ステップ・困ったときは左の列）。
+   縦に積むと、1440×900 でもボタン（トライアルを開始する）が 980px＝最初の画面の外だった（①は 756px）。中身・順番・ボタンは同じ ───── */
+@media (min-width:960px) and (max-height:1099.98px){
+  html.rd.dz.dz4u2-l #lgv.k-lgv {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(400px, 540px) !important; column-gap: 40px !important;
+    align-items: start !important; align-content: start !important; grid-auto-flow: row dense;
+  }
+  html.rd.dz.dz4u2-l #lgv.k-lgv > .k-lgtop { grid-column: 1 !important; grid-row: 1 !important; min-height: 0 !important; height: auto !important; max-height: none !important; overflow: visible !important; padding: 8px 0 12px !important; margin: 0 !important; width: auto !important; max-width: none !important; }
+  html.rd.dz.dz4u2-l #lgv.k-lgv > .k-lgsteps { grid-column: 1 !important; grid-row: 2 !important; margin: 0 !important; width: 100% !important; max-width: none !important; box-sizing: border-box !important; align-self: start !important; position: relative !important; top: auto !important; transform: none !important; }
+  html.rd.dz.dz4u2-l #lgv.k-lgv > .lgc { grid-column: 2 !important; grid-row: 1 / span 4 !important; margin: 0 !important; padding-top: 14px !important; width: auto !important; max-width: none !important; }
+  html.rd.dz.dz4u2-l #lgv.k-lgv > .k-lghelp { grid-column: 1 !important; grid-row: 3 !important; margin: 12px 0 0 !important; width: auto !important; max-width: none !important; }
+  html.rd.dz.dz4u2-l #lgv.k-lgv > :not(.k-lgtop):not(.k-lgsteps):not(.lgc):not(.k-lghelp) { grid-column: 1 / -1 !important; }
+  /* 左の列：題は2行のまま。ロボットは右上に小さく。吹き出し（あいさつの飾り）は、dz2 の幅 1100px 以下の時と同じく出さない（列が細く題に重なるため） */
+  html.rd.dz.dz4u2-l #lgv .k-lgtop { background-position: 60% 2%, 78% 0%, 100% 100% !important; background-size: 48px, 40px, 44px !important; }
+  html.rd.dz.dz4u2-l #lgv .k-lgtop::before { right: 0 !important; top: 0 !important; width: 92px !important; height: 116px !important; }
+  html.rd.dz.dz4u2-l #lgv .k-lgtop::after { display: none !important; }
+  html.rd.dz.dz4u2-l #lgv .k-lgtop .k-lgcatch { max-width: none !important; padding-right: 96px; }
+  html.rd.dz.dz4u2-l #lgv .k-lgtop .k-lgcatch h1 { font-size: 38px !important; margin: 8px 0 10px !important; }
+  html.rd.dz.dz4u2-l #lgv .k-lgtop .k-lgcatch p { font-size: 17px !important; line-height: 1.6 !important; }
+  /* 幅 1200px 未満は左の列が細いので、題を一回り小さく（2〜3行） */
+  @media (max-width:1199.98px){
+    html.rd.dz.dz4u2-l #lgv .k-lgtop .k-lgcatch h1 { font-size: 30px !important; }
+    html.rd.dz.dz4u2-l #lgv.k-lgv { grid-template-columns: minmax(0, 1fr) minmax(400px, 460px) !important; column-gap: 28px !important; }
+  }
+  /* 3ステップ：縦に3つ（矢印は下向き） */
+  html.rd.dz.dz4u2-l #lgv .k-lgsteps { justify-self: stretch !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 6px !important; padding: 12px 14px !important; }
+  html.rd.dz.dz4u2-l #lgv .k-lgsteps .k-lgsth { margin: 0 0 2px !important; }
+  html.rd.dz.dz4u2-l #lgv .k-lgsteps .k-lgsth br { display: none; }
+  html.rd.dz.dz4u2-l #lgv .k-lgsteps .k-step { width: auto !important; max-width: none !important; flex: 0 0 auto !important; min-height: 44px; }
+  html.rd.dz.dz4u2-l #lgv .k-lgsteps .k-arr { align-self: center; transform: rotate(90deg); height: 14px !important; }
+  /* 右の列：安心・安全の帯と切り替え・カード。カードは列いっぱい */
+  html.rd.dz.dz4u2-l #lgv .lgc .lgtabs { max-width: none !important; margin: 10px 0 14px !important; }
+  html.rd.dz.dz4u2-l #lgv .lgc .k-lg2 { width: auto !important; max-width: none !important; margin: 0 !important; }
+  html.rd.dz.dz4u2-l #lgv .k-lgp { padding: 22px 26px 22px !important; }
+  html.rd.dz.dz4u2-l #lgv .dz-lbl { margin: 10px 0 6px !important; }
+}
+
+/* ───── C52 上の帯（会社・商品の札＋7段＋今日の1手の帯）：ホーム以外の画面（案件・やりとり・商談など）では低くする。
+   7段（STEP 01〜07・名前・状態の札・いまここ）・札・ボタンはそのまま。丸の大きさ・余白だけ（84〜96px → 52〜60px）。
+   ホーム（dash:home）は大きな丸のまま（dz2 の案の形）。PC（幅 960px 以上）だけ ───── */
+@media (min-width:960px){
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny { padding: 6px 0 2px !important; margin: 8px 0 0 !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-hd { padding: 8px 16px !important; margin: 0 0 4px !important; row-gap: 6px !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-route { padding: 30px 0 0 !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-li > .k-jny-st { padding: 2px 2px 6px !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-st .k-jny-ring { width: 52px !important; height: 52px !important; min-width: 52px !important; margin: 2px auto 4px !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-st.now .k-jny-ring { width: 60px !important; height: 60px !important; min-width: 60px !important; margin: 0 auto 8px !important;
+    box-shadow: 0 0 0 5px var(--dz2-or), 0 0 0 10px rgba(245,114,0,.16), 0 6px 16px rgba(242,106,0,.24) !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-st.done .k-jny-ring::before { width: 20px !important; height: 20px !important; line-height: 20px !important; font-size: 12px !important; top: -5px !important; right: -5px !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-li > .k-jny-st::before,
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-li > .k-jny-st::after { top: var(--dz4u2-line, 46px) !important; height: 4px !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-st .k-jny-nm { font-size: 16px !important; line-height: 1.3 !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk.v114h-jny #rdjny .k-jny-st .k-jny-here { margin-top: -22px !important; }
+  /* 今日の1手の帯（dz2 の N）：同じ中身で低く */
+  html.rd.dz.dz4u2-j.dz4u2-wk #rdjny .v118jb, html.rd.dz.dz4u2-j.dz4u2-wk .v118jb { padding: 10px 16px 10px 78px !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk .v118jb::before { left: 14px !important; bottom: 4px !important; width: 52px !important; height: 60px !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk .v118jb .v118jb-go { min-height: 44px !important; font-size: 17px !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk .v118jb .v118jb-go .v118jb-gt { font-size: 17px !important; }
+  html.rd.dz.dz4u2-j.dz4u2-wk .v118jb .v118jb-c { min-height: 44px !important; }
+}
+
+/* ───── C53 ホームの「今日の1手」が2つ：dz2 の「次にやること」（#dznext）と、その下のホームの本文の「今日の1手」の札＋ボタン（.v110b-go）。
+   同じタスク・同じ行き先（「詳細を見て進める」は .v110b-go を押す）→ 本文の方の札とボタンは出さない（押す仕組みはそのまま残り、「詳細を見て進める」から動く）。
+   「次にやること」が無い時（dz2 が作れない時）は今までどおり出る（html.dz-home は dz2 が「次にやること」を置いた時だけ付く） ───── */
+html.rd.dz.dz4u2-o.dz-home #dznext ~ #well .v110b-home .v110b-col.cust > :is(.v113d-one, .v110b-go[data-v110b="go"]) { display: none !important; }
+
+/* ───── C54 ログイン直後、「次にやること」と吹き出し（約 400px）が約2秒遅れて本文の上に入り、本文が下へずれていた。
+   → ログインの直後（最大 7秒）だけ、ホームの本文の上にその分の空きを先に取っておく（「次にやること」が入ったら空きは自動で消える＝ずれない） ───── */
+@media (min-width:960px){
+  html.rd.dz.dz4u2-rsv .stage:not(:has(> #dznext)) > #well { margin-top: var(--dz4u2-rsv, 0px) !important; }
+}
+
+/* ───── C55 右下の「AI商社マンに聞く」（#askfab・dz の文字の付いたピル）が、本文の行のボタン（「ほかのサービス」「期限切れ →」「商談を進める」など）に重なる。
+   → サイドバーがある時（幅 960px 以上・荷主／物流会社）は、サイドバーの下の欄（ログアウトなど）のすぐ上に置く（本文にかからない）。中の文字・押した時の動きは同じ。
+     下の欄の上に、その分の空きを取る（メニューの項目にかぶせない）。位置（--dz4u2-fab）は rd_dz4ui2.js が下の欄の上端から測る（欄の高さが変わった時も）。
+     細いサイドバー（［≡］）の時は、ほかのメニューと同じくアイコンだけ（名前は読み上げに残る）。 ───── */
+@media (min-width:960px){
+  html.rd.dz.dz3.dz4u2-f.rd-nav body:not(.locked) #askfab#askfab:not([hidden]) {
+    left: 12px !important; right: auto !important; top: auto !important; bottom: var(--dz4u2-fab, 112px) !important;
+    width: calc(var(--dz3-w) - 24px) !important; min-width: 0 !important; max-width: none !important; height: 52px !important; min-height: 44px !important; z-index: 58 !important;
+    justify-content: center !important; border-radius: 12px !important; transform: none !important; }
+  /* 広いサイドバーの時は、幅 1200px 未満（dz では丸いボタン）でも名前を出す（サイドバーの中は場所がある） */
+  html.rd.dz.dz3.dz4u2-f.rd-nav body:not(.locked):not(.narrow) #askfab#askfab:not([hidden]) { padding: 0 14px !important; gap: 10px !important; }
+  html.rd.dz.dz3.dz4u2-f.rd-nav body:not(.locked):not(.narrow) #askfab#askfab:not([hidden]) .afl { display: inline-flex !important; max-width: none !important; opacity: 1 !important; }
+  html.rd.dz.dz3.dz4u2-f.rd-nav body:not(.locked):not(.narrow) #askfab#askfab:not([hidden]) .afl b { font-size: 16px !important; }
+  html.rd.dz.dz3.dz4u2-f.rd-nav body:not(.locked):has(#askfab:not([hidden])) .app > aside.side #rdside > .rd-sftw { padding-top: 68px !important; }
+  html.rd.dz.dz3.dz4u2-f.rd-nav body.narrow:not(.locked) #askfab#askfab:not([hidden]) { left: 10px !important; width: calc(var(--dz3-w) - 20px) !important; padding: 0 !important; gap: 0 !important; }
+  html.rd.dz.dz3.dz4u2-f.rd-nav body.narrow:not(.locked) #askfab#askfab:not([hidden]) .afl { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
+  /* 考え中（#aiThink）：dz3 の E はサイドバーの下（bottom:112px）に置く。ui1 の知らせのドック（html.v125u1-dk）が無い時だけ、このボタンの上に */
+  html.rd.dz.dz3.dz4u2-f.rd-nav:not(.v125u1-dk) body:not(.locked):not(.narrow):has(#askfab:not([hidden])) #aiThink,
+  html.rd.dz.dz3.dz4u2-f.rd-nav:not(.v125u1-dk) body:not(.locked):not(.narrow):has(#askfab:not([hidden])) #aiThink.k-mini { bottom: calc(var(--dz4u2-fab, 112px) + 62px) !important; }
+}
+
+/* ───── C50 すべての機能（サイドバーの中で下に開く）：下に止めたログアウトの欄（22.22 の sticky）の裏に、下の項目が入っていた。
+   画面の外の項目を見えるところまで動かすと、ちょうどその欄の裏に止まり、押せなかった（自動の試験では「押せない」・人には「欄に隠れる」）。
+   → サイドバーの中の動かす範囲（#rdside。ui1 の C41 が効いている時はメニューの nav）の下に、その欄の高さ分の余白を取る（scroll-padding）。
+     開いた時は「すべての機能」の見出しをサイドバーの上に寄せる（rd_dz4ui2.js）。項目・順番は同じ ───── */
+@media (min-width:960px){
+  html.rd.dz.dz3.dz4u2-a.rd-nav body:not(.locked) .app > aside.side > #rdside { scroll-padding-bottom: calc(var(--dz4u2-sfh, 112px) + 8px) !important; scroll-padding-top: 8px !important; }
+  html.rd.dz.dz3.dz4u2-a.rd-nav body:not(.locked) .app > aside.side > #rdside > nav { scroll-padding-bottom: 8px !important; scroll-padding-top: 8px !important; }
+}
+
+/* ───── C55 の続き：知らせ（#tst）と「仕上げています」の札（#v112spdTail）：画面の真ん中に置く作りのため、長い文の時はサイドバー（メニュー）にかかっていた。
+   重なりを避ける共通の仕組みは ui1 の知らせのドック（C45・html.v125u1-dk）。ドックを使わない時（ui1 の opt で外した時）だけ、刷新版の PC では本文の真ん中に置き、幅は本文の中まで ───── */
+@media (min-width:960px){
+  html.rd.dz.dz3.dz4u2-t.rd-nav:not(.v125u1-dk) body:not(.locked) :is(#tst, #v112spdTail) { left: calc(var(--dz3-w) + (100vw - var(--dz3-w)) / 2) !important; max-width: calc(100vw - var(--dz3-w) - 48px) !important; }
+}
