@@ -1,0 +1,8 @@
+/* 22.24 fwd F1（土台 22.23.1）：公開中の 22.23 A2 の1行（AI の契約の上限の間・[data-v123add="a2"]・[data-v123add="a2c"]）の字を 16px 以上に（スマホ幅 17px）。
+   22.22 の aiBox の見た目（行の並べ替え・% の意味の1行・棒を薄く）は外した。V124FWD.sw=false の時は <html> に v124fwd-off が付き、22.23.1 と同じ字の大きさ */
+html.v123f.v123q:not(.v124fwd-off) [data-v123add="a2"],
+html.v123f.v123q:not(.v124fwd-off) [data-v123add="a2c"] { font-size: 16px; line-height: 1.6; }
+@media (max-width: 600px) {
+  html.v123f.v123q:not(.v124fwd-off) [data-v123add="a2"],
+  html.v123f.v123q:not(.v124fwd-off) [data-v123add="a2c"] { font-size: 17px; }
+}

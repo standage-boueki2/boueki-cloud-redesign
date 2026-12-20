@@ -1,0 +1,4 @@
+/* 22.24 rule（rd_v124rule.js と組み）：H1 札の外の HS の用語の「?」の丸を出さない（点線の下線と押すと説明は残す・札の中は 22.22 の rd_v122fix.css）・R815 推奨外の札（22.22 C1 と同じ v117rule-tag） */
+html .v124rule-hsq::after{content:none!important;display:none!important}
+html .k-chip .v124rule-out{margin:0 0 0 4px}
+html .v124rule-cnt{font-weight:inherit}

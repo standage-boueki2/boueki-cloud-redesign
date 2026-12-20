@@ -1,0 +1,51 @@
+/* 22.24 num（説明は logic_v2224num.js の頭） */
+/* R812 deal：商談の帯の下の1行（帯は横並び・折り返し＝1行ぶんの幅で下に） */
+.v124n-dsum { flex-basis: 100%; margin: 2px 0 0; font-size: 16px; font-weight: 700; color: var(--k-ink2, #44546B); line-height: 1.5; }
+.v124n-ltail { font-weight: inherit; }
+@media (max-width: 700px) { .v124n-dsum { font-size: 17px; } }
+
+/* N2 wait：そろうまでの「—」を「集計中」に（数は今までどおり伏せる・場所も同じ）。22.21 sel の hold の印の間だけ */
+html.v124num-wait.v121sel-hold #well .k-lvchip > b::after,
+html.v124num-wait.v121sel-hold .g2ctr b::after,
+html.v124num-wait.v121sel-hold #gai .lv::after,
+html.v124num-wait.v121sel-hold [data-v121sel-g] .k-tag.or + b::after,
+html.v124num-wait.v121sel-hold [data-v121sel-g] b.n::after,
+html.v124num-wait.v121sel-hold [data-v120num="sum"] .v120n-sh b::after,
+html.v124num-wait.v121sel-hold #rdjny .v101d-grow b::after {
+  content: "集計中";
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: 0;
+  color: var(--k-ink2, #44546B);
+  animation: v124nWait 1.6s ease-in-out infinite;
+}
+html.v124num-wait.v121sel-hold[data-v124num-l="en"] #well .k-lvchip > b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="en"] .g2ctr b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="en"] #gai .lv::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="en"] [data-v121sel-g] .k-tag.or + b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="en"] [data-v121sel-g] b.n::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="en"] [data-v120num="sum"] .v120n-sh b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="en"] #rdjny .v101d-grow b::after { content: "Counting"; }
+html.v124num-wait.v121sel-hold[data-v124num-l="zh"] #well .k-lvchip > b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="zh"] .g2ctr b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="zh"] #gai .lv::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="zh"] [data-v121sel-g] .k-tag.or + b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="zh"] [data-v121sel-g] b.n::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="zh"] [data-v120num="sum"] .v120n-sh b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="zh"] #rdjny .v101d-grow b::after { content: "统计中"; }
+html.v124num-wait.v121sel-hold[data-v124num-l="es"] #well .k-lvchip > b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="es"] .g2ctr b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="es"] #gai .lv::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="es"] [data-v121sel-g] .k-tag.or + b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="es"] [data-v121sel-g] b.n::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="es"] [data-v120num="sum"] .v120n-sh b::after,
+html.v124num-wait.v121sel-hold[data-v124num-l="es"] #rdjny .v101d-grow b::after { content: "Calculando"; }
+/* 上の帯の札（帯の札は 12px まで可）：数の幅に収める */
+html.v124num-wait.v121sel-hold #rdjny .v101d-grow b::after { font-size: 12px; }
+@keyframes v124nWait { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  html.v124num-wait.v121sel-hold #rdjny .v101d-grow b::after,
+  html.v124num-wait.v121sel-hold #well .k-lvchip > b::after,
+  html.v124num-wait.v121sel-hold .g2ctr b::after { animation: none; }
+}
