@@ -1,0 +1,12 @@
+/* 22.27 duty（reg）：税率の見直しの1行・DDP を止めた時の案内 */
+.v127d-rev{margin:0 0 12px;padding:10px 14px;border-left:5px solid var(--or,#F8951D);background:var(--or-soft,#FFF3E3);color:var(--ink,#1B2733);border-radius:8px;font-size:16px;line-height:1.6}
+.v127d-stop{padding:16px;border:2px solid var(--or,#F8951D);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#1B2733);font-size:16px;line-height:1.6}
+.v127d-stop b{font-size:18px}
+.v127d-stop p{margin:4px 0 12px;font-size:16px}
+.v127d-row{display:flex;flex-wrap:wrap;gap:10px}
+.v127d-row .btn.btn{min-height:46px!important;height:auto!important;font-size:16px!important;white-space:normal}
+.v127d-next{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;padding:14px 16px;border:2px solid var(--or,#F8951D);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#1B2733);font-size:16px;line-height:1.6}
+.v127d-next b{font-size:18px}
+.v127d-next span{flex:1 1 280px}
+.v127d-next .btn.btn{min-height:46px!important;height:auto!important;font-size:16px!important}
+@media(max-width:700px){.v127d-next{font-size:17px}.v127d-next span{flex-basis:100%}.v127d-next .btn.btn{width:100%;font-size:17px!important}.v127d-rev,.v127d-stop,.v127d-stop p{font-size:17px}.v127d-row .btn.btn{width:100%;font-size:17px!important}}
