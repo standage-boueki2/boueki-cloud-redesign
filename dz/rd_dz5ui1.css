@@ -1,0 +1,11 @@
+/* 22.26 ui1（刷新版だけ・dz の塊の最後）：F43 文字と表示の基準の機械の測りで「切れ」が出た所だけ直す。
+   ホームの数の札（dz2 の .v110b-kpi .v110b-k：箱は overflow:hidden・金額 34px）で、金額が箱の幅を超えて右が切れる
+   （1366×768・1440×960 の 100%：「¥2,741,680」237/211px・「¥21,600,000」258/227px）。
+   → 入らない時だけ、金額の文字を 30 → 26 → 22px と1段ずつ小さくする（16px 以上・数字は折り返さない）。入る時は 34px のまま。印 html.dz5u1-fit */
+html.rd.dz.dz5u1-fit #well .v110b-kpi .v110b-k .v110b-kv.dz5u1-f1 { font-size: 30px !important; }
+html.rd.dz.dz5u1-fit #well .v110b-kpi .v110b-k .v110b-kv.dz5u1-f2 { font-size: 26px !important; }
+html.rd.dz.dz5u1-fit #well .v110b-kpi .v110b-k .v110b-kv.dz5u1-f3 { font-size: 22px !important; }
+/* 左の列の体験用の札（v121n-rest）：dz2・dz3 の 12px → 14px（補足の基準）。細い列（body.narrow）は dz3 のまま */
+html.rd.dz.dz5u1-fit.rd-nav body:not(.narrow):not(.locked) .app > aside.side .v121n-rest { font-size: 14px !important; }
+/* Tab で進んだ時：上の帯の「いまここ」のステップ（dz2 が outline:0・box-shadow:none）にも印を出す（rd v94jny と同じ 3px の線） */
+html.rd.dz.dz5u1-fit #rdjny .k-jny-li > .k-jny-st.now:focus-visible { outline: 3px solid var(--rd-bl, #2563EB) !important; outline-offset: 1px !important; }

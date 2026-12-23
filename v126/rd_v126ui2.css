@@ -1,0 +1,51 @@
+/* 22.26 ui2（両版に共通）：F50 左のメニュー（すべての機能）の見える高さ。
+   Muse の 2版比較 UAT（22.25）：幅 1050px 前後で「すべての機能」の下の項目（分析・レポートなど）が画面の外に出る／ログアウトの欄に覆われて直接押せない
+   （② 第8部：直接クリック 12件中 1件・別の画面への誤遷移 1件）。
+   原因（手元で再現）：22.25 ui1 の C41（メニュー〔#rdside > nav〕だけが中で動く・ログアウトの欄〔.rd-sftw〕はいつも見える）と C45／C40（知らせ・考え中を
+   左の列の下〔#sft の頭の #v125u1-dock〕に出す）が重なると、知らせが入るたびに下の欄が伸び、メニューの見える高さが縮む。
+   1050×700：ふだん 350px → 切り替えの知らせ 171px → 考え中 83px → 両方 4px（どの項目も見えない・押せない。① も同じ〔12px〕）。
+   直し（両版・この層）：メニューの見える高さを先に取る（--v126u2-navmin＝メニューの中身の高さか、画面の高さの 46%〔220〜380px〕の小さい方）。
+     知らせの箱（#v125u1-dock）は残りの高さまで（--v126u2-dockmax）。長い時は箱の中を動かして読む（知らせは消さない・畳まない・ボタンはそのまま）。
+     ログアウト・残りの日数・（② の）AI商社マンに聞くは、今までどおりいつも見える（高さは変えない）。
+   高さは rd_v126ui2.js が測る（画面を描いた後・幅を変えた時・すべての機能を開け閉めした時だけ）。
+   切り替え：<html> の class v126u2-mn（V126UI2.opt.menu=false か V126UI2.sw=false で外れる＝22.25 と同じ）。 */
+html.v126u2-mn.v125u1-lo body:not(.locked) .app > aside.side > #rdside#rdside#rdside > nav {
+  min-height: var(--v126u2-navmin, 0px) !important;
+}
+html.v126u2-mn.v125u1-lo body:not(.locked) .app > aside.side > #rdside #sft > #v125u1-dock {
+  max-height: var(--v126u2-dockmax, none);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+/* 箱の高さを決めた時、中の知らせ（切り替えました・考え中・仕上げています）を縮めない（縮めると重なる）。箱の中を動かして全部を読む・押す */
+html.v126u2-mn.v125u1-lo body:not(.locked) .app > aside.side > #rdside #sft > #v125u1-dock > * { flex-shrink: 0 !important; }
+
+/* F53 の続き（12/21 夜・スマホ・タブレット）：下に積む知らせの箱（22.25 ui1 C45 の #v125u1-mdock）が入力欄と重なる時だけ、箱を入力欄のすぐ上へ
+   （JS が測って html.v126u2-md・--v126u2-mdb＝箱の下の位置・--v126u2-mdh＝入る高さ）。知らせは消さない・畳まない・中身はそのまま。
+   入らない時は箱の中を動かす（中の知らせは縮めない）。切り替え：V126UI2.opt.dock=false のあと V126UI2.apply()。 */
+html.v126u2-md #v125u1-mdock#v125u1-mdock { bottom: var(--v126u2-mdb, 24px) !important; max-height: var(--v126u2-mdh, none); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+html.v126u2-md #v125u1-mdock#v125u1-mdock > * { flex-shrink: 0 !important; }
+/* 上にも下にも入らない時（横向きのスマホでキーボードが出た時など）は、入力欄の左か右の空いている所に、入力欄と同じ高さで（JS が --v126u2-mdl・--v126u2-mdw を測る） */
+html.v126u2-md.v126u2-mds #v125u1-mdock#v125u1-mdock { left: var(--v126u2-mdl, 10px) !important; right: auto !important; width: var(--v126u2-mdw, auto) !important; max-width: none !important; transform: none !important; }
+
+/* F53 の続き 3（12/22・大森さんの決め「入力欄を上へ」）：低い画面の相談の画面（JS が測って入らない時だけ html.v126u2-low）。
+   見出し「AI商社マンに相談」と入力欄の箱（入力欄・質問する・添付・高さのつまみ）を上の帯のすぐ下へ（position:absolute・置く所は JS が --v126u2-lhy／lcy／lgy）、
+   会社・商品の段・7段の帯・今日の1手（#rdjny）はその下（#rdjny の上に同じ高さの余白 --v126u2-lres）。札の残り（aiq の要点・切り替え・やりとり・質問の例）はさらに下。
+   部品の並び（DOM）・中身・数・押した先・文字の大きさ・行間は変えない。畳まない・隠さない。切り替え：V126UI2.opt.lowh=false のあと V126UI2.apply()。 */
+html.v126u2-low.v126u2-low.v126u2-low.v126u2-low.v126u2-low.v126u2-low body:not(.locked) #rdjny#rdjny {
+  margin-top: calc(var(--v126u2-lm0, 0px) + var(--v126u2-lres, 0px)) !important;
+}
+html.v126u2-low.v126u2-low.v126u2-low.v126u2-low.v126u2-low.v126u2-low body:not(.locked) #well#well > .rd-hero {
+  position: absolute !important; top: var(--v126u2-lhy, 0px) !important; left: auto !important; right: auto !important; bottom: auto !important;
+  margin: 0 !important; transform: none !important; z-index: 1;
+}
+html.v126u2-low.v126u2-low.v126u2-low.v126u2-low.v126u2-low.v126u2-low body:not(.locked) #well#well .composer:has(> #aiq) {
+  position: absolute !important; top: var(--v126u2-lcy, 0px) !important; left: auto !important; right: auto !important; bottom: auto !important;
+  width: var(--v126u2-lcw, auto) !important; max-width: none !important; box-sizing: border-box !important; margin: 0 !important; transform: none !important; z-index: 1;
+}
+html.v126u2-low.v126u2-low.v126u2-low.v126u2-low.v126u2-low.v126u2-low body:not(.locked) #well#well .composer:has(> #aiq) + .uxgrip {
+  position: absolute !important; top: var(--v126u2-lgy, 0px) !important; left: auto !important; right: auto !important; bottom: auto !important;
+  width: var(--v126u2-lgw, auto) !important; max-width: none !important; box-sizing: border-box !important; margin: 0 !important; transform: none !important; z-index: 1;
+}

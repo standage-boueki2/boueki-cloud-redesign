@@ -1,0 +1,213 @@
+/* 22.26 ui1（両版に共通）：2つのレポート（Muse・CODEX）の F40〜F43。切り替えは <html> の印（V126UI1.sw=false・opt で外れる＝22.25 と同じ）。
+
+   F40 やりとり：上の商品の選択欄が見えない位置でも、商品名・相手先・共有範囲が一覧と入力欄の両方で分かる・長い件名を切らない（html.v126u1-msg）
+       一覧の行（直接連絡・スレッド一覧の .th-row）は、名前（.th-t）と件名の行（.th-s）を「…」で切らずに折り返す。
+       文字は名前 16px・件名の行と右の欄は 14px（補足）・行高 1.6（X12 の基準）。状態の札（.p）は帯の札なので今のまま。 */
+html.v126u1-msg #well .th-rowlist .th-row .th-t {
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere;
+  font-size: 16px !important; line-height: 1.6 !important;
+}
+html.v126u1-msg #well .th-rowlist .th-row .th-s {
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere;
+  font-size: 14px !important; line-height: 1.6 !important; -webkit-line-clamp: none !important;
+}
+html.v126u1-msg #well .th-rowlist .th-row .th-m { font-size: 14px !important; line-height: 1.6 !important; }
+/* 直接連絡の行の「社外」（共有範囲の札：相手〔社外〕とのメール）。名前のすぐ横 */
+html.v126u1-msg #well .th-row .th-t > .v126u1-sc { margin-left: 4px; }
+/* 入力欄の「宛先：…」の行のいちばん前に「商品：〇〇」（z7u の行の最後に足して、見た目だけ先頭へ＝z7u の1つ目の子〔いまの値〕を動かさない） */
+html.v126u1-msg #well .composer .z7u-winbar > .v126u1-cx,
+html.v126u1-msg #well .composer .v126u1-cx {
+  order: -1; font-size: 16px; line-height: 1.6; font-weight: 700; color: var(--ink, #1A1A1A);
+  overflow-wrap: anywhere; min-width: 0; margin-left: 10px;
+}
+
+/* F42 用語：前提の札の「引渡条件 FOB（神戸港）」の FOB（押すと用語の説明＝rd の k-term の窓）。札の中でも点線と押せる形が分かるように */
+html.v126u1-inc .v119j-pr .v119j-pt abbr.k-term.v126u1-t { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+
+/* F41 商品の一覧：カードの名前の下の「商品の要点」（副見出し・補足 14px・行の高さ 1.6・切らずに折り返す） */
+html #well .k-pc .k-pcnm > small.v126u1-key {
+  display: block; font-size: 14px; line-height: 1.6; color: var(--ink2, #4A4A4A); font-weight: 600;
+  white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
+}
+
+/* F40 入力欄の下の「可視範囲：社内のみ」：上で選んでいる［社内のみ］と同じ時は出さない（22.20 zy ms-scope の決め） */
+html.v126u1-msg #well .composer span.v126u1-sd { display: none !important; }
+
+/* ═════ F43 文字と表示の基準（X12・X24 次点）：機械の測りで欠けた所だけ（印 html.v126u1-fit・opt.fit） ═════
+   案件の表（ホーム・案件の一覧 .k-cltbl）の相手の会社名（.k-v90nm）が 1366×768・1440×960 で「…」で切れる
+   （例「Hanoi Machinery Works JSC」210/129px）。幅 820px 以下では 22.92 が折り返しにしている → 広い窓でも同じく折り返す（名前・title は変えない） */
+html.rd.v126u1-fit .k-cltbl .c-who b { flex-wrap: wrap; row-gap: 2px; }
+html.rd.v126u1-fit .k-cltbl .c-who b .k-v90nm,
+html.rd.v126u1-fit .k-cltbl .c-who b .k-v91nm { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; min-width: 0; }
+/* 案件の詳細（dash:case）のタスクの行（rd_case の ul.k-tasks）：作業名 13〜13.5px を「…」で1行に切る・日付 12px
+   （22.26 dat F11 で「今年でない時だけ年」が付くと 390〔PC の画面〕で作業名が早く切れる）→ 作業名 16px で折り返す・日付 14px（折り返さない）・行高 1.6 */
+html.rd.v126u1-fit #well ul.k-tasks > li { font-size: 16px; line-height: 1.6; }
+html.rd.v126u1-fit #well ul.k-tasks > li .k-tn,
+html.rd.v126u1-fit #well ul.k-tasks > li .v103v1-rgo { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
+html.rd.v126u1-fit #well ul.k-tasks > li .k-tdue { font-size: 14px; line-height: 1.6; white-space: nowrap; }
+/* 案件の詳細の右の列（.k-cdside）の見出し（タスク・会議メモ など）：390（PC の画面）で「タ／ス／ク」と1字ずつ縦に折れる → 見出しは縮めず1行（右の数・リンクは次の行へ回る＝.k-h は折り返しの箱） */
+html.rd.v126u1-fit #well .k-cdside .k-h > h2 { flex-shrink: 0; white-space: nowrap; }
+
+/* ═════ F43 の続き（opt.font・html.v126u1-font）：文字の大きさの基準（本文 16px・補足 14px・札だけ 12px まで）═════
+   ① 主な画面（#well）：14px 未満の文字の葉に、JS（fontPass）が印を付ける。補足・日付・小さなボタン＝14px／長い文（40字以上・その段落）＝16px／札＝12px まで（12px 未満だけ 12px に）。
+      行の高さが字より狭い物だけ（v126u1-lh）行の高さを広げる（重ならない）。 */
+/* #well#well（id を2回）＝ほかの層の「#well … !important」（② の dz など）より強く */
+html.v126u1-font #well#well .v126u1-f14.v126u1-f14 { font-size: 14px !important; }
+html.v126u1-font #well#well .v126u1-f16.v126u1-f16 { font-size: 16px !important; line-height: 1.6 !important; }
+html.v126u1-font #well#well .v126u1-f12.v126u1-f12 { font-size: 12px !important; }
+html.v126u1-font #well#well .v126u1-f14.v126u1-lh, html.v126u1-font #well#well .v126u1-f12.v126u1-lh { line-height: 1.35 !important; }
+/* 案件の詳細のやりとりの見出し（件名・rd_case の .k-tlh > b＝1行で「…」）：14px にすると 1366×768 で切れる → 切らずに折り返す（F40 のやりとりの行と同じ） */
+html.v126u1-font #well .k-tlh > b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+/* ② 左のメニュー（両版・PC の縦の列＝幅 821px 以上・引き出しやスマホの形は今のまま）：項目名 16px・押せる高さ 44px 以上。
+      入らない名前は「…」で切らず、名前の区切り（文節：auto-phrase・使えない画面は keep-all＝語の途中で切らない）で2行に（v116 の「1行に詰める」より強い＝16px より小さくしない。測るとき #rdside.v116n-meas は v116 のまま）。
+      数の札（rd-bdg・k-v96bdg）は今の大きさのまま。「すべての機能（26）」の数と、すべての機能の中の組の見出しは 14px（補足）。 */
+@media (min-width: 821px) {
+  html.rd.v126u1-font body:not(.narrow):not(.locked) #rdside :is(.rd-ni, .rd-allh, .rd-here) { font-size: 16px !important; }
+  html.rd.v126u1-font body:not(.narrow):not(.locked) #rdside:not(.v116n-meas) :is(.rd-ni, .rd-here) > span:not([class*="bdg"]):not(.v116n-ima),
+  html.rd.v126u1-font body:not(.narrow):not(.locked) #rdside:not(.v116n-meas) .rd-allh > .rd-allt {
+    font-size: 16px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+    word-break: keep-all !important; word-break: auto-phrase !important; overflow-wrap: anywhere !important; line-height: 1.3 !important; min-width: 0 !important;
+  }
+  html.rd.v126u1-font body:not(.narrow):not(.locked) #rdside:not(.v116n-meas) .rd-allh > .rd-allt small { font-size: 14px !important; white-space: nowrap !important; }
+  html.rd.v126u1-font body:not(.narrow):not(.locked) #rdside .rd-allb :is(.rd-gl, .rd-gh) { font-size: 14px !important; line-height: 1.4 !important; }
+  html.rd.v126u1-font body:not(.narrow):not(.locked) #rdside .rd-allb .rd-ni { min-height: 44px !important; height: auto !important; }
+  html.rd.v126u1-font:not(.dz) body:not(.narrow):not(.locked) #rdside :is(.rd-ni.rd-main[data-rdact="help"], .rd-allh) { min-height: 44px !important; height: auto !important; flex-shrink: 0 !important; }
+}
+/* ② の 821〜959px（dz の縦の列の決まり〔960px 以上〕が効かない幅）も「困ったとき」「すべての機能」を 44px 以上に（960px 以上の ② は dz の 46px のまま） */
+@media (min-width: 821px) and (max-width: 959.98px) {
+  html.rd.v126u1-font.dz body:not(.narrow):not(.locked) #rdside :is(.rd-ni.rd-main[data-rdact="help"], .rd-allh) { min-height: 44px !important; height: auto !important; flex-shrink: 0 !important; }
+}
+
+/* ═════ F43 の追加（opt.tile・html.v126u1-tile）：狭い札・欄で見出しや名前を語の途中で 2〜4字ずつ折らない（まとめ役 12/21・22.25 からある崩れも）═════
+   ① タスクの画面「タスクの状況（件数）」：22.20 zw（tk-rate）が隣の「タスクの完了状況」の箱を隠す（data-v120zh）と、残った箱が 1:2 の左の列（約350px）だけに入り、
+      3つの札の見出しが「期限切/れ」「開始が/遅れて/いる」「7日以/内の予/定」と折れる（右は空き）。→ 隠れた箱の隣の箱は、列をまたいで横いっぱいに（札の数・行き先・数・文字は同じ）。 */
+html.v126u1-tile #well .k-grid > [data-v120zh]:first-child + :last-child,
+html.v126u1-tile #well .k-grid > :first-child:has(+ [data-v120zh]:last-child) { grid-column: 1 / -1 !important; }
+/*    札の見出し（.k-tile の .k-tl）は、それでも入らない幅では語の切れ目（文節）で折る（使えない画面は keep-all・はみ出すときだけ字の途中） */
+html.v126u1-tile #well .k-tiles .k-tile .k-tl { word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; }
+/* ② ホーム・案件の一覧の表（.k-cltbl）：1024〜1050px で「相手」の欄が 72〜79px まで細り、「品番 MD-MAT-100 ほか」が 5行に・会社名も語の途中で折れる
+      （22.26 F42 で「インコタームズ」の欄が「引渡条件 FOB（横浜港・Yokohama）」と長くなり、1行のまま幅を取るため）。
+      → インコタームズの欄（中身と見出し）は語の切れ目で折れてよい・相手の欄は 9字ぶんより細くしない・会社名は語の途中で折らない（入らない長い語だけ折る）・
+        次の行動（「返信する」など）も語の途中で折らない。表の幅が窓に入るので、1024px で出ていた表の中の横スクロール（22.25 から・20px）もなくなる。PC の縦のメニューの幅（821px 以上）だけ */
+@media (min-width: 821px) {
+  html.rd.v126u1-tile #well .k-cltbl td.c-who { min-width: 9em; }
+  html.rd.v126u1-tile #well .k-cltbl :is(td.c-inc, th.c-inc) { white-space: normal !important; word-break: keep-all; word-break: auto-phrase; overflow-wrap: break-word; }
+  html.rd.v126u1-tile #well .k-cltbl td.c-nx { word-break: keep-all; word-break: auto-phrase; overflow-wrap: break-word; }
+  html.rd.v126u1-tile.v126u1-fit #well .k-cltbl .c-who b .k-v90nm,
+  html.rd.v126u1-tile.v126u1-fit #well .k-cltbl .c-who b .k-v91nm { overflow-wrap: break-word; }
+}
+/* ③ 案件の詳細の右の列のタスク（ul.k-tasks）：1024〜1050px で列が 240px ほどになり、日付「対応中・2027/01/05」（1行のまま）に押されて
+      作業名が 54〜73px・1行 4字ずつ 4〜5行に。→ 作業名が 8字ぶんより細くなるときは、日付を次の行（右寄せ）へ回す（文字・順は同じ） */
+html.rd.v126u1-tile #well ul.k-tasks > li { flex-wrap: wrap; }
+html.rd.v126u1-tile #well ul.k-tasks > li > .k-tn { flex: 1 1 8em; }
+html.rd.v126u1-tile #well ul.k-tasks > li > .k-tdue { margin-left: auto; }
+/*    作業名と、隣の「やりとり」の件名（.k-tlh > b・opt.font で折り返しにした所）は、折れるときも語の切れ目（文節）で（「シンガポ/ール」「パウダ/ー」にしない） */
+html.rd.v126u1-tile #well ul.k-tasks > li > .k-tn,
+html.rd.v126u1-tile #well .k-tlh > b { word-break: keep-all; word-break: auto-phrase; }
+
+/* ═════ F43 の追加の続き（opt.orphan・html.v126u1-orphan）：2行目の取り残し（最後の行が 2字以下・記号だけ）をなくす ═════
+   JS（orphPass）が、取り残しの出ている文字の箱にだけ印を付ける（PC は本文・スマホ幅〔820px 以下〕はスマホの画面・メニュー・ログインの画面も）。字は足さない・小さくしない・行間も同じ（行の長さをそろえるだけ）。
+   ob＝文節の切れ目でそろえる（語の途中で折らない）／obb＝字の区切りでそろえる（文節では直らない時だけ）／op＝3行以上の段落で、最後の数行だけ整える（pretty） */
+html.v126u1-orphan .v126u1-ob.v126u1-ob { text-wrap-style: balance !important; word-break: keep-all; word-break: auto-phrase !important; overflow-wrap: anywhere; }
+html.v126u1-orphan .v126u1-obb.v126u1-obb { text-wrap-style: balance !important; }
+html.v126u1-orphan .v126u1-op.v126u1-op { text-wrap-style: pretty !important; }
+/*   obu＝1行に入らない長い塊（メールアドレス・URL）が最後の1〜2字だけ次の行に落ちる時：塊の中のどこでも折れるようにして行の長さをそろえる（JS が語の途中で折れないことを確かめてから） */
+html.v126u1-orphan .v126u1-obu.v126u1-obu { text-wrap-style: balance !important; line-break: anywhere !important; }
+/*   幅が狭い時（スマホの幅で［💻 パソコンの画面で見る］にした時・タブレット・狭いパソコン＝1199px 以下）：
+     字の箱が横から押しつぶされて 1〜4字ずつ折れる所を、並べ方だけで広げる（字・字の大きさ・行の間・押す所の大きさは変えない）。
+     どれも「入りきらない時だけ次の行へ回す」並べ方なので、入っている時の見た目は変わらない */
+@media (max-width: 1199px) {
+  /* 箱の見出し：右のボタンが見出しを押しつぶす時は、ボタンを次の行へ */
+  html.v126u1-orphan #well .k-h { flex-wrap: wrap; }
+  html.v126u1-orphan #well .k-h > h2 { flex-shrink: 0; max-width: 100%; }
+  /* ホームの「次にやること」の見出し（刷新版）：横の説明が見出しを押しつぶす時は、説明を次の行へ */
+  html.rd.dz.v126u1-orphan .dz-next-h { flex-wrap: wrap; }
+  html.rd.dz.v126u1-orphan .dz-next-h > b { flex-shrink: 0; max-width: 100%; }
+  /* ホームの一覧の「次の行動」：横の札が入らない時は札を次の行へ（「返信する」を押しつぶさない） */
+  html.v126u1-orphan #well .k-cltbl td.c-nx { flex-wrap: wrap; }
+  html.v126u1-orphan #well .k-cltbl td.c-nx > span:not(.v110pi-incc) { flex-shrink: 0; max-width: 100%; }
+  /* 今日の1手（相談の画面は除く＝ui2 の受け持ち）：期限の札の後で折り返して、題を横いっぱいに */
+  html.v126u1-orphan:not(:has(#well.v90g-aiw)) .v118jb-go { flex-wrap: wrap; }
+  html.v126u1-orphan:not(:has(#well.v90g-aiw)) .v118jb-go > .v118jb-gt { flex: 1 1 9em; }
+  /* やりとりの切り替え（タイムライン／スレッド一覧）：押しつぶさず、［新しいスレッド］は次の行へ */
+  html.v126u1-orphan #well #thbar { flex-wrap: wrap; }
+  html.v126u1-orphan #well #thbar > .th-seg { flex: 0 0 auto; }
+  /* 表の中の状態の札（商談中・契約交渉 など）：札の中で折らない（列の方が広がる） */
+  html.v126u1-orphan #well td > span.p.v38st { white-space: nowrap; }
+}
+/*   601〜900px（タブレットの縦・横のメニューが出る 834px など）：本文が 460px ほどになり、並んだボタンが押しつぶされる所に幅を（表の欄は JS の twc） */
+@media (min-width: 601px) and (max-width: 900px) {
+  /* 分析の「アプローチ・返信あり・新しいバイヤー…」のボタン：5つ並びを、入る数ずつに */
+  html.v126u1-orphan #well .a30t { grid-template-columns: repeat(auto-fill, minmax(7.5em, 1fr)) !important; }
+}
+/*   821〜900px（834px のタブレット縦＝横のメニューが出て本文が狭い）・① だけ：上の列の会社の切り替えの会社名（22.20 sel-co で折り返す設定）が「みど/り製/茶」と細かく折れる。
+     会社名を1行で全部見せる：札を縮めず（中の余白 16→10px・間 10→6px）、🏢 と ▾ も縮めない。その分は、字の出ていない検索のボタン（🔍 だけ）が 44px まで縮んで空ける。
+     7商品の会社名（最長「倉敷デニムワークス」）でページの横のはみ出し 0 を確かめた（x_probe49）。② は 22.25 から1行（折れない）なので触らない */
+@media (min-width: 821px) and (max-width: 900px) {
+  html.v126u1-orphan.v120sel-co:not(.dz) body .bar.k-bar2 .k-co { flex-shrink: 0 !important; max-width: none !important; padding-left: 10px !important; padding-right: 10px !important; gap: 6px !important; }
+  html.v126u1-orphan.v120sel-co:not(.dz) body .bar.k-bar2 .k-co > svg { flex-shrink: 0 !important; }
+  html.v126u1-orphan.v120sel-co:not(.dz) body .bar.k-bar2 .k-co > span { min-width: auto !important; white-space: nowrap !important; }
+  html.v126u1-orphan.v120sel-co:not(.dz) body .bar.k-bar2 #uxsearch { min-width: 44px !important; }
+  /* F46：長い会社名で1行では上の列に入らない時だけ（JS の cow）：札を縮めてよくし、会社名を語（v126u1-cwd）の切れ目で折る */
+  html.v126u1-orphan.v120sel-co:not(.dz) body .bar.k-bar2 .k-co.v126u1-cow { flex-shrink: 1 !important; }
+  html.v126u1-orphan.v120sel-co:not(.dz) body .bar.k-bar2 .k-co.v126u1-cow > span { white-space: normal !important; }
+  html.v126u1-orphan.v120sel-co:not(.dz) body .bar.k-bar2 .k-co.v126u1-cow .v126u1-cwd { white-space: nowrap; }
+}
+/*   （F46 12/22：表の字の欄の決まった最低の幅〔601〜900px のホームの「次の行動」9em・商談先の名前 12em・「次にやること」のタスク名 10em／820px 以下のタスクの表のタスク名 11em〕は、
+      横スクロールの箱の1画面目の列を押し出した〔834px で期限が切れた〕ので外し、JS の twc〔全部見えていた列が全部見えるままの範囲で足りる最も狭い幅〕に置き換えた） */
+/*   600px 以下（スマホの幅で［💻 パソコンの画面で見る］にした時） */
+@media (max-width: 600px) {
+  /* ホームの「次にやること」（刷新版）：ロボットの絵を1行目の右に小さく置き、題・期限・ボタンを横いっぱいに */
+  html.rd.dz.v126u1-orphan .dz-next-in { grid-template-columns: minmax(0, 1fr) auto !important; }
+  html.rd.dz.v126u1-orphan .dz-next-in > :is(.dz-tt, .dz-ss, .dz-bts) { grid-column: 1 / -1 !important; }
+  html.rd.dz.v126u1-orphan .dz-next-in .dz-bot { grid-column: 2 !important; grid-row: 1 !important; width: 72px !important; align-self: end; margin-bottom: 0 !important; }
+  /* 同じ1行目の「最優先」の札は、ロボットの絵の高さに引き伸ばさず、字の大きさのまま上に */
+  html.rd.dz.v126u1-orphan .dz-next-in > .dz-pri { align-self: start; }
+  /* ホームの数字の札：値が字（金額の記録なし・相手 5社中 確度「高」1社）の札は横いっぱいに */
+  html.v126u1-orphan #well .v110b-kpi > .v110b-k:has(> b.v110b-kv:not([data-v114t="num"])) { grid-column: 1 / -1; }
+}
+/*   ohw＝スマホの画面の上の列（← 戻る・題・🔔・👤）で題が押しつぶされて語の途中で折れる時：題を2段目に横いっぱいに（JS が確かめてから付ける） */
+html.v126u1-orphan #v110mob .v110p-hd.v126u1-ohw { flex-wrap: wrap; }
+html.v126u1-orphan #v110mob .v110p-hd.v126u1-ohw > .v110p-mid { order: 9; flex: 1 1 100%; }
+/* 題が2段目に回った時も、🔔・👤 は1段目の右の端のまま（← 戻る は左の端） */
+html.v126u1-orphan #v110mob .v110p-hd.v126u1-ohw > .v110p-ic:not(.v110p-ic ~ .v110p-ic) { margin-left: auto; }
+/*   F46（12/22）：語の途中の折れ（Intl.Segmenter の1語の中・小さい仮名や「ー」の前・カタカナの続き・数字と単位の間）を、JS が確かめてから
+     ows＝字の区切りの決まりを強く（小さい仮名・「ー」の前で折らない）／ow＝文節（auto-phrase）で折る（文節が1行より長い時だけ字の区切りで）／
+     wd＝語の途中で折れている語だけを、折らない span で包む（字は変えない・語の前と後では折れる）／
+     twc＝表の字の欄に足した幅（横スクロールの箱で、22.25 の1画面目に全部見えていた列が全部見えるままの範囲で JS が決める） */
+html.v126u1-orphan .v126u1-ows.v126u1-ows { line-break: strict !important; }
+html.v126u1-orphan .v126u1-ow.v126u1-ow { word-break: keep-all; word-break: auto-phrase !important; overflow-wrap: anywhere; }
+html.v126u1-orphan .v126u1-wd { white-space: nowrap; }
+/* :is(#v126u1-z#v126u1-z, *) は「どの祖先でも合う」＋ID 2つ分の強さ（アプリの #well … td の余白の決まりより強くするため。存在しない ID）。 */
+/* tpd＝表の欄の左右の余白（JS が 2px ずつ・6px まで詰めた値。右の端の列は詰めない＝表が箱より広い時に右の端の列の字が右へずれない）／rpd＝横に動く札の列の札の中の左右の余白（1px ずつ・6px まで）。字の大きさ・行の間は変えない */
+html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) table.v126u1-tpd.v126u1-tpd > :is(thead, tbody, tfoot) > tr > :is(td, th):not(:last-child), html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) table.v126u1-tpd.v126u1-tpd > tr > :is(td, th):not(:last-child) { padding-left: var(--v126u1-pd) !important; padding-right: var(--v126u1-pd) !important; }
+/* gww＝横に動く箱を、折らない札（字を 14px にした札・自分の欄からはみ出した札）が越えた時だけ、その札を欄の幅の中で文節で折る（JS が付ける） */
+html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) .v126u1-gww.v126u1-gww, html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) .v126u1-gww.v126u1-gww *:not(.v126u1-wd) { white-space: normal !important; word-break: keep-all; word-break: auto-phrase !important; overflow-wrap: normal !important; }
+html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) .v126u1-gww.v126u1-gww { max-width: 100%; }
+/* tpl＝いちばん右の欄に字の問題がある時だけ、その欄の余白も詰める（表の tpd の値） */
+html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) table.v126u1-tpd.v126u1-tpd :is(td, th).v126u1-tpl.v126u1-tpl { padding-left: var(--v126u1-pd) !important; padding-right: var(--v126u1-pd) !important; }
+/* tlk＝表が箱より広い時、欄の幅を止めた（::after）表の幅を欄の幅の和にする（余白を詰めた分が字の長い欄に配り直されないように） */
+html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) table.v126u1-tlk.v126u1-tlk { width: auto !important; min-width: 0 !important; }
+html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) .v126u1-rpd.v126u1-rpd { padding-left: var(--v126u1-pl) !important; padding-right: var(--v126u1-pr) !important; }
+html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) .v126u1-rpm.v126u1-rpm { margin-left: var(--v126u1-ml) !important; }
+html.v126u1-orphan :is(td, th).v126u1-twc::after { content: ""; display: block; width: var(--v126u1-mw); height: 0; overflow: hidden; }
+/* 横に動く表で、22.25 で全部見えていた列が外に出た時だけ（JS の tGuard）：幅が増えた欄の字（nowrap の補足も）を文節で折る（語の途中では折らない）。字は変えない */
+html.v126u1-orphan td.v126u1-tww.v126u1-tww, html.v126u1-orphan td.v126u1-tww.v126u1-tww *:not(.v126u1-wd) { white-space: normal !important; word-break: keep-all; word-break: auto-phrase !important; overflow-wrap: normal !important; }
+/*   obk＝強い改行（<br>）の後の段だけを入れた行の中の箱：行内ブロックにして、その段の行をそろえる（Chrome は <br> のある箱では balance が効かない） */
+html.v126u1-orphan .v126u1-obk.v126u1-obk { display: inline-block; max-width: 100%; text-wrap-style: balance !important; word-break: keep-all; word-break: auto-phrase !important; overflow-wrap: anywhere; }
+/*   obn1／obn2＝6行以上の長い文（balance が効かない）で最後の行が1〜2字の時：右の余白を1字・2字ぶん足して折り目をずらす（JS が、取り残しが消え・語の途中の折れ目が増えないことを確かめてから付ける） */
+html.v126u1-orphan .v126u1-obn1.v126u1-obn1 { padding-inline-end: 1em !important; }
+html.v126u1-orphan .v126u1-obn2.v126u1-obn2 { padding-inline-end: 2em !important; }
+/* F46：表の欄の中の札（inline-flex）が字と中の要素を横に並べて押しつぶし、細かく折れる時だけ、1つの文として流す（字・余白・色・丸みは変えない） */
+html.v126u1-orphan :is(#v126u1-z#v126u1-z, *) .v126u1-pib.v126u1-pib { display: inline-block !important; }
+
+/* ═════ 12/22 夜（まとめ役）：指の端末（スマホ・タブレット）だけ、字を上げた後の語の途中の折れ・取り残しを CSS で（JS で測らない）。
+   word-break:auto-phrase は要素の lang が ja の時だけ効く（日本語の画面の html には lang が無い）ので、ui1 が #well に lang="ja"・html に印 v126u1-cja を付ける（指の端末・日本語・opt.orphan の時だけ）。
+   相談の画面（#well.v90g-aiw）は ui2 の所なので当てない。表の中は auto-phrase を当てない（欄の最小の幅が変わって列が動くため）＝取り残しの text-wrap だけ。 ═════ */
+@media (pointer: coarse) {
+  html.v126u1-cja #well[lang="ja"]:not(.v90g-aiw) { word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere; text-wrap-style: pretty; }
+  html.v126u1-cja #well[lang="ja"]:not(.v90g-aiw) :is(h1, h2, h3, h4, h5) { text-wrap-style: balance; }
+  html.v126u1-cja #well[lang="ja"]:not(.v90g-aiw) table { word-break: normal; line-break: auto; overflow-wrap: normal; }
+  /* #well の外の刷新版のホームの札（今日の1手・AI商社マンの吹き出し・状況のまとめ。左の列の下の知らせ #v112navNote は ui2 の所なので当てない）：html の lang が ja の時だけ効く。相談の画面では当てない */
+  html.v126u1-cja[lang|="ja"]:not(:has(#well.v90g-aiw)) :is(#dznext, #dzhelp, #dz5sum) { word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere; text-wrap-style: pretty; }
+}

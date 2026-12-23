@@ -1,0 +1,25 @@
+/* 22.26 flow（刷新版だけ・dz4 の後ろ）：F23 ログインの入力欄を幅 360px 以上に（CODEX：② は欄が 238px で入力例が途中で切れる）。
+   22.25 dz4 の C58（PC はログインのカードを右の列・開始ボタンは最初の画面の中）のまま、右の列を広げて2つのカードを同じ幅に。
+   幅 1300px 以上の PC だけ（それより狭いと左の列〔題・3ステップ〕が細くなりすぎる）。window.DZ5FLOW.sw = false で 22.25 と同じ（html.dz5f-on） */
+@media (min-width:1300px) and (max-height:1099.98px){
+  html.rd.dz.dz4u2-l.dz5f-on #lgv.k-lgv { grid-template-columns: minmax(0, 1fr) minmax(820px, 860px) !important; column-gap: 32px !important; }
+  html.rd.dz.dz4u2-l.dz5f-on #lgv .lgc .k-lg2.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 20px !important; }
+  html.rd.dz.dz4u2-l.dz5f-on #lgv .k-lgp { padding: 22px 22px 22px !important; }
+  html.rd.dz.dz4u2-l.dz5f-on #lgv .k-lgtop .k-lgcatch h1 { font-size: 32px !important; }
+}
+/* 1180〜1299px：360px には届かないが、入力例（例：BC-XXXX-XXXX-XXXX）が欄の中に収まる幅（右の列 720px・2枚を同じ幅）。
+   960〜1179px は 22.25 のまま（2列のまま広げると左の列〔題〕が 4行に折れる・縦に積むと開始ボタンが最初の画面の外）＝RESULT126 の残り */
+@media (min-width:1180px) and (max-width:1299.98px) and (max-height:1099.98px){
+  html.rd.dz.dz4u2-l.dz5f-on #lgv.k-lgv { grid-template-columns: minmax(0, 1fr) 720px !important; column-gap: 28px !important; }
+  html.rd.dz.dz4u2-l.dz5f-on #lgv .lgc .k-lg2.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 16px !important; }
+  html.rd.dz.dz4u2-l.dz5f-on #lgv .k-lgp { padding: 20px 18px 20px !important; }
+  html.rd.dz.dz4u2-l.dz5f-on #lgv .k-lgtop .k-lgcatch h1 { font-size: 28px !important; }
+}
+/* 22.25 C58 の後戻りの直し（ui2 の申し送り 12/21）：右の列を広げると左の列が細くなり、題の下の3つの札（.k-chips）が3行に折れて上の段（.k-lgtop）が高くなる。
+   dz4 は .k-lgtop の min-height を 0 にしているので、行の高さが中身より低く決まり、3ステップの箱が札に重なっていた。
+   ① 上の段の高さを中身どおりに（min-height:auto）＝重ならない ② ロボットの絵（右上 92×116px）の横を空けるのは題（h1）だけにし、説明の文と札は列の幅いっぱいに（札は2行・文は2行）。 */
+@media (min-width:1180px) and (max-height:1099.98px){
+  html.rd.dz.dz4u2-l.dz5f-on #lgv.k-lgv > .k-lgtop { min-height: auto !important; }
+  html.rd.dz.dz4u2-l.dz5f-on #lgv .k-lgtop .k-lgcatch { padding-right: 0 !important; }
+  html.rd.dz.dz4u2-l.dz5f-on #lgv .k-lgtop .k-lgcatch h1 { padding-right: 96px !important; }
+}

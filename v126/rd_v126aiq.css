@@ -1,0 +1,16 @@
+/* 22.26 aiq（両版）：F06 会話の最初の吹き出し（3点）・再訪の要点の1行、F07 提案の最初の1件の目的。
+   文字は 16px 以上（スマホ 17px）・押せる部品は 44px 以上。畳まない（全部そのまま見える）。 */
+#chat .bb[data-v126aiq="hi"] .v126aiq-l { display: block; font-size: 16px; line-height: 1.6; }
+#chat .bb[data-v126aiq="hi"] .v126aiq-l + .v126aiq-l { margin-top: 4px; }
+#chat .bb[data-v126aiq="hi"] .v126aiq-ld { color: var(--ink-2, #44505c); }
+#chat .bb[data-v126aiq="hi"] button.v126aiq-rq { min-height: 44px; font-size: 16px; margin: 4px 0 0; text-align: left; white-space: normal; max-width: 100%; }
+p.v126aiq-kl { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink-2, #44505c); overflow-wrap: anywhere; }
+/* lean：商品名の札なしの要点の行は、左の線で「この商品の要点」の行と分かるように（字は足さない） */
+p.v126aiq-kl:not(:has(> b)) { border-left: 3px solid var(--line, #d0d7de); padding-left: 8px; }
+section.v116s-box button.v116s-t .v126aiq-pp { font-weight: 700; margin-right: 2px; font-size: 16px; }
+@media (max-width: 599px) {
+  #chat .bb[data-v126aiq="hi"] .v126aiq-l, #chat .bb[data-v126aiq="hi"] button.v126aiq-rq, p.v126aiq-kl, section.v116s-box button.v116s-t .v126aiq-pp { font-size: 17px; }
+}
+
+/* 推奨の質問と同じ問いの質問の例は推奨の側に1つ（押した時の行き先は推奨のボタンが同じ例を押す） */
+.qb > button.q[data-v126aiq-dup="1"] { display: none; }

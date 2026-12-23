@@ -1,0 +1,6 @@
+/* 22.26 prio（刷新版だけ）：優先操作のすぐ下の「案件の概要」1行（dz2 の吹き出しの箱の先頭・横いっぱい） */
+html.rd.dz.dz-home #dzhelp:has(> #dz5sum){flex-wrap:wrap;row-gap:12px}
+html.rd.dz #dzhelp > #dz5sum{flex:1 0 100%;order:-1;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:flex-start;background:#fff;border:1px solid var(--dz2-line,#E2E8F0);border-radius:14px;padding:10px 18px;font-size:17px;line-height:1.6;color:var(--dz2-ink,#0F172A);font-weight:700;box-sizing:border-box}
+html.rd.dz #dz5sum > span{white-space:normal}
+html.rd.dz #dz5sum > .dz5-sb{color:#334155}
+@media (max-width:600px){html.rd.dz #dzhelp > #dz5sum{font-size:17px;padding:8px 14px}}

@@ -1,0 +1,18 @@
+/* 22.26 prio（両版）：今日の1手の「n日過ぎ」・まずこの1件の重なりを出さない・先に補う・要対応・重要の札の並び */
+/* F30：上の帯の今日の1手（期限切れのタスク）の頭の赤い札 */
+.v118jb-go > .v126p-od{display:inline-flex;align-items:center;flex:0 0 auto;margin-right:8px;padding:2px 10px;border-radius:999px;background:#B91C1C;color:#fff;font-size:16px;font-weight:800;line-height:1.5;white-space:nowrap}
+/* F30・F31：帯の今日の1手と同じ「まずこの1件」は出さない（行き先は帯のボタンと同じ） */
+.v109p3-rel.v126p-hid{display:none!important}
+/* F34：先に補う */
+.v110b-gs > .v126p-why{font-weight:800;color:#B45309}
+/* F33：進行中の案件の札の要対応 */
+#well .v110b-kpi .v110b-k > small.v126p-todo{display:block;font-size:16px!important;font-weight:700;color:#B91C1C;line-height:1.5}
+/* F32：重要の札は 期限 → 担当 → 作業名 の並び（文字と行き先は同じ） */
+html.v126p-row .v83b-impl li > .v83b-due{order:1}
+html.v126p-row .v83b-impl li > .v83b-impw{order:2}
+html.v126p-row .v83b-impl li > .v83b-impb{order:3}
+html.v126p-row .v83b-impl li > :not(.v83b-due):not(.v83b-impw):not(.v83b-impb){order:4}
+/* F36 の確かめ：期限切れの小さいタスクの行（ホーム・タスクの画面の箱）の「└」 */
+html.v126p-late #well .v113d-lr .v126p-kid{color:#6B7280;font-weight:700}
+/* 同じ行の2行目（n日過ぎ・担当・〈親〉の中）は 16px（足した「〈親〉の中」を 16px 以上に・行の中で大きさをそろえる） */
+html.v126p-late #well > [data-v116nav="late"] .v113d-ls,html.v126p-late #well > .v113d-late .v113d-ls{font-size:16px}
