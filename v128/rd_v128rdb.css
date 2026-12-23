@@ -1,0 +1,42 @@
+.v127g .v128r {
+  grid-column: 1/-1;
+  order: 9;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 700;
+  color: var(--g-ok);
+  overflow-wrap: anywhere;
+}
+.v127g .v128r.v128r-diff {
+  color: var(--g-ink);
+  background: #F4F6F8;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.v128r-act {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v128r-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border: 1px solid #8996A3;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #3B4957;
+  background: #fff;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.v127g-rep li.v128r {
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .v127g .v128r {
+    font-size: 17px;
+  }
+}
