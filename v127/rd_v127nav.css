@@ -1,0 +1,12 @@
+/* 22.27 nav：見た目（rd_v127nav.js の説明を見る） */
+/* 開いたままに固定した見出し：指の形・▴ の印・リンクの色を外す（data-v127sm は js が付ける） */
+html.v127nav summary[data-v127sm]{cursor:default!important;list-style:none}
+html.v127nav summary[data-v127sm]::-webkit-details-marker{display:none}
+html.v127nav summary[data-v127sm]::marker{content:""}
+html.v127nav .k-xsstep > summary[data-v127sm]::after{content:none}
+html.v127nav summary[data-v127sm][style*="--or-deep"]{color:var(--ink-2,#33445C)!important}
+/* 引き出しの見出しへ移したカーソル：マウスで押した時は枠を出さない（キーボードの時は出る） */
+html.v127nav #pn [data-v127nf]:focus:not(:focus-visible){outline:none}
+/* 管理者のタブの帯（上の帯が画面に固定の時だけ・印は js が付ける）：上の帯のすぐ下で止める。移った先の頭は、帯2つの下に */
+@media (min-width:821px){html.v127nav.v127adm.rd .well .v84at{top:72px!important}
+html.v127nav.v127adm #well :is([id],[data-v84sec],.c,h1,h2,h3){scroll-margin-top:150px}}

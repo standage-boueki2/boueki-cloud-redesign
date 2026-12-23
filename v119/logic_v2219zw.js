@@ -56,6 +56,10 @@
     return nz(t);
   };
   const seen = (s) => { const e = Q(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  // 22.27：言語のタブ（dk-tab）だけ、同じ1回の処理の中では1回だけ測る（前は言語のボタン1つごとに画面全体の配置を計算し直していた）。
+  //   ほかの決まりには使わない（「もう片方が見えていれば隠す」が2つ向かい合う所で、古い答えを使うと両方とも隠れる：書類の「直す ◯つ」）
+  let SEEN1 = null;
+  const seen1 = (s) => { const e = Q(s); if (!e) return false; if (SEEN1 && SEEN1[0] === e) return SEEN1[1]; const v = seen(s); SEEN1 = [e, v]; Promise.resolve().then(() => { SEEN1 = null; }); return v; };
 
   /* ── 全部の画面 ── */
   // ページの中の目次：どのボタンも、行き先の節が同じ画面に見えている（節を窓に移した所は窓の入口のボタン・畳んだ所は開く見出し）時だけ
@@ -81,7 +85,7 @@
   // PI の札の「見本の値：住所（英語）・銀行名…・SWIFT/BIC」：すぐ下の「発行の前に直す手順」の「いま：見本の値（SAMPLE）＝…」と同じ。2つのボタンは残す
   add({ id: "doc-sl", g: "doc", k: "ops:doc", sel: "#v110piCard p.v112pi-sl", act: "txt", when: () => /見本の値/.test(nz((Q("#well #v113piSteps") || {}).textContent)), cls: "no", dest: "下の「発行の前に直す手順」の「いま：見本の値（SAMPLE）＝…」（同じ並び）" });
   // PI の札の「本当の取引で出す前に：［直す 2つ］・確かめる 1つ［手順を見る］」の文：手順の見出し「直す 2つ・確かめる 1つ」と同じ。2つのボタンは残す
-  add({ id: "doc-cl", g: "doc", k: "ops:doc", sel: "#v110piCard p.v113pi-cl", act: "txt", when: () => seen("#well #v113piStepsH"), cls: "no", dest: "下の手順の見出し（直す 2つ・確かめる 1つ）" });
+  add({ id: "doc-cl", g: "doc", k: "ops:doc", sel: "#v110piCard p.v113pi-cl", act: "txt", when: (e) => { const g = e.getAttribute("data-v116pi"), d = e.getAttribute("data-sig") || ""; return g != null && g.slice(-d.length) === d && seen("#well #v113piStepsH"); }, cls: "no", dest: "下の手順の見出し（直す 2つ・確かめる 1つ）" });
   add({ id: "doc-yel", g: "doc", k: "ops:doc", sel: "#v92r4a-yel", act: "cut", re: /（\d+件・黄）/, cls: "no", dest: "（黄色の箱で分かる）" });
   add({ id: "doc-how", g: "doc", k: "ops:doc", sel: "#sec-2 p.v110pi-how", act: "cut", re: /（貿易クラウドからは添付して送れません）/, cls: "no", dest: "（同じ文の「メールに添付して相手に送ります」）" });
   // 要る書類の行の「未着手」：同じ行の［〜を作る］で分かる（下書きがある行は「下書きあり」のまま）
@@ -111,7 +115,7 @@
   // 言語の名前：作る所（上）は日本語の名前だけ・保存した資料のタブ（下）は旗と数だけ（同じ11の言語の名前が2回出ていた）。全文は title・aria-label
   const NATIVE = /^\s*[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0E00-\u0E7F\uAC00-\uD7AF\u3400-\u9FFF][^\n]*$/;
   add({ id: "dk-lang", g: "deck", k: "deck", sel: "div.dk3-langs button > b", act: "cut", re: NATIVE, inCtl: 1, when: (e) => !!(e.parentElement && e.parentElement.querySelector("span.nn")), cls: "no", dest: "同じボタンの日本語の名前（全文はボタンの title）" });
-  add({ id: "dk-tab", g: "deck", k: "deck", sel: "div.dk14-tabs button", act: "lbl", re: NATIVE, when: (e) => !!e.querySelector("span.ux32flag") && seen("#well div.dk3-langs"), cls: "no", dest: "上の「営業資料を作る」の同じ旗のボタン（日本語の名前）・全文はタブの title" });
+  add({ id: "dk-tab", g: "deck", k: "deck", sel: "div.dk14-tabs button", act: "lbl", re: NATIVE, when: (e) => !!e.querySelector("span.ux32flag") && seen1("#well div.dk3-langs"), cls: "no", dest: "上の「営業資料を作る」の同じ旗のボタン（日本語の名前）・全文はタブの title" });
 
   /* ── AIバイヤー開拓（db） ── */
   // やり取り中の相手の表の「AI（ルール）／AI商社マン」（状況を決めたもの）：状況の札の title に同じ文（「取引中（AI（ルール）・日時）：根拠…」）

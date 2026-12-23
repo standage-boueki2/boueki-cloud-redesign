@@ -1,0 +1,8 @@
+/* 22.27 dkv：営業資料の画面の「表紙（見本）」を、できあがる資料と同じ見た目（濃い地・明朝体の見出し・細い線）に合わせる */
+html.rd .k-cover{background:#22303A;border-color:#22303A}
+html.rd .k-cover .k-cvh{background:transparent;color:#DCC38D;padding:16px 22px 6px}
+html.rd .k-cover .k-cvh b{font-size:13px;color:#DCC38D}
+html.rd .k-cover .k-cvb small{color:#DCC38D}
+html.rd .k-cover .k-cvb h3{color:#fff;font-weight:400}
+html.rd .k-cover .k-cvb ul{color:#E3E8EC}
+html.rd .k-cover .k-cvf{background:transparent;border-top:1px solid #3F505C;color:#C9D2D9}

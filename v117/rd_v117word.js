@@ -152,9 +152,14 @@
   function preClean() {
     if (!mine.size) return;
     if (V.opt.preclean === false) { mine.clear(); return; }
+    // 22.27：先に全部測ってから、まとめて戻す（前は1つ戻すたびに画面全体の配置を計算し直していた。戻すのは隠れている物だけなので、ほかの物の見え方は変わらない）
+    const off = [];
     for (const m of mine) {
       if (!m.isConnected) { mine.delete(m); continue; }
       if (m.getClientRects().length) continue;
+      off.push(m);
+    }
+    for (const m of off) {
       const pa = m.parentNode; mine.delete(m);
       if (!pa || !m.classList.contains("k-term")) continue;
       m.replaceWith(D.createTextNode(m.textContent || ""));

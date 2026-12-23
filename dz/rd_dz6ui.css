@@ -1,0 +1,69 @@
+/* 22.27 ui（刷新版だけ・qa-30）：ホームと相談の画面以外の「会社・商品＋7段＋今日の1手」を低く（約 500px → 約 260px）。印 html.dz6u-top（JS は rd_dz6ui.js・PC 幅 960px 以上だけ）。
+   文字・ボタン・札は1つも減らさない・畳まない。変えるのは、丸と絵の大きさ・上下の余白・並び（番号と名前を丸の横に／「足りない」の札を今日の1手の続きに）だけ。押せる物は高さ 44px 以上。
+   相談の画面（22.26 ui2 の dz5u2-ai・iq）と同じ考え方の形。切る：DZ6UI.opt.top = false のあと DZ6UI.apply()。 */
+@media (min-width:960px){
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny { margin-top: 2px !important; padding: 2px 0 0 !important; }
+  /* 会社・商品の段 */
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .k-jny-hd { padding: 6px 16px !important; margin: 0 !important; row-gap: 4px !important; column-gap: 10px !important; min-height: 0 !important; position: relative; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .v119j-pr { min-height: 44px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .v101d-grow { height: 44px !important; min-height: 44px !important; }
+  /* 7段：丸は左・番号と名前が横・札はその下 */
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-route { padding: 20px 0 4px !important; margin: 0 !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-ol { align-items: stretch !important; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.3fr) !important; row-gap: 0 !important; }
+  /* 日本語：名前の長さに合わせた幅（番号と名前が1行に入る） */
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top:lang(ja) #rdjny .k-jny-ol { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 1.35fr) minmax(0, 1.85fr) !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-li > .k-jny-st {
+    display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; justify-content: flex-start !important;
+    align-content: flex-start !important; gap: 2px 6px !important; padding: 4px 6px 7px !important; text-align: left !important; min-height: 48px !important; height: 100% !important;
+  }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-ring {
+    order: 0; width: 26px !important; height: 26px !important; min-width: 26px !important; margin: 0 !important; flex: 0 0 26px !important;
+    background-size: 18px 18px !important; background-repeat: no-repeat !important; background-position: center !important;
+  }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st.now .k-jny-ring { box-shadow: 0 0 0 3px var(--dz2-or, #F57200), 0 0 0 5px rgba(245,114,0,.16) !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st.done .k-jny-ring::before { width: 16px !important; height: 16px !important; line-height: 16px !important; font-size: 11px !important; top: -5px !important; right: -6px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-no { order: 1; font-size: 14px !important; line-height: 1.2 !important; margin: 0 !important; letter-spacing: 0 !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-no > [data-z6h] { display: none !important; } /* 「STEP 」の語は番号だけに（題・読み上げ・下の箱には残る。相談の画面と同じ） */
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-nm { order: 2; font-size: 16px !important; line-height: 1.25 !important; margin: 0 !important; min-width: 0; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-nm::after { content: none !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-pc { order: 3; margin: 0 !important; padding: 1px 7px !important; line-height: 20px !important; min-height: 0 !important; font-size: 14px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-pc b { font-size: 14px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .v110b-mk { order: 4; margin: 0 !important; padding: 1px 7px !important; line-height: 20px !important; font-size: 14px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .v110b-mk:not(.done) .v110b-mt { font-size: 14px !important; line-height: 20px !important; } /* 済みの段は「完了 ✓」を絵で出している（字は 0） */
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-gapb { order: 5; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-li > .k-jny-st > .k-jny-no,
+html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-li > .k-jny-st > .k-jny-nm,
+html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-li > .k-jny-st > .k-jny-pc,
+html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-li > .k-jny-st > .v110b-mk,
+html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-li > .k-jny-st > .k-jny-gapb {
+    flex: 0 1 auto !important; width: auto !important; max-width: 100% !important; grid-area: auto !important; justify-self: auto !important; text-align: left !important;
+  }
+  /* いまここ：段の上の空いた所（名前に重ねない） */
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-here {
+    position: absolute !important; top: -20px !important; left: 0 !important; right: auto !important; margin: 0 !important; transform: none !important;
+    font-size: 14px !important; line-height: 18px !important; padding: 1px 9px !important; z-index: 2;
+  }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-here .v100f-herel { font-size: 14px !important; line-height: 18px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-li > .k-jny-st::before,
+html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-li > .k-jny-st::after { top: auto !important; bottom: 0 !important; height: 3px !important; }
+  /* 今日の1手：「足りない」の札を同じ行の続きに */
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb { min-height: 0 !important; padding: 4px 14px 4px 60px !important; margin: 4px 0 0 !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb::before { left: 12px !important; bottom: 3px !important; width: 38px !important; height: 44px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb .v118jb-r { gap: 4px 10px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb .v118jb-ms { display: contents !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb .v118jb-go,
+html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb .v118jb-c,
+html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb .v118jb-one { min-height: 44px !important; }
+  /* 長い「足りない」は2行に折って、1行に2つ並べる（短い物は今の形のまま） */
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb .v118jb-c { max-width: calc(50% - 5px) !important; line-height: 1.3 !important; padding-top: 4px !important; padding-bottom: 4px !important; white-space: normal !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb .v118jb-ml { font-size: 16px !important; }
+  /* 題名の行：上の余白とロボットの絵を少し小さく（字は同じ） */
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #well > .rd-hero:not(.v113d-hero) { padding: 4px 0 !important; margin: 6px 0 8px !important; min-height: 0 !important; }
+}
+/* 幅が狭い時（960〜1199px）：「足りない」の字だけが行の終わりに残らないように、札とまとめて次の行へ。段の左右の余白を詰めて、％と担当の札を1行に */
+@media (min-width:960px) and (max-width:1199.98px){
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny > .v118jb .v118jb-ms { display: flex !important; width: 100% !important; gap: 4px 8px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-li > .k-jny-st { padding-left: 2px !important; padding-right: 2px !important; column-gap: 4px !important; }
+  html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .k-jny-pc,
+html.rd.dz.dz6u-top.dz6u-top.dz6u-top.dz6u-top #rdjny .k-jny-st .v110b-mk { padding-left: 5px !important; padding-right: 5px !important; }
+}

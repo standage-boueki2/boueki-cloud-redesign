@@ -1,0 +1,9 @@
+/* 22.27 lrn：書類の一覧の1行・管理の画面の一次情報の日付 */
+.v127lrn-d{margin-top:4px;font-size:16px;line-height:1.5;color:var(--ink-2,#2B3A55);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v127lrn-d.ok{color:var(--good,#0B6B3A)}
+.btn.v127lrn-b,.v127lrn-d .btn.v127lrn-b{min-height:48px!important;font-size:16px!important;padding:6px 14px}
+#v95pdlg .v95p-dbox{width:min(620px,100%)}
+#v95pdlg .v95p-opt small,#v95pdlg .v95p-dn,#v95pdlg .v95p-fs legend{font-size:16px!important;line-height:1.55;color:var(--ink-2,#2B3A55)}
+li.v127lrn-kl{font-size:16px!important;line-height:1.6;color:var(--ink,#14243C)}
+.v127lrn-kb{font-size:16px}.v127lrn-kb.ng{color:var(--crit,#B5302E);font-weight:700}
+@media (max-width:820px){#v95pdlg .v95p-opt small,#v95pdlg .v95p-dn,#v95pdlg .v95p-fs legend{font-size:17px!important}li.v127lrn-kl{font-size:17px!important}.v127lrn-d,.v127lrn-kb{font-size:17px}.btn.v127lrn-b,.v127lrn-d .btn.v127lrn-b{font-size:17px!important}}

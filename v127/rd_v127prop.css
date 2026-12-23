@@ -1,0 +1,58 @@
+/* 22.27 prop：提案は1件だけ（html.v127p の時だけ効く。V127PROP.sw=false・opt.slot=false で 22.26 と同じ） */
+
+/* 前の3つの仕組みのカード・1行は出さない（行き先は「すべて見る」の窓に全部ある） */
+html.v127p #well > .k-xs[data-xsc],
+html.v127p #well > .k-xsl,
+html.v127p #well > .k-rm88 > .v88prop,
+html.v127p #well > .v88prop,
+html.v127p #well > .k-rm88:not(:has(> :not(.v88prop):not([hidden]))),
+html.v127p #well > .z7u-winbar[data-z7uwb$="mu82"],
+html.v127p #well > .z7u-winbar[data-z7uwb$="mua1"],
+html.v127p #well > .v102l-later { display: none !important; }
+html.v127p #well .v116s-box > .v116s-ph,
+html.v127p #well .v116s-box > .v116s-tl { display: none !important; }
+
+/* カード：左に電球・まん中に文と理由・右（狭い時は下）に押す物 */
+.v127p-c { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 0; padding: 12px 16px; border: 1px solid #F3C58B; border-left: 5px solid #F8951D; border-radius: 12px; background: #FFFBF5; color: #14233A; text-align: left; }
+.v127p-i { flex: 0 0 30px; width: 30px; font-size: 22px; text-align: center; line-height: 1.2; }
+.v127p-b { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.v127p-c .v127p-t, .v127p-c .v127p-w { display: block !important; }
+.v127p-t { font-size: 18px; line-height: 1.45; font-weight: 800; color: #14233A; overflow-wrap: anywhere; word-break: auto-phrase; }
+.v127p-w { font-size: 16px; line-height: 1.5; font-weight: 500; color: #42526B; overflow-wrap: anywhere; }
+.v127p-a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.v127p-go { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid #0064BF; border-radius: 10px; background: #0064BF; color: #fff !important; font-size: 16px !important; font-weight: 700; line-height: 1.3; font-family: inherit; text-decoration: none; cursor: pointer; }
+.v127p-go:hover { background: #00539F; }
+.v127p-l { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 8px 8px; border: 0; background: none; color: #1F4E8C; font-size: 16px !important; font-weight: 600; line-height: 1.3; font-family: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.v127p-go:focus-visible, .v127p-l:focus-visible, .v127p-r:focus-visible { outline: 3px solid #1F6FD1; outline-offset: 2px; }
+.v127p-q { margin: 6px 0 0; }
+
+/* 刷新版：「次にやること」の箱の中の一番下 */
+#dznext > .v127p-c { margin: 12px 0 0; }
+#dznext > .v127p-q { margin: 4px 0 -6px; }
+/* トライアル版：「あなたの番」の列（幅が狭い）＝押す物は下に */
+.v110b-col.cust > .v127p-c { margin: 10px 0; padding: 12px 14px; align-items: flex-start; }
+.v110b-col.cust > .v127p-c > .v127p-b { flex: 1 1 0; min-width: 60%; }
+.v110b-col.cust > .v127p-c > .v127p-a { flex-basis: 100%; }
+/* AI商社マンの画面の箱の中：箱に枠があるので、カードの枠は出さない */
+.v116s-box > .v127p-c { margin: 0; padding: 0; border: 0; background: none; }
+.v116s-box > .v127p-c > .v127p-i { display: none; }
+.v116s-box > .v127p-q { margin: 0; }
+
+/* すべて見る：理由つきの行 */
+.v127p-r { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; box-sizing: border-box; min-height: 44px; margin: 0 0 8px; padding: 10px 14px; border: 1px solid #C9D7EA; border-radius: 12px; background: #fff; color: #14233A; font-size: 16px !important; font-weight: 500; line-height: 1.5; font-family: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.v127p-r:hover { background: #F3F8FE; }
+.v127p-r > b { font-size: 17px; font-weight: 800; color: #14233A !important; }
+.v127p-r > span { color: #42526B; }
+html.v127p dialog.v116s-dlg .v116s-x { min-height: 44px; min-width: 64px; }
+html.v127p dialog.v116s-dlg .v127p-dl > h3 { font-size: 17px !important; }
+
+@media (max-width: 640px) {
+  .v127p-c { padding: 12px 14px; align-items: flex-start; }
+  .v127p-b { flex: 1 1 0; min-width: 60%; }
+  .v127p-w, .v127p-l, .v127p-go, .v127p-r { font-size: 17px !important; }
+  .v127p-a { flex-basis: 100%; }
+}
+#v110mob .v127p-c { margin: 10px 0 14px; align-items: flex-start; }
+#v110mob .v127p-b { flex: 1 1 0; min-width: 60%; }
+#v110mob .v127p-a { flex-basis: 100%; }
+#v110mob .v127p-w, #v110mob .v127p-l, #v110mob .v127p-go { font-size: 17px !important; }

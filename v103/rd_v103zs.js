@@ -263,6 +263,24 @@
     }
   }
   const vis = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden";
+  /* 22.27（12/23）：先に全部測ってから、まとめて付ける。前は、印を1つ付けるたびに「見えているか・字・字の大きさ」を測り直し、そのたびに画面全体の配置を計算し直していて、「困ったとき」を開くと約10秒固まっていた。
+     付ける印・要点の中身は前と同じ。22.07（畳まない・html.z7u）の時だけ、先に測った数を使う（印を付けても見え方が変わらないため）。V103ZS_PRE=false で前の動き */
+  let PRE = null;
+  const preOne = (el, inInt) => {
+    if (!PRE || PRE.has(el)) return;
+    try {
+      const o = { v: vis(el), t: null, cs: null, host: undefined }, c = getComputedStyle(el);
+      o.cs = { display: c.display, fontSize: c.fontSize, fontWeight: c.fontWeight };
+      if (o.v && !el.hasAttribute("data-zsf") && !el.hasAttribute("data-zsh")) o.t = el.innerText;
+      if (inInt) o.host = hostOf(el);
+      PRE.set(el, o);
+    } catch (e) { /* 測れない物は、その場で測る */ }
+  };
+  const pGet = (el) => (PRE ? PRE.get(el) : undefined);
+  const pVis = (el) => { const o = pGet(el); return o ? o.v : vis(el); };
+  const pTxt = (el) => { const o = pGet(el); return o && o.t != null ? o.t : el.innerText; };
+  const pCs = (el) => { const o = pGet(el); return o ? o.cs : getComputedStyle(el); };
+  const pHost = (el) => { const o = pGet(el); return o && o.host !== undefined ? o.host : hostOf(el); };
   function secOf(el) { let e = el; while (e && e.parentElement && !/^(well|dw)$/.test(e.parentElement.id || "") && !e.parentElement.classList.contains("main")) e = e.parentElement; return e; }
 
   /* ───── 畳む・開く・戻す ───── */
@@ -273,10 +291,10 @@
     let sm = sumFor(el);
     if (sm && sm.getAttribute("data-zs") === kind && sm.__zsS === s && el.getAttribute("data-zsf") === kind) return false;
     if (!sm) {
-      sm = D.createElement(INLINE.test(el.tagName) && getComputedStyle(el).display === "inline" ? "span" : "div");
+      sm = D.createElement(INLINE.test(el.tagName) && pCs(el).display === "inline" ? "span" : "div");
       sm.className = "zs-sum";
       sm.innerHTML = '<span class="zs-st"></span><button type="button" class="zs-i" data-zsi="1" aria-expanded="false" aria-label="くわしく（説明の全文を開く）" title="くわしく">' + ICO_I + '<span class="zs-il" aria-hidden="true"></span></button>';
-      try { const cs = getComputedStyle(el); sm.style.fontSize = cs.fontSize; if (+cs.fontWeight >= 700) sm.style.fontWeight = "700"; } catch (e) { /* 無視 */ }
+      try { const cs = pCs(el); sm.style.fontSize = cs.fontSize; if (+cs.fontWeight >= 700) sm.style.fontWeight = "700"; } catch (e) { /* 無視 */ }
       el.parentNode.insertBefore(sm, el.nextSibling);
       cnt("fold");
     }
@@ -386,20 +404,27 @@
     roots.forEach((r) => { Array.from(r.children).forEach((c) => { if (c.classList.contains("stage")) { const w = c.querySelector("#well"); if (w) L.push(...Array.from(w.children)); } else L.push(c); }); });
     return L;
   }
-  function foldPass(roots) {
+  function foldPass(roots) { try { foldPass0(roots); } finally { PRE = null; } }
+  function foldPass0(roots) {
     const cands = [];
     roots.forEach((r) => collect(r, cands, false));
+    if (W.V103ZS_PRE !== false && H.classList.contains("z7u")) {
+      PRE = new Map();
+      SPEC_FOLD.forEach(([sel]) => roots.forEach((r) => $$(sel, r).forEach((el) => preOne(el))));
+      if (API.sw.src) SPEC_SUM.forEach(([sel]) => roots.forEach((r) => $$(sel, r).forEach((el) => preOne(el))));
+      cands.forEach((c) => preOne(c.el, c.inInt));
+    }
     const wantF = new Set();
     // 決まった形
     SPEC_FOLD.forEach(([sel, s]) => roots.forEach((r) => $$(sel, r).forEach((el) => {
       if (el.closest("[data-zs]") || el.querySelector(INT)) return;
-      if (!el.hasAttribute("data-zsf") && !vis(el)) return;
+      if (!el.hasAttribute("data-zsf") && !pVis(el)) return;
       fold(el, s, "dup"); wantF.add(el);
     })));
     if (API.sw.src) SPEC_SUM.forEach(([sel, fn]) => roots.forEach((r) => $$(sel, r).forEach((el) => {
       if (el.closest("[data-zs]") || el.querySelector(INT) || wantF.has(el)) return;
-      if (!el.hasAttribute("data-zsf") && !vis(el)) return;
-      const t = norm(el.hasAttribute("data-zsf") ? el.textContent : el.innerText);
+      if (!el.hasAttribute("data-zsf") && !pVis(el)) return;
+      const t = norm(el.hasAttribute("data-zsf") ? el.textContent : pTxt(el));
       const sm = fn(el, t);
       if (sm == null || sm.length >= t.length - 8) return;
       fold(el, sm, "dict"); wantF.add(el);
@@ -416,12 +441,12 @@
         { const td = el.closest && el.closest("td"); if (td && wantF.has(td)) continue; }
         if (hint) {
           const th = norm(el.textContent);
-          if (!inInt && (el.hasAttribute("data-zsf") || vis(el)) && !WARN.test(th)) { fold(el, "", "hint"); wantF.add(el); }
+          if (!inInt && (el.hasAttribute("data-zsf") || pVis(el)) && !WARN.test(th)) { fold(el, "", "hint"); wantF.add(el); }
           continue;
         }
         const folded = el.hasAttribute("data-zsf");
-        if (!folded && !el.hasAttribute("data-zsh") && !vis(el)) continue;
-        const t = folded || el.hasAttribute("data-zsh") ? norm(el.textContent) : norm(el.innerText);
+        if (!folded && !el.hasAttribute("data-zsh") && !pVis(el)) continue;
+        const t = folded || el.hasAttribute("data-zsh") ? norm(el.textContent) : norm(pTxt(el));
         if (t.length < MIN) continue;
         if (KEEP.test(t)) { if (el.hasAttribute("data-zsf")) unfold(el); continue; }
         if (jpRatio(t) < 0.3) continue; // 外国語の本文（やりとり・資料の見本）は中身そのもの
@@ -454,7 +479,7 @@
         }
         seen.push({ f, sec, cls, raw, el });
         if (inInt) {
-          const host = hostOf(el);
+          const host = pHost(el);
           if (host && (noteC(el) || subC(el)) && !WARN.test(t) && !NUM.test(t) && t.length >= 24 && tlen(host) - t.length >= 4) hideInInt(el, t);
           else tailHide(el, t);
           continue;

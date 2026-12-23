@@ -1,0 +1,189 @@
+/* 22.27 ui（両版に共通）：qa-33〜37・40 の見た目。印は <html> の v127u-*（rd_v127ui.js が付ける。V127UI.sw=false・opt で外れる＝22.26 と同じ）。
+   直す時は ui\src\rd_v127ui.css を直して ui\build_css.sh を流す（site の物は :is を1つずつに開いた物）。 */
+
+/* ───── qa-33：白い字の主なボタンのオレンジを濃く ─────
+   色の値はここの2つだけ（白い字と 4.62・5.55）。札・線・ロゴ・「いまここ」・数の丸・資料の色は変えない（下の --k-grad を元に戻す行）。 */
+html.v127u-cta { --v127-cta1: #C4520A; --v127-cta2: #B04600; --v127-cta: linear-gradient(180deg, var(--v127-cta1) 0%, var(--v127-cta2) 100%); --v127-or0: linear-gradient(180deg,#FF9B30 0%,#F26C0B 100%); }
+html.dz.v127u-cta { --v127-or0: linear-gradient(180deg,#FF9030 0%,#F26A00 100%); }
+html.rd.v127u-cta.v127u-cta { --k-grad: var(--v127-cta); }
+html.rd.v127u-cta .k-tag.orf,
+html.rd.v127u-cta .k-bar > i,
+html.rd.v127u-cta .k-next small,
+html.rd.v127u-cta .k-tab.on b,
+html.rd.v127u-cta .k-ai,
+html.rd.v127u-cta .k-clstep.on span,
+html.rd.v127u-cta em,
+html.rd.v127u-cta i { --k-grad: var(--v127-or0); }
+html.rd.dz.v127u-cta #well .btn:not(.g):not(.gai):not(.askai) { background: var(--v127-cta) !important; }
+html.rd.dz.v127u-cta .dz-next-in .dz-go { background: var(--v127-cta); }
+html.rd.dz.v127u-cta .v118jb .v118jb-go,
+html.rd.dz.v127u-cta #rdjny .v118jb-go { background: var(--v127-cta) !important; border-color: var(--v127-cta2) !important; }
+html.rd.dz.v127u-cta #well .z6-one .z6-one-b,
+html.rd.dz.v127u-cta .z6-one-b { background: var(--v127-cta) !important; }
+html.rd.v127u-cta .rd-btn:not(.ghost):not(.done) { background: var(--v127-cta); border-color: var(--v127-cta2); }
+html.rd.v127u-cta.v127u-cta #well .k-pill.k92r4b-main { background: var(--v127-cta1) !important; border-color: var(--v127-cta1) !important; }
+html.rd.v127u-cta.v127u-cta .v109p3-sb.on { background: var(--v127-cta1) !important; border-color: var(--v127-cta1) !important; }
+html.v127u-cta #v110mob .v110p-btn:not(.sec):not(.bl):not(.txt) { background: var(--v127-cta1); }
+
+/* ───── qa-34：小さい字（14px 未満をなくす・引き出しの欄は 16px） ───── */
+html.v127u-font :is(#well#well, #pn#pn) span.p,
+html.v127u-font :is(#well#well, #pn#pn) em.p,
+html.v127u-font :is(#well#well, #pn#pn) b.p,
+html.v127u-font :is(#well#well, #pn#pn) .rd-tag,
+html.v127u-font :is(#well#well, #pn#pn) .k-xsno,
+html.v127u-font :is(#well#well, #pn#pn) button.k-q,
+html.v127u-font #well .optab i,
+html.v127u-font :is(#well#well, #pn#pn) .k-tag,
+html.v127u-font :is(#well#well, #pn#pn) .k-tag b,
+html.v127u-font :is(#well#well, #pn#pn) .k-tab b,
+html.v127u-font :is(#well#well, #pn#pn) .tm,
+html.v127u-font :is(#well#well, #pn#pn) .v33lv,
+html.v127u-font :is(#well#well, #pn#pn) .v33sigf b,
+html.v127u-font :is(#well#well, #pn#pn) .v110b-tm,
+html.v127u-font :is(#well#well, #pn#pn) .stno,
+html.v127u-font :is(#well#well, #pn#pn) .tdno,
+html.v127u-font :is(#well#well, #pn#pn) .v68pin,
+html.v127u-font :is(#well#well, #pn#pn) .v92o-lv,
+html.v127u-font :is(#well#well, #pn#pn) .v54r-sts,
+html.v127u-font :is(#well#well, #pn#pn) .v95reg-mode span,
+html.v127u-font :is(#well#well, #pn#pn) .v113d-sc,
+html.v127u-font :is(#well#well, #pn#pn) .v109ai-chk,
+html.v127u-font :is(#well#well, #pn#pn) .v109p1-vb span,
+html.v127u-font :is(#well#well, #pn#pn) .v107c-pl,
+html.v127u-font :is(#well#well, #pn#pn) .v101d-nums li,
+html.v127u-font :is(#well#well, #pn#pn) .v101d-nums small,
+html.v127u-font :is(#well#well, #pn#pn) .kv.n small,
+html.v127u-font :is(#well#well, #pn#pn) .g2stage,
+html.v127u-font :is(#well#well, #pn#pn) .k-chip small,
+html.v127u-font :is(#well#well, #pn#pn) .lwpal button,
+html.v127u-font :is(#well#well, #pn#pn) .th-ttl button,
+html.v127u-font :is(#well#well, #pn#pn) .av,
+html.v127u-font :is(#well#well, #pn#pn) .k-step small,
+html.v127u-font :is(#well#well, #pn#pn) .k-xsbadge,
+html.v127u-font :is(#well#well, #pn#pn) .k-xscnt,
+html.v127u-font :is(#well#well, #pn#pn) .k-xsteam,
+html.v127u-font :is(#well#well, #pn#pn) .v109p1-chip b,
+html.v127u-font :is(#well#well, #pn#pn) .v109p1-chl,
+html.v127u-font :is(#well#well, #pn#pn) .v56tariff-lo,
+html.v127u-font :is(#well#well, #pn#pn) .k-ring small,
+html.v127u-font :is(#well#well, #pn#pn) .v113pi-now,
+html.v127u-font :is(#well#well, #pn#pn) .v113pi-now span,
+html.v127u-font :is(#well#well, #pn#pn) .v113pi-now abbr,
+html.v127u-font :is(#well#well, #pn#pn) .g2st b,
+html.v127u-font :is(#well#well, #pn#pn) small.v56d-stg,
+html.v127u-font :is(#well#well, #pn#pn) .v33idle,
+html.v127u-font :is(#well#well, #pn#pn) #dO p.nn,
+html.v127u-font :is(#well#well, #pn#pn) #dO p.nn b,
+html.v127u-font :is(#well#well, #pn#pn) #dO p.nn abbr,
+html.v127u-font :is(#well#well, #pn#pn) #dO p.nn button,
+html.v127u-font :is(#well#well, #pn#pn) #dO p.nn span,
+html.v127u-font :is(#well#well, #pn#pn) #v92r4a-yel,
+html.v127u-font :is(#well#well, #pn#pn) #v92r4a-yel b,
+html.v127u-font :is(#well#well, #pn#pn) #v92r4a-yel li,
+html.v127u-font :is(#well#well, #pn#pn) #v92r4a-yel span,
+html.v127u-font :is(#well#well, #pn#pn) #v92r4a-yel abbr,
+html.v127u-font :is(#well#well, #pn#pn) #v92r4a-yel button,
+html.v127u-font :is(#well#well, #pn#pn) small.v92r4a-pi,
+html.v127u-font :is(#well#well, #pn#pn) small.v92r4a-pi abbr,
+html.v127u-font.v127u-font.v127u-font.v127u-font #well .v113d-sc.v113d-smp,
+html.v127u-font #rdside .rd-bdg,
+html.v127u-font #well#well th:not(.doc th),
+html.v127u-font #well#well th:not(.doc th) > .k-term,
+html.v127u-font #well#well th:not(.doc th) > .tm,
+html.v127u-font #belln.bdg.n,
+html.v127u-font #belln.bdg.n::before,
+html.v127u-font #rdjny .k-jny-q { font-size: 14px !important; }
+html.v127u-font.v127u-font:not(.dz5u2-ai):not(.v126tu2-iq) #rdjny#rdjny .k-jny-st .k-jny-no,
+html.v127u-font.v127u-font:not(.dz5u2-ai):not(.v126tu2-iq) #rdjny#rdjny .k-jny-st .k-jny-no span,
+html.v127u-font.v127u-font:not(.dz5u2-ai):not(.v126tu2-iq) #rdjny#rdjny .k-jny-st .k-jny-pc,
+html.v127u-font.v127u-font:not(.dz5u2-ai):not(.v126tu2-iq) #rdjny#rdjny .k-jny-st .v100f-herel { font-size: 14px !important; }
+html.v127u-font .dw #pn .lbl,
+html.v127u-font .dw #pn label.lbl,
+html.v127u-font .dw #pn p.lbl { font-size: 16px !important; line-height: 1.5 !important; color: #3A4860 !important; margin-bottom: 6px !important; }
+html.v127u-font .dw #pn .sel,
+html.v127u-font .dw #pn input[type=text],
+html.v127u-font .dw #pn input[type=email],
+html.v127u-font .dw #pn textarea { font-size: 16px !important; }
+
+/* ───── qa-35：押せる範囲を 44px に（見た目は同じ。隣の物と重ならない分だけ、上下に広げる） ───── */
+html.v127u-tap #rdjny .k-jny-q,
+html.v127u-tap #rdjny .v119j-pr,
+html.v127u-tap #ham.ham,
+html.v127u-tap #well .v40gb,
+html.v127u-tap #well button.k-q,
+html.v127u-tap #well button.k-link,
+html.v127u-tap #well button.k-bcb,
+html.v127u-tap #well button.k-star,
+html.v127u-tap #well button.k-mini,
+html.v127u-tap #well .v71chip,
+html.v127u-tap #well .v109p1-sb,
+html.v127u-tap #well .v109p1-chip,
+html.v127u-tap #well .v109p1-vb,
+html.v127u-tap #well .v109p3-chip,
+html.v127u-tap #well .v103v1-over,
+html.v127u-tap #well .k-stc,
+html.v127u-tap #well .k-tab,
+html.v127u-tap #well .k-pill,
+html.v127u-tap #well .b30star,
+html.v127u-tap #well .v33sigf,
+html.v127u-tap #well .v33sigb,
+html.v127u-tap #well .v83b-impb,
+html.v127u-tap #well .v83b-vb,
+html.v127u-tap #well #webtg,
+html.v127u-tap #well button.q,
+html.v127u-tap #well .z7u-winbtn,
+html.v127u-tap #well .btn.g,
+html.v127u-tap #pn .v109p1-mode { position: relative; }
+html.v127u-tap #rdjny .k-jny-q::after,
+html.v127u-tap #rdjny .v119j-pr::after,
+html.v127u-tap #ham.ham::after,
+html.v127u-tap #well .v40gb::after,
+html.v127u-tap #well button.k-q::after,
+html.v127u-tap #well button.k-link::after,
+html.v127u-tap #well button.k-bcb::after,
+html.v127u-tap #well button.k-star::after,
+html.v127u-tap #well button.k-mini::after,
+html.v127u-tap #well .v71chip::after,
+html.v127u-tap #well .v109p1-sb::after,
+html.v127u-tap #well .v109p1-chip::after,
+html.v127u-tap #well .v109p1-vb::after,
+html.v127u-tap #well .v109p3-chip::after,
+html.v127u-tap #well .v103v1-over::after,
+html.v127u-tap #well .k-stc::after,
+html.v127u-tap #well .k-tab::after,
+html.v127u-tap #well .k-pill::after,
+html.v127u-tap #well .b30star::after,
+html.v127u-tap #well .v33sigf::after,
+html.v127u-tap #well .v33sigb::after,
+html.v127u-tap #well .v83b-impb::after,
+html.v127u-tap #well .v83b-vb::after,
+html.v127u-tap #well #webtg::after,
+html.v127u-tap #well button.q::after,
+html.v127u-tap #well .z7u-winbtn::after,
+html.v127u-tap #well .btn.g::after,
+html.v127u-tap #pn .v109p1-mode::after {
+  content: ""; position: absolute; left: min(0px, calc(50% - 22px)); right: min(0px, calc(50% - 22px)); top: min(0px, calc(50% - 22px)); bottom: min(0px, calc(50% - 22px)); width: auto; height: auto; transform: none; border-radius: 0; background: none; box-shadow: none; border: 0; opacity: 1; pointer-events: auto;
+}
+html.v127u-tap .dw #pn select.sel,
+html.v127u-tap .dw #pn input.sel { min-height: 44px !important; }
+
+/* ───── qa-36：待つ間の画面（クラス名 .bar がアプリの上の帯と同じため、棒が太い塊に・絵と文が重なっていた） ───── */
+html.v127u-boot #v112boot > progress.bar { position: static !important; flex: 0 0 8px !important; height: 8px !important; min-height: 0 !important; max-height: 8px !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; border: 0 !important; }
+html.v127u-boot #v112boot { background-position: center calc(50% - 104px) !important; }
+
+/* ───── qa-37：札の字が切れない ───── */
+html.v127u-look #belln.bdg.n { box-sizing: border-box !important; height: 22px !important; min-height: 22px !important; line-height: 18px !important; padding: 0 7px !important; top: -12px !important; } /* ベルの絵も隠さない */
+html.v127u-look #belln.bdg.n::before { line-height: 18px !important; }
+html.v127u-look #well .rd-hero p.k-termhint .k-link[data-kgloss] { width: auto !important; max-width: none !important; padding: 0 12px 0 8px !important; white-space: nowrap !important; overflow: visible !important; }
+html.v127u-look:not(:lang(ja)) #askfab,
+html.v127u-look:not(:lang(ja)) #askfab span { white-space: normal !important; line-height: 1.25 !important; } /* 英語などで「Ask the AI Trade Agen」と切れていた */
+/* 「（この会社（見本））があります。」とかっこが2重になっていた → 「・この会社（見本）があります。」 */
+html.v127u-look.v127u-look.v114h-home.v114h-ja #well > .v113d-late .v113d-sc.v113d-smp::before { content: "・" !important; }
+html.v127u-look.v127u-look.v114h-home.v114h-ja #well > .v113d-late .v113d-sc.v113d-smp::after { content: "があります。" !important; }
+
+/* ───── qa-40：直す所を光らせる（4秒） ───── */
+.v127u-lit { outline: 4px solid #F57200 !important; outline-offset: 4px; border-radius: 12px; }
+
+/* ───── 12/23 まとめ役：相談の画面の「🔢 AI の利用」の欄を、入力欄の箱のすぐ下に見せる ─────
+   本物のトライアル（デモ用の帯＋この欄）では、1366×768 で「質問する」が画面の下に外れていた（821px）。見える順だけを変える＝字は減らさない・描き直しにも負けない。 */
+html.v127u-look #well > .g2 > #v82shpCap { order: 1; }
