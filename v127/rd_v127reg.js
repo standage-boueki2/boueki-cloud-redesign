@@ -205,6 +205,16 @@
   after("rReg", soon); after("render", () => { if (document.getElementById("rO")) soon(); else V.place(); });
   // STEP 03 の帯の数（12/23）：22.00 の流れの層は、国を変えて0.3秒後と、どこかを押して0.5秒後に、古い数え方（0/8）で帯を描き直す。次の仕上げまで（0.6〜1.5秒）違う数が見えていたので、同じ時に続けて正しい数を入れる
   document.addEventListener("change", (e) => { if (e.target && e.target.id === "rC") setTimeout(V.place, 300); }, true); let tc = 0; document.addEventListener("click", () => { if (!document.getElementById("v100fReg")) return; clearTimeout(tc); tc = setTimeout(V.place, 500); }, false);
+  // ［表で確かめる］（12/24）：押すと、済みの記録と描き直し（1秒ほど）の後で図へ動き始めていた。それまで図の頭が隠れたままなので、押したらすぐ図の頭を出す。その後の描き直しで上の表示の高さが変わったら、その場で合わせ直す（4秒落ち着いたら終わり・長くて10秒。人が画面を動かしたら、そこでやめる）
+  { let no = 0; document.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest && e.target.closest(".k-v95-regok, .k-r8b-regok"); if (!b || !on("tofig") || !document.documentElement.classList.contains("v127g-scr")) return;
+      if ([...document.querySelectorAll("button.k-r5c-pulse")].some((x) => x !== b && /販売先国に確定|Confirm .*target/i.test(x.textContent || ""))) return; // 国の確定へ案内する時は、そちらへ移る
+      const me = ++no, t0 = Date.now(), EV = ["wheel", "touchstart", "pointerdown", "keydown"], O = { capture: true, passive: true }; let mv = t0, ob = null;
+      const go = () => { if (me !== no) return false; const o = document.getElementById("rO"); if (!o || !onReg()) return false; const y = Math.round(scrollY); o.scrollIntoView({ block: "start", behavior: "instant" }); if (Math.abs(Math.round(scrollY) - y) > 1) mv = Date.now(); return true; };
+      const end = () => { EV.forEach((k) => removeEventListener(k, stop, O)); if (ob) ob.disconnect(); ob = null; }, stop = () => { if (me === no) no++; end(); }; if (!go()) return; EV.forEach((k) => addEventListener(k, stop, O));
+      if (typeof ResizeObserver === "function") { ob = new ResizeObserver(() => { try { go(); } catch (x) { err("tofig", x); } }); [document.body, document.getElementById("rdjny"), document.getElementById("sec-0")].forEach((x) => x && ob.observe(x)); }
+      const tick = () => { try { const t = Date.now(); if (t - t0 > 10000 || t - mv > 4000 || !go()) return end(); } catch (x) { err("tofig", x); return end(); } setTimeout(tick, 100); };
+      setTimeout(tick, 100); }, false); }
   try { const FL = W.V100FLOW; if (FL && typeof FL.paintReg === "function" && !FL.paintReg.__v127reg) { const o = FL.paintReg, g = function () { const r = o.apply(this, arguments); V.place(); return r; }; Object.keys(o).forEach((k) => { g[k] = o[k]; }); g.__v127reg = 1; FL.paintReg = g; } } catch (e) { err("head", e); }
   if (document.getElementById("rO")) setTimeout(soon, 0);
 })();
