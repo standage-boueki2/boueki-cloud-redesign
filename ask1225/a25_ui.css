@@ -1,0 +1,17 @@
+/* 22.31.1 */
+
+/* ask：やりとりの画面でも、左の欄の［AI商社マンに聞く］を出す（左の欄がある広い画面だけ。狭い画面では送信ボタンに重なるので、前と同じ） */
+@media (min-width: 960px) {
+  html.a25-ask.rd.dz.dz3.dz4u2-f.rd-nav body.fx19on:not(.locked):not(.dwopen):not(.kbopen):not(.v57co) #askfab#askfab:not([hidden]) { display: flex !important; }
+  /* ボタンが右下にある版：入力欄が画面に入っている間は出さない（送信ボタンに重なるため） */
+  html.a25-ask.a25-free.rd:not(.dz4u2-f) body.fx19on:not(.locked):not(.dwopen):not(.kbopen):not(.v57co) #askfab#askfab:not([hidden]) { display: flex !important; }
+}
+
+/* txt：説明と注意の文は 16px 以上（札・ボタン・表の字は今のまま） */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note) { font-size: 16px !important; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) .a25-tx.a25-lh.a25-lh { line-height: 1.6 !important; }
+/* 文字の大きさ「ゆったり」では、もう1段大きく（「コンパクト」を選んだ人には、かけない） */
+html.a25-txt.a25-txt.a25-txt.a25-txt body.dens-comfy:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note) { font-size: 17px !important; }
+@media (max-width: 700px) {
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note) { font-size: 17px !important; }
+}
