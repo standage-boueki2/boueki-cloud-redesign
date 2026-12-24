@@ -292,3 +292,265 @@ html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:la
   html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) body.dens-comfy #well#well #rO#rO > .v98reg-md:has(> .v98reg-btns:last-child) > .v98reg-mdb { font-size: 13.4px !important; letter-spacing: -.012em !important; text-wrap: wrap !important; }
   html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en):not(.dz) body.dens-comfy #rdjny#rdjny .k-jny-ol { grid-template-columns: minmax(0, 74fr) minmax(0, 122fr) minmax(0, 142fr) minmax(0, 98fr) minmax(0, 88fr) minmax(0, 98fr) minmax(0, 158fr) !important; }
 }
+/* 22.29.3：規制調査：中国語の画面（12/24）。英語と同じ直し（見せ方だけ・文字は書き換えない） */
+@media (min-width:1200px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #sec-0 > p.nn, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #sec-0 > p.nn + .rd-more, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #sec-0 > .k-r7b-reghint { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #sec-0 > .rw > .v54r-f:not(:has(select)), html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #sec-0 > .rw > select.sel { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab small { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-p2 > .k-card > .k-chips, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-p2 > .k-card > .k-hs { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #v57demobar > .v57demo-sub:not(.v59note) { display: none !important; }
+  /* 短い言い方（元の文字は字の大きさ0・読み上げは元のまま） */
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #v57demobar > b, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #v57demobar > .v59note, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar > .v110m-t, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar > button, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-p2 > .k-card > b, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well#well > .rd-p2 > .k-card > .k-btn, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #sec-0#sec-0 > h3 > span:not(.k-q), html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .v112n-jall, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .v112n-jall * { font-size: 0 !important; letter-spacing: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #v57demobar > b::after { content: "演示：更改仅保存在此电脑，退出后清除（下次从贵公司产品开始）"; font-size: 14px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #v57demobar > .v59note::after { content: "报价请求会发送给演示物流公司，保留3天"; font-size: 13px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar > .v110m-t { white-space: nowrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar > .v110m-t::before { content: "🧭 "; font-size: 15px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar > .v110m-t > b { font-size: 16px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar > .v110m-chg::after { content: "更改"; font-size: 16px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar > .v110m-nice::after { content: "💡 建议"; font-size: 16px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-p2 > .k-card > b::after { content: "目的国"; font-size: 16px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-p2 > .k-card > .k-btn::after { content: "更改"; font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab > span::after { font-size: 16px; font-weight: 700; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab:nth-of-type(1) > span::after { content: "规定"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab:nth-of-type(2) > span::after { content: "文件"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab:nth-of-type(3) > span::after { content: "运输"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab:nth-of-type(4) > span::after { content: "订单与付款"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab.sub > span::after { content: "案件资料"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .v112n-jall::after { content: "全部"; font-size: 16px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs { flex-wrap: nowrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab { padding: 0 8px !important; min-width: 0 !important; flex: 1 1 auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab.sub { flex: 0 0 auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab > span { white-space: nowrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab > span > b { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar > button { white-space: nowrap !important; flex: 0 0 auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-p2 > .k-card > .k-btn { display: inline-flex !important; align-items: center !important; gap: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-p2 > .k-card > .k-btn::after { position: static !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; flex: 0 0 auto !important; width: auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .k-jny-st .k-jny-here.k-jny-here { width: max-content !important; max-width: none !important; white-space: nowrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .k-jny-st .k-jny-here.k-jny-here .v100f-herel { white-space: nowrap !important; }
+}
+@media (min-width:1200px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g > .v127g-top { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto !important; column-gap: 14px !important; row-gap: 4px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g-top > .v127g-tx { display: contents !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g-top .v127g-ttl { grid-column: 1 / 3 !important; grid-row: 1 !important; align-self: center !important; line-height: 1.26 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g-top > .v127g-act { grid-column: 3 !important; grid-row: 1 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g-top > .v127g-lamp { grid-column: 1 !important; grid-row: 2 / span 3 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g-top .v127g-big { grid-column: 2 / 4 !important; grid-row: 2 !important; line-height: 1.25 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g-top .v127g-sub { grid-column: 2 / 4 !important; grid-row: 3 !important; }
+}
+@media (min-width:1200px) and (max-width:1359px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-hero > .rd-bot { width: 32px !important; height: 32px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-hero h1 { font-size: 20px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > #sec-0 { padding-top: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g > .v127g-top { padding-top: 4px !important; row-gap: 2px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .k-jny-prod > .v112n-jco { padding-left: 8px !important; padding-right: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .k-jny-prod > .v112n-jco .v112n-jcn { font-size: 15px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .k-jny-hd .k-jny-prod #rdjnyProd { font-size: 14.5px !important; padding-right: 22px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .k-jny-prod > .v112n-jall { margin-left: 5px !important; padding: 0 9px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .v112n-jall::after { font-size: 15px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v40ph .v40gb > span { font-size: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v40ph .v40gb > span::after { content: "用法"; font-size: 15px; }
+}
+@media (min-width:1360px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .v118jb-r, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .v118jb-ms { column-gap: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .v118jb { padding-right: 6px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rdjny#rdjny .v118jb-ms button { font-size: 14px !important; padding: 0 5px !important; letter-spacing: -.01em !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > #sec-0 { padding-top: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g > .v127g-top { padding-top: 4px !important; row-gap: 2px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-hero > .rd-bot { width: 32px !important; height: 32px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-hero h1 { font-size: 20px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v110m-bar > button, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .rd-p2 > .k-card > .k-btn, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .v40ph .v40gb { min-height: 30.5px !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs { padding: 1px 3px !important; margin-bottom: 3px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well > .optabs > .optab { min-height: 29px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #sec-0 #rC { min-height: 30.5px !important; height: 30.5px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rO > .v98reg-md { padding: 2px 10px 3px !important; column-gap: 8px !important; margin-bottom: 4px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rO > .v98reg-md .v98reg-btns { gap: 6px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #rO > .v98reg-md .v98reg-btns > .btn { min-height: 32px !important; padding: 3px 9px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well #rO#rO > .v98reg-md:has(> .v98reg-btns:last-child) > .v98reg-mdb { font-size: 14.5px !important; line-height: 1.26 !important; }
+}
+@media (min-width:1200px) and (max-width:1359px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-hero > .rd-bot { width: 29px !important; height: 29px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-hero h1 { font-size: 18px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-hero .k-q { transform: none !important; width: 21px !important; height: 21px !important; min-width: 0 !important; min-height: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .v110m-bar { padding: 0 2px 0 6px !important; column-gap: 4px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .v110m-bar > .v110m-t > b { font-size: 14.5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .v110m-bar > .v110m-chg::after, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .v110m-bar > .v110m-nice::after { font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-p2 > .k-card { padding: 0 2px 0 7px !important; column-gap: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-p2 > .k-card > b::after { font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-p2 > .k-card > .k-btn::after { font-size: 14px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .v40ph .v40gb > span::after { font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .v110m-bar > button, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-p2 > .k-card > .k-btn, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .v40ph .v40gb { min-height: 30.5px !important; height: auto !important; padding: 0 7px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .optabs { padding: 1px 3px !important; margin-bottom: 2px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .optabs > .optab { min-height: 29px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .optabs > .optab > span::after { font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #sec-0 #rC { min-height: 30.5px !important; height: 30.5px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #rO > .v98reg-md { padding: 1px 9px 2px !important; column-gap: 8px !important; margin-bottom: 3px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #rO > .v98reg-md .v98reg-btns { gap: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #rO > .v98reg-md .v98reg-btns > .btn { min-height: 31px !important; padding: 2px 8px !important; font-size: 13.5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well #rO#rO > .v98reg-md:has(> .v98reg-btns:last-child) > .v98reg-mdb { font-size: 14.3px !important; line-height: 1.24 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy .v127g-top .v127g-ttl { font-size: 15.5px !important; line-height: 1.24 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy .v127g-top .v127g-big { font-size: 25px !important; line-height: 1.22 !important; }
+}
+@media (min-width:1200px) and (max-width:1279px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-hero > .rd-bot { width: 26px !important; height: 26px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-hero { column-gap: 4px !important; margin-right: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-hero h1 { font-size: 17px !important; letter-spacing: -.01em !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .v110m-bar > button, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .rd-p2 > .k-card > .k-btn { padding: 0 4px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well > .v40ph .v40gb { padding: 0 6px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #rO > .v98reg-md .v98reg-btns > .btn { padding: 2px 6px !important; font-size: 13px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) body.dens-comfy #well#well #rO#rO > .v98reg-md:has(> .v98reg-btns:last-child) > .v98reg-mdb { font-size: 13.4px !important; letter-spacing: -.012em !important; text-wrap: wrap !important; }
+}
+/* 「一部は日本語のまま」のお知らせ（左下に浮く）が、結論の見出しに重なる。開いた直後は出さず、少し下へ動かしたら今までどおり出す（PC 幅・英語と中国語）。動きに合わせた表示に対応しないブラウザでは、今までどおり */
+@supports (animation-timeline: scroll()) {
+  @media (min-width:1200px) and (max-height:900px){
+    html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v92misc-tr#v92miscTr, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v92misc-tr#v92miscTr { animation: v127trIn 1ms linear both !important; animation-timeline: scroll(root block) !important; animation-range: 0px 120px !important; }
+  }
+}
+@keyframes v127trIn { 0%, 50% { opacity: 0; visibility: hidden; } 51%, 100% { opacity: 1; visibility: visible; } }
+/* 22.29.4：規制調査：スペイン語の画面（12/24）。英語と同じ直し（見せ方だけ・文字は書き換えない） */
+html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .c:has(#rC) > p.nn { display: none !important; }
+@media (min-width:1200px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #sec-0 > p.nn, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #sec-0 > p.nn + .rd-more, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #sec-0 > .k-r7b-reghint { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #sec-0 > .rw > .v54r-f:not(:has(select)), html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #sec-0 > .rw > select.sel { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab small { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-p2 > .k-card > .k-chips, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-p2 > .k-card > .k-hs { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #v57demobar > .v57demo-sub:not(.v59note) { display: none !important; }
+  /* 短い言い方（元の文字は字の大きさ0・読み上げは元のまま） */
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #v57demobar > b, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #v57demobar > .v59note, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar > .v110m-t, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar > button, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-p2 > .k-card > b, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well#well > .rd-p2 > .k-card > .k-btn, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #sec-0#sec-0 > h3 > span:not(.k-q), html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .v112n-jall, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .v112n-jall * { font-size: 0 !important; letter-spacing: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #v57demobar > b::after { content: "Demo: los cambios quedan en este PC y se borran al salir (la próxima vez se abre su producto)"; font-size: 14px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #v57demobar > .v59note::after { content: "Las solicitudes de cotización van a una logística de demo y duran 3 días"; font-size: 13px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar > .v110m-t { white-space: nowrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar > .v110m-t::before { content: "🧭 "; font-size: 15px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar > .v110m-t > b { font-size: 16px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar > .v110m-chg::after { content: "Cambiar"; font-size: 16px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar > .v110m-nice::after { content: "💡 Ideas"; font-size: 16px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-p2 > .k-card > b::after { content: "Destino"; font-size: 16px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-p2 > .k-card > .k-btn::after { content: "Cambiar"; font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab > span::after { font-size: 16px; font-weight: 700; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab:nth-of-type(1) > span::after { content: "Normas"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab:nth-of-type(2) > span::after { content: "Documentos"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab:nth-of-type(3) > span::after { content: "Envío"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab:nth-of-type(4) > span::after { content: "Pedidos y pagos"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab.sub > span::after { content: "Archivos"; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .v112n-jall::after { content: "Ver todo"; font-size: 16px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs { flex-wrap: nowrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab { padding: 0 8px !important; min-width: 0 !important; flex: 1 1 auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab.sub { flex: 0 0 auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab > span { white-space: nowrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab > span > b { display: none !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar > button { white-space: nowrap !important; flex: 0 0 auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-p2 > .k-card > .k-btn { display: inline-flex !important; align-items: center !important; gap: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-p2 > .k-card > .k-btn::after { position: static !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; flex: 0 0 auto !important; width: auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-ol { grid-template-columns: minmax(0, 82fr) minmax(0, 106fr) minmax(0, 138fr) minmax(0, 108fr) minmax(0, 100fr) minmax(0, 116fr) minmax(0, 168fr) !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es):not(.dz) #rdjny#rdjny .k-jny-ol { grid-template-columns: minmax(0, 76fr) minmax(0, 124fr) minmax(0, 134fr) minmax(0, 100fr) minmax(0, 90fr) minmax(0, 98fr) minmax(0, 158fr) !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-li:last-child .k-jny-nm { font-size: 15px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-st .k-jny-here.k-jny-here { width: max-content !important; max-width: none !important; white-space: nowrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-st .k-jny-here.k-jny-here .v100f-herel { white-space: nowrap !important; }
+}
+html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-big > .v127g-nb + .v127g-nb { margin-left: .28em; }
+@media (min-width:1200px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g > .v127g-top { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto !important; column-gap: 14px !important; row-gap: 4px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-top > .v127g-tx { display: contents !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-top .v127g-ttl { grid-column: 1 / 3 !important; grid-row: 1 !important; align-self: center !important; line-height: 1.26 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-top > .v127g-act { grid-column: 3 !important; grid-row: 1 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-top > .v127g-lamp { grid-column: 1 !important; grid-row: 2 / span 3 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-top .v127g-big { grid-column: 2 / 4 !important; grid-row: 2 !important; line-height: 1.25 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-top .v127g-sub { grid-column: 2 / 4 !important; grid-row: 3 !important; }
+}
+@media (min-width:1200px) and (max-width:1359px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-hero > .rd-bot { width: 32px !important; height: 32px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-hero h1 { font-size: 20px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > #sec-0 { padding-top: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g > .v127g-top { padding-top: 4px !important; row-gap: 2px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-prod > .v112n-jco { padding-left: 8px !important; padding-right: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-prod > .v112n-jco .v112n-jcn { font-size: 15px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-hd .k-jny-prod #rdjnyProd { font-size: 14.5px !important; padding-right: 22px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-prod > .v112n-jall { margin-left: 5px !important; padding: 0 9px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .v112n-jall::after { font-size: 15px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v40ph .v40gb > span { font-size: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v40ph .v40gb > span::after { content: "Guía"; font-size: 15px; }
+}
+@media (min-width:1360px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .v118jb-r, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .v118jb-ms { column-gap: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .v118jb { padding-right: 6px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .v118jb-ms button { font-size: 14px !important; padding: 0 5px !important; letter-spacing: -.01em !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > #sec-0 { padding-top: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g > .v127g-top { padding-top: 4px !important; row-gap: 2px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-hero > .rd-bot { width: 32px !important; height: 32px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-hero h1 { font-size: 20px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v110m-bar > button, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .rd-p2 > .k-card > .k-btn, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .v40ph .v40gb { min-height: 30.5px !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs { padding: 1px 3px !important; margin-bottom: 3px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well > .optabs > .optab { min-height: 29px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #sec-0 #rC { min-height: 30.5px !important; height: 30.5px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rO > .v98reg-md { padding: 2px 10px 3px !important; column-gap: 8px !important; margin-bottom: 4px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rO > .v98reg-md .v98reg-btns { gap: 6px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rO > .v98reg-md .v98reg-btns > .btn { min-height: 32px !important; padding: 3px 9px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well #rO#rO > .v98reg-md:has(> .v98reg-btns:last-child) > .v98reg-mdb { font-size: 14.5px !important; line-height: 1.26 !important; }
+}
+@media (min-width:1200px) and (max-width:1359px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-hero > .rd-bot { width: 29px !important; height: 29px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-hero h1 { font-size: 18px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-hero .k-q { transform: none !important; width: 21px !important; height: 21px !important; min-width: 0 !important; min-height: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .v110m-bar { padding: 0 2px 0 6px !important; column-gap: 4px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .v110m-bar > .v110m-t > b { font-size: 14.5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .v110m-bar > .v110m-chg::after, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .v110m-bar > .v110m-nice::after { font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-p2 > .k-card { padding: 0 2px 0 7px !important; column-gap: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-p2 > .k-card > b::after { font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-p2 > .k-card > .k-btn::after { font-size: 14px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .v40ph .v40gb > span::after { font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .v110m-bar > button, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-p2 > .k-card > .k-btn, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .v40ph .v40gb { min-height: 30.5px !important; height: auto !important; padding: 0 7px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .optabs { padding: 1px 3px !important; margin-bottom: 2px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .optabs > .optab { min-height: 29px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .optabs > .optab > span::after { font-size: 14.5px; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #sec-0 #rC { min-height: 30.5px !important; height: 30.5px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #rO > .v98reg-md { padding: 1px 9px 2px !important; column-gap: 8px !important; margin-bottom: 3px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #rO > .v98reg-md .v98reg-btns { gap: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #rO > .v98reg-md .v98reg-btns > .btn { min-height: 31px !important; padding: 2px 8px !important; font-size: 13.5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well #rO#rO > .v98reg-md:has(> .v98reg-btns:last-child) > .v98reg-mdb { font-size: 14.3px !important; line-height: 1.24 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy .v127g-top .v127g-ttl { font-size: 15.5px !important; line-height: 1.24 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy .v127g-top .v127g-big { font-size: 25px !important; line-height: 1.22 !important; }
+}
+@media (min-width:1200px) and (max-width:1279px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-hero > .rd-bot { width: 26px !important; height: 26px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-hero { column-gap: 4px !important; margin-right: 0 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-hero h1 { font-size: 17px !important; letter-spacing: -.01em !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .v110m-bar > button, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .rd-p2 > .k-card > .k-btn { padding: 0 4px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well > .v40ph .v40gb { padding: 0 6px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #rO > .v98reg-md .v98reg-btns > .btn { padding: 2px 6px !important; font-size: 13px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well #rO#rO > .v98reg-md:has(> .v98reg-btns:last-child) > .v98reg-mdb { font-size: 13.4px !important; letter-spacing: -.012em !important; text-wrap: wrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es):not(.dz) body.dens-comfy #rdjny#rdjny .k-jny-ol { grid-template-columns: minmax(0, 74fr) minmax(0, 122fr) minmax(0, 142fr) minmax(0, 98fr) minmax(0, 88fr) minmax(0, 98fr) minmax(0, 158fr) !important; }
+}
+/* 「一部は日本語のまま」のお知らせ（左下に浮く）が、結論の見出しに重なる。開いた直後は出さず、少し下へ動かしたら今までどおり出す（PC 幅・スペイン語）。動きに合わせた表示に対応しないブラウザでは、今までどおり */
+@supports (animation-timeline: scroll()) {
+  @media (min-width:1200px) and (max-height:900px){
+    html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v92misc-tr#v92miscTr { animation: v127trIn 1ms linear both !important; animation-timeline: scroll(root block) !important; animation-range: 0px 120px !important; }
+  }
+}
+/* スペイン語だけ：ことばが長いので、工程の列幅・上の枠・医療機器の説明・結論の題を詰める（単語の途中で切らない） */
+@media (min-width:1200px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-ol.k-jny-ol, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es):not(.dz) #rdjny#rdjny .k-jny-ol.k-jny-ol { grid-template-columns: minmax(0, 84fr) minmax(0, 124fr) minmax(0, 130fr) minmax(0, 112fr) minmax(0, 112fr) minmax(0, 96fr) minmax(0, 114fr) !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-li.k-jny-li .k-jny-nm { font-size: 15px !important; overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; }
+}
+@media (min-width:1200px) and (max-width:1439px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-hd.k-jny-hd > .v119j-pr { padding-left: 10px !important; padding-right: 10px !important; column-gap: 6px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-hd.k-jny-hd > .v101d-grow { padding-left: 9px !important; padding-right: 9px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-hd.k-jny-hd { column-gap: 6px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-hd .k-jny-prod.k-jny-prod { flex-wrap: nowrap !important; max-width: 100% !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-hd .k-jny-prod #rdjnyProd#rdjnyProd { flex: 0 1 auto !important; min-width: 0 !important; padding-left: 8px !important; padding-right: 18px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-prod.k-jny-prod > .v112n-jall { padding: 0 7px !important; margin-left: 4px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-prod > .v112n-jco, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-prod > .v112n-jall { flex: 0 0 auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well #rO#rO > .v98reg-md .v98reg-btns > .btn { padding: 3px 8px !important; font-size: 13.5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rO > .v98reg-md .v98reg-btns { gap: 5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well #rO#rO > .v98reg-md:has(> .v98reg-btns:last-child) > .v98reg-mdb { font-size: 14px !important; line-height: 1.26 !important; letter-spacing: -.01em !important; text-wrap: wrap !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-top .v127g-ttl.v127g-ttl { font-size: 15px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-top .v127g-act .btn, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-top .v127g-act button { font-size: 16px !important; padding-left: 12px !important; padding-right: 12px !important; }
+}
+/* スペイン語で「ゆったり」（1.12倍で表示） */
+@media (min-width:1200px) and (max-width:1439px) and (max-height:900px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #rdjny#rdjny .k-jny-ol.k-jny-ol, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es):not(.dz) body.dens-comfy #rdjny#rdjny .k-jny-ol.k-jny-ol { grid-template-columns: minmax(0, 84fr) minmax(0, 124fr) minmax(0, 130fr) minmax(0, 112fr) minmax(0, 112fr) minmax(0, 96fr) minmax(0, 114fr) !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well #rO#rO > .v98reg-md .v98reg-btns > .btn.btn { padding: 2px 6px !important; font-size: 12.5px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy #well#well #rO#rO > .v98reg-md:has(> .v98reg-btns:last-child) > .v98reg-mdb { font-size: 13.2px !important; line-height: 1.24 !important; letter-spacing: -.015em !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy .v127g-top .v127g-ttl.v127g-ttl { font-size: 14px !important; line-height: 1.22 !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy .v127g-top .v127g-act .btn.btn { font-size: 14.5px !important; padding-left: 10px !important; padding-right: 10px !important; min-height: 38px !important; }
+}
