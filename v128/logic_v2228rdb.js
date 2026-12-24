@@ -428,6 +428,7 @@
     const nm = X.opt.nomark;
     return x.st === "m" && !x.q && (nm === true || nm === "ev" && x.ev === 1);
   }, mine0 = (x) => x.st === "m" && x.q === 1 && X.opt.nomark !== false, tax = (k) => k === "duty" || k === "vat", val = (k, x) => tax(k) ? x.n : x.lv;
+  const NOTREG = ["FSVP", "PIF", "CHAYAN", "Prior Notice"], notReg = (x) => !!(x.sy && x.sy.length && x.sy.every((z) => NOTREG.indexOf(z) >= 0));
   X.cmp = function(c, o, d) {
     const R = { hit: [], diff: [], old: [], un: [], nov: [], split: [], none: true, w: 0 };
     d = d || dd();
@@ -439,7 +440,7 @@
     R.w = b ? b.w : 0;
     const day = iso(now()), M = mine(c, d, o || EFF.call(V, c, d));
     RDBD.KC.forEach((k) => {
-      const A = L.filter((x) => x.k === k && !(k === "e1" && x.w === "me") && !(k === "go" && x.lv === "n" && x.m !== 2)).sort((a, z) => a.at < z.at ? 1 : a.at > z.at ? -1 : z.m - a.m);
+      const A = L.filter((x) => x.k === k && !(k === "e1" && (x.w === "me" || notReg(x))) && !(k === "go" && x.lv === "n" && x.m !== 2)).sort((a, z) => a.at < z.at ? 1 : a.at > z.at ? -1 : z.m - a.m);
       if (!A.length) return;
       const m = M[k];
       const same = (x) => tax(k) ? m.n.some((n) => Math.abs(n - x.n) < 1e-4) : k === "go" ? m.v === "n" === (x.lv === "n") : m.v === x.lv, can = (x) => tax(k) || (k === "go" ? !(m.v === "n" && x.lv === "c") : x.lv !== "c"), fresh = (x) => plus(x.at, X.life(k)) >= day && x.at <= plus(day, 1);
@@ -534,7 +535,7 @@
       const R = X.cmp(c, null, d), p = prod(d), day = iso(now()), out = [];
       Object.keys(RDBD.K).forEach((k) => {
         if (R.split.indexOf(k) >= 0) return;
-        const A = L.filter((x2) => x2.k === k && sure(x2) && !x2.few && !(k === "e1" && x2.w === "me") && !(k === "go" && x2.lv === "n" && x2.m !== 2) && plus(x2.at, X.life(k)) >= day).sort((a, z) => a.at < z.at ? 1 : a.at > z.at ? -1 : z.m - a.m);
+        const A = L.filter((x2) => x2.k === k && sure(x2) && !x2.few && !(k === "e1" && (x2.w === "me" || notReg(x2))) && !(k === "go" && x2.lv === "n" && x2.m !== 2) && plus(x2.at, X.life(k)) >= day).sort((a, z) => a.at < z.at ? 1 : a.at > z.at ? -1 : z.m - a.m);
         if (!A.length) return;
         const x = A[0], S = ["調査日 " + x.at];
         if (k === "doc") {

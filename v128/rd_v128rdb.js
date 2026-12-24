@@ -140,3 +140,10 @@
     W.print = g;
   }, true);
 })();
+(function () {
+  "use strict";
+  const X = window.V128RDB, V = window.V127REG; if (!X || !V || typeof V.view !== "function" || X.__nb) return; X.__nb = 1;
+  const nb = X.nb = (root) => { const w = document.createTreeWalker(root, 4), A = []; let n; while ((n = w.nextNode())) if (/20\d\d-\d\d-\d\d/.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest(".v128r-d"))) A.push(n);
+    A.forEach((t) => { const f = document.createDocumentFragment(); t.nodeValue.split(/(20\d\d-\d\d-\d\d)/).forEach((s, i) => { if (!s) return; if (i % 2) { const e = document.createElement("span"); e.className = "v128r-d"; e.textContent = s; f.appendChild(e); } else f.appendChild(document.createTextNode(s)); }); t.replaceWith(f); }); };
+  const VW = V.view; V.view = function () { const box = VW.apply(this, arguments); try { if (box && X.opt.nb !== false) nb(box); } catch (e) { if (X._err) X._err("nb", e); } return box; };
+})();

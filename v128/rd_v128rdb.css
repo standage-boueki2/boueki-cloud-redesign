@@ -40,3 +40,9 @@
     font-size: 17px;
   }
 }
+.v128r-d {
+  white-space: nowrap;
+}
+html .w17-aiz {
+  font-size: max(.9em, 12px);
+}
