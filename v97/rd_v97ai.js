@@ -60,7 +60,7 @@
       if (showErr || lock) {
         const fmt = st && st.fmtBad;
         const steps = [
-          fmt ? M("① コードの形：いま入っているコードは、英数字をハイフン（-）で区切った形（例：BC-XXXX-XXXX-XXXX・体験用は TRIAL-2026 のような形）になっていません。", "① Code format: the code you entered is not letters/digits separated by hyphens (e.g. BC-XXXX-XXXX-XXXX; trial codes look like TRIAL-2026).", "① 代码格式：输入的代码不是用连字符（-）分隔的英文数字（例：BC-XXXX-XXXX-XXXX；体验用如 TRIAL-2026）。", "① Formato: el código no son letras/dígitos separados por guiones (ej. BC-XXXX-XXXX-XXXX; los de prueba son como TRIAL-2026).")
+          fmt ? M("① コードの形：いま入っているコードは、英数字をハイフン（-）で区切った形（例：BC-XXXX-XXXX-XXXX・体験用は ABCDE-9999 のような形）になっていません。", "① Code format: the code you entered is not letters/digits separated by hyphens (e.g. BC-XXXX-XXXX-XXXX; trial codes look like ABCDE-9999).", "① 代码格式：输入的代码不是用连字符（-）分隔的英文数字（例：BC-XXXX-XXXX-XXXX；体验用如 ABCDE-9999）。", "① Formato: el código no son letras/dígitos separados por guiones (ej. BC-XXXX-XXXX-XXXX; los de prueba son como ABCDE-9999).")
             : M("① コード：ハイフンの位置と、まぎらわしい文字（0 と O、1 と I）", "① Code: hyphen positions and look-alike characters (0/O, 1/I)", "① 代码：连字符的位置和易混淆的字符（0 与 O、1 与 I）", "① Código: posición de los guiones y caracteres parecidos (0/O, 1/I)"),
           M("② ご担当者名：招待状・申し込みのときの氏名（体験用のコードでも、登録されたお名前があれば照らし合わせます）", "② Name: the name on your invitation or application (trial codes are also checked against registered names, if any)", "② 负责人姓名：邀请函或申请时的姓名（体验用代码如有登记姓名也会核对）", "② Nombre: el de la invitación o solicitud (los códigos de prueba también se cotejan si hay nombres registrados)")
         ];

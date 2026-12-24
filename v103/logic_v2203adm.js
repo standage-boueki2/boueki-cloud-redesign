@@ -129,7 +129,7 @@ function v103admExempt(code) {
     const R = (typeof V63A !== "undefined" && V63A && V63A.adm) || null;   // eslint-disable-line no-undef
     const y = R && (R.accts || []).find((z) => z && z.code === code);
     if (y && (y.pub || y.demo)) return true;
-    return /^(TRIAL-2026|FWD-2026)$/.test(String(code || ""));
+    return !!window.BCPUB && /^[tf]$/.test(window.BCPUB.k(code));
   } catch (e) { return false; }
 }
 window.V103admPeople = function () {

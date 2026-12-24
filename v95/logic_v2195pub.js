@@ -1,5 +1,5 @@
 /* ═══ 21.95 分野 pub（2026-11-17 決め D16＝No.501・大森さん「全部推奨」）＝ログイン画面の1行 ═══
-   共通のコード（TRIAL-2026・FWD-2026・BC-MIDORI-24・BC-KAKO-77）とデモ用のコード（同期サーバーの DEMO_CODES）は、
+   共通のコード（体験用コード・体験用コード（物流）・見本コード1・見本コード2）とデモ用のコード（同期サーバーの DEMO_CODES）は、
    同期サーバーが名前を確かめない（記録の名前に「（自己申告）」を付ける＝同期サーバー d95）。そのことを、ログイン画面の
    「ご担当者名」の欄の下に1行で出す。
    ・共通のコード：入力した時点で出す（コードは公開しているもの）
@@ -8,7 +8,7 @@
    ・普通のコード：出さない
    土台と、ほかの層の関数は書き換えない（syncCall は控えてから包む）。 */
 var V95PUB = window.V95PUB = { v: "21.95", seen: {}, n: { paint: 0, srv: 0 }, err: [] };
-const V95PUB_CODES = { "TRIAL-2026": 1, "FWD-2026": 1, "BC-MIDORI-24": 1, "BC-KAKO-77": 1 };
+const V95PUB_CODES = new Proxy({}, { get: (o, k) => (typeof k === "string" && window.BCPUB && window.BCPUB.is(k) ? 1 : undefined) });   /* 22.28.1：コードの文字は書かない（sec/sec_pre.js の BCPUB が計算した値で見分ける） */
 function v95pubErr(k, e) { try { V95PUB.err.push(k + ": " + String((e && e.message) || e).slice(0, 160)); if (V95PUB.err.length > 20) V95PUB.err.shift(); } catch (x) { /* 無視 */ } }
 function v95pubCode(s) { return String(s == null ? "" : s).replace(/[\s​-‍﻿]+/g, "").toUpperCase(); }
 function v95pubText() {

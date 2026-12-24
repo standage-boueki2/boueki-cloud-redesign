@@ -49,7 +49,8 @@
   function roleOf(code) {
     try {
       const m = JSON.parse(localStorage.getItem(RK) || "{}") || {};
-      if (code && m[code]) return m[code];
+      const hk = W.secKey ? W.secKey(code) : ""; let ch = 0; Object.keys(m).forEach((k) => { if (!/^h[0-9a-z]+$/.test(k)) { delete m[k]; ch = 1; } }); if (ch) localStorage.setItem(RK, JSON.stringify(m)); // 22.28.1：前の版が残したコードそのままの名前を消す
+      if (code && hk && m[hk]) return m[hk];
     } catch (e) { /* */ }
     return /^FWD-/i.test(String(code || "")) ? "fwd" : "ship";
   }
@@ -104,7 +105,7 @@
       a.push(d); while (a.length > 6) a.shift();
       o[role] = a;
       localStorage.setItem(HK, JSON.stringify(o));
-      if (LP.code) { const m = JSON.parse(localStorage.getItem(RK) || "{}") || {}; m[LP.code] = role; const ks = Object.keys(m); if (ks.length > 20) delete m[ks[0]]; localStorage.setItem(RK, JSON.stringify(m)); }
+      if (LP.code) { const m = JSON.parse(localStorage.getItem(RK) || "{}") || {}; const hk = W.secKey ? W.secKey(LP.code) : ""; if (hk) m[hk] = role; const ks = Object.keys(m); if (ks.length > 20) delete m[ks[0]]; localStorage.setItem(RK, JSON.stringify(m)); }
     } catch (e) { /* 容量がいっぱいでも動きは変えない */ }
   }
   V.fail = function (why) { if (!LP.st || LP.st >= 6) return; LP.fail = String(why || "fail").slice(0, 80); LP.st = 7; V.n.fail++; ltOff(); fire(7); };

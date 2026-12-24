@@ -655,7 +655,7 @@
   };
 
   /* ═════════ No.597 公式サイトの確かめ：取り置き・使い回し・続きから ═════════
-     上限（同期サーバー ob79Url_）：1アカウント1日 300社・共通／デモ用 60社（TRIAL-2026 は使う人全員で）・全体 3,000社・1分に4回。
+     上限（同期サーバー ob79Url_）：1アカウント1日 300社・共通／デモ用 60社（体験用コード は使う人全員で）・全体 3,000社・1分に4回。
      1回の依頼の社数が残りより多いと、全部まとめて断る（途中まで確かめない）。返事の left が残り。 */
   const SITEK = "bc20_v100_site", SITEDAYS = 14;
   function siteCache() { try { const o = JSON.parse(localStorage.getItem(SITEK) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }

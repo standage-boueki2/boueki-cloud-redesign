@@ -8,7 +8,7 @@
    F23 ボタンの名前「ログインする」→「会員ログイン」・「トライアルを開始する」→「体験を開始」（英中西も・案内の文の中の「」も）。opt.lgBtn
        入力例（placeholder）：項目名は欄の上の見出しに任せ、欄の中は例だけ（アクセスコード「例：BC-XXXX-XXXX-XXXX」・ご担当者名「招待状・申込時の氏名」・
        メールアドレスとパスワードは見出しがあるときは空）。文字は減る。opt.lgPh
-   F24 自動入力でアクセスコードの欄に氏名がつながった（例「TRIAL-2026 田中」「TRIAL-2026田中」）→ コードと氏名に分ける（氏名の欄が空なら氏名に入れる）。opt.lgAuto
+   F24 自動入力でアクセスコードの欄に氏名がつながった（例「体験用コード 田中」「体験用コード田中」）→ コードと氏名に分ける（氏名の欄が空なら氏名に入れる）。opt.lgAuto
    F25 商品を切り替える窓：会社ごとの見出しをやめ、商品を1つの並び（会社名は商品の2行目）に。窓を広げて PC では 14商品が1画面に入る。
        探す欄に例（抹茶、家具）・業種の言い換え（日用品→日用雑貨・中古品→中古 など）でも当たる。opt.flat・opt.find
    F26 並び順を固定：初めて見た順を覚え（端末ごと・アクセスコードごと）、選んだ後も同じ位置に同じ商品。いまの会社を先頭に動かさない。
@@ -384,7 +384,8 @@
   let ORD = null, ORDK = "";
   const sesCode = () => { try { return typeof SES !== "undefined" && SES && SES.code ? String(SES.code) : ""; } catch (e) { return ""; } }; // eslint-disable-line no-undef
   function ordLoad() {
-    const k = "v126flow_ord_" + sesCode();
+    const c0 = sesCode(), k = "v126flow_ord_" + (window.secKey ? window.secKey(c0) : "");
+    try { const o0 = c0 ? localStorage.getItem("v126flow_ord_" + c0) : null; if (o0 != null) { if (localStorage.getItem(k) == null) localStorage.setItem(k, o0); localStorage.removeItem("v126flow_ord_" + c0); } } catch (e) { /* 前の版の控え（名前にコードが入っていた）を移して消す */ }
     if (ORD && ORDK === k) return;
     ORDK = k; ORD = [];
     try { const a = JSON.parse(localStorage.getItem(k) || "[]"); if (Array.isArray(a)) ORD = a.filter((x) => x && typeof x.k === "string").slice(0, 400); } catch (e) { ORD = []; }

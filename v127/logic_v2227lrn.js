@@ -400,7 +400,7 @@
   // AI への決まり（見せ方に関係なく、いつも）
   const KB_SAFE = "・STANDAGE 一次情報（現場の記録）は、文をそのまま書き写さず、一般的な言い方に直して使う。1社・1商品・1つの取引に絞れる特徴（珍しい仕様や品目・年商・店の数・独占の数量・取引の金額・受賞・提携先など）は、答えにも、会社を選んだ理由にも書かない。国は書いてよいが、時期・場所・相手の業種は広い言い方にする（例：「中東の食品の商談では、少量から始めたいという声があります」）";
   V.KB_SAFE = KB_SAFE;
-  const RX_KBQ = /(?:STANDAGE 一次情報|STANDAGE の現場の聞き書き)[^\n]{0,120}\n+(?:- \[|\[S1\])/;
+  const RX_KBQ = /(?:STANDAGE 一次情報|STANDAGE の現場の聞き書き)[^\n]{0,120}\n+(?:<<<外の文[^\n]*\n)?(?:- \[|\[S1\])/;
   V.kbSafeSys = (s) => {
     s = String(s); if (s.indexOf("【STANDAGE 一次情報の使い方") < 0 || s.indexOf(KB_SAFE) >= 0) return s;
     return s.replace(/・記録の国・時期・相手の業種を添える（例：[^\n]*?）。/, "・記録の国と分野を、広い言い方で添える。") + "\n" + KB_SAFE;
@@ -408,12 +408,24 @@
   V.kbSafeQ = (q, opts) => (typeof q === "string" && (RX_KBQ.test(q) || RX_KBQ.test(String((opts && opts.sys) || ""))) && q.indexOf(KB_SAFE) < 0 && String((opts && opts.sys) || "").indexOf(KB_SAFE) < 0 ? V.place(q, "\n=== 現場の記録の書き方 ===\n" + KB_SAFE) : q);
   // それでも AI が記録の文をそのまま写した時：写した所（続けて 24字以上）だけを言い換える
   V.kbBodies = (t) => { const o = []; try { ((V66KB.ctx || {}).items || []).forEach((c) => { if (c && c.x) o.push(String(c.x)); }); } catch (e) { /* 無し */ } if (RX_KBQ.test(t)) String(t).replace(/^(?:- \[[^\]\n]*\]|\[S\d+\] [^：\n]*：) ?(?:（聞き書き・公的な確かめが要る）)?(.{24,})$/gm, (m, x) => { o.push(x); return m; }); return Array.from(new Set(o)).slice(0, 40); }; // eslint-disable-line no-undef
-  V.uncopy = (txt, B) => {
-    let t = String(txt), n = 0;
-    B.forEach((x) => { for (let i = 0; i + 24 <= x.length; i += 6) { let p = t.indexOf(x.slice(i, i + 24)); if (p < 0) continue; let a = i, e = i + 24, q = p + 24; while (a > 0 && p > 0 && x[a - 1] === t[p - 1]) { a--; p--; } while (e < x.length && q < t.length && x[e] === t[q]) { e++; q++; } while (q < t.length && !/[。\n"\[（(<|]/.test(t[q]) && q - p < 400) q++; t = t.slice(0, p) + "似た声があります" + t.slice(q); n++; i = e; } });
+  // 22.28.1：文字の幅・空白・記号の違いをそろえてから比べる（1字ずつ空けた写し・改行で切った写し・記号だけ変えた写しも見つける）。お客様の登録や質問に同じ言葉があるときは伏せない
+  const unNorm = (s) => { const o = [], m = []; Array.from(String(s)).reduce((i, c) => { let d = c; try { d = c.normalize("NFKC"); } catch (e) { /* そのまま */ } for (const x of d.toLowerCase()) if (!/[\s\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\u3000-\u3003\u3008-\u3011\u30fb!-\/:-@\[-`{-~‐-―‘-‟•…〜]/.test(x)) { o.push(x); m.push([i, i + c.length]); } return i + c.length; }, 0); return { s: o.join(""), n: o, m }; };
+  const UN = 14, RX_BIG = /\d[\d,.]*\s*(?:万|億|千)?\s*(?:円|ドル|米ドル|香港ドル|台湾ドル|ユーロ|元|バーツ|USD|HKD|JPY|EUR|店舗|社|個|本|袋|箱|枚|ケース|カートン|パレット|トン|kg|％|%)/gi;
+  V.uncopy = (txt, B, ctx) => {
+    let t = String(txt), n = 0; const own = ctx ? unNorm(B.reduce((a, x) => a.split(x).join(" "), String(ctx))).s : "";
+    B.forEach((x) => { const X = unNorm(x); if (X.n.length < UN) return; let T = unNorm(t), i = 0, g = 0;
+      while (i + UN <= X.n.length && g++ < 400) {
+        const w = X.n.slice(i, i + UN).join(""), at = own && own.indexOf(w) >= 0 ? -1 : T.s.indexOf(w); if (at < 0) { i += 2; continue; }
+        let p = Array.from(T.s.slice(0, at)).length, a = i, e = i + UN, q = p + UN;
+        while (a > 0 && p > 0 && X.n[a - 1] === T.n[p - 1]) { a--; p--; } while (e < X.n.length && q < T.n.length && X.n[e] === T.n[q]) { e++; q++; }
+        let s0 = T.m[p][0], s1 = T.m[q - 1][1]; while (s1 < t.length && !/[。\n"\[（(<|]/.test(t[s1]) && s1 - s0 < 400) s1++;
+        t = t.slice(0, s0) + "似た声があります" + t.slice(s1); n++; i = e; T = unNorm(t); } });
+    // 言い換え・翻訳でも、カードにだけある大きな数（取引の金額・数量・店の数など）は出さない
+    const has = (s, k) => k && s.indexOf(k) >= 0, big = new Set(); B.forEach((x) => { (String(x).match(RX_BIG) || []).forEach((v) => { const d = unNorm(v).s.replace(/[^\d]/g, ""); if ((d.length >= 3 || /[万億]/.test(v)) && !has(own, d)) big.add(d); }); });
+    if (big.size && ctx) t = t.replace(/(約\s*)?(?:US\$|HK\$|NT\$|[$¥￥€£])?\s?\d[\d,.]*(?:\s*(?:万|億|千))?\s*(?:円|ドル|米ドル|香港ドル|台湾ドル|ユーロ|元|バーツ|USD|HKD|JPY|EUR|店舗|社|個|本|袋|箱|枚|ケース|カートン|パレット|トン|kg|％|%|stores?|shops?|pcs|pieces|units?|bags?|bottles?|cartons?|dollars?|yen)/gi, (v) => { const d = unNorm(v).s.replace(/[^\d]/g, ""); if (!big.has(d)) return v; n++; return "（数は伏せています）"; });
     if (n) cnt("kbCopy", n); return t;
   };
-  V.uncopyAns = (r, B) => { try { if (!B.length || !plainOn()) return r; if (typeof r === "string") return V.uncopy(r, B); if (r && typeof r.txt === "string") { const t = V.uncopy(r.txt, B); return t === r.txt ? r : Object.assign({}, r, { txt: t }); } } catch (e) { err("uncopy", e); } return r; };
+  V.uncopyAns = (r, B, ctx) => { try { if (!B.length) return r; if (typeof r === "string") return V.uncopy(r, B, ctx); if (r && typeof r.txt === "string") { const t = V.uncopy(r.txt, B, ctx); return t === r.txt ? r : Object.assign({}, r, { txt: t }); } } catch (e) { err("uncopy", e); } return r; };
 
   /* ═════════ learn-05：預けた書類の中身を、この端末の中で読む ═════════ */
   const D_CH = 4000, D_ALL = 80000;
@@ -720,11 +732,11 @@
   const thOf = (q) => { const m = /（ID ([^）\s]{1,60})）/.exec(after(q, "=== 相手", 400)); if (!m) return null; try { return (W.dmThreads() || {})[m[1]] || null; } catch (e) { return null; } };
   V.mailPts = (th, n) => { const L = (Array.isArray(th && th.v83mem) ? th.v83mem : []).slice(-(n || 6)); if (!L.length || !fn("v83mPtsLine")) return ""; return L.map((x) => "・" + day(x.at) + " " + (x.dir === "me" ? "自社→相手" : "相手→自社") + "：" + cut(W.v83mPtsLine(x.pts), 220)).filter((s) => !/：$/.test(s)).join("\n"); };
   const std = (q) => { try { return on("std") && fn("v33KbCtx") ? String(W.v33KbCtx(q) || "").trim() : ""; } catch (e) { return ""; } };
-  V.digest = (k, q) => {
+  V.digest = (k, q, web) => {
     const a = V.askOf(k, q), c = ctyOf(k, q), outw = !!RX_OUT[k], P = [], F = [], X = []; let n = 0;
     const add = (A, s) => { s = String(s || "").trim(); if (!s) return; const r = D_MAX - n; if (r < 60) return; if (s.length > r) s = s.slice(0, r).replace(/\n[^\n]*$/, "") || s.slice(0, r); A.push(s); n += s.length; };
     if (on("taught")) {
-      const L = V.taughtPick(a, 8, k === "rr" || k === "tdl" ? 4 : 6, outw ? 900 : 1000, (o) => !isDeckOk(o.x) && !(outw && (RX_COST.test(o.x.txt) || (!o.own && !RX_RULE.test(o.x.txt))))), J = (A) => A.map((o) => V.taughtLine(o)).join("\n");
+      const L = V.taughtPick(a, 8, k === "rr" || k === "tdl" ? 4 : 6, outw ? 900 : 1000, (o) => !isDeckOk(o.x) && !(web && RX_COST.test(o.x.txt)) && !(outw && (RX_COST.test(o.x.txt) || (!o.own && !RX_RULE.test(o.x.txt))))), J = (A) => A.map((o) => V.taughtLine(o)).join("\n");
       if (!outw) add(P, J(L)); else { add(P, J(L.filter((o) => RX_RULE.test(o.x.txt)))); const f = J(L.filter((o) => !RX_RULE.test(o.x.txt))); if (f) add(F, "【担当者が教えた事実（登録データより新しい。本文に使ってよい）】\n" + f); }
     }
     if (k === "rp" || k === "rpo") { const m = V.mailPts(thOf(q), 6); if (m) add(X, "【この相手とのやり取りの要点（担当者が確かめた物）】\n" + clean(m)); }
@@ -732,7 +744,7 @@
     if (k !== "rq" && k !== "rr") add(P, V.lost(c, !outw && k !== "list"));
     if (k === "list" || k === "tdl" || k === "cty") add(P, V.reach(c));
     if (k === "list" || k === "td" || k === "tdl") add(P, V.skips());
-    if (on("docs") && k !== "tdl") { const d = V.docCtx(a, outw || k === "list" ? "pub" : "in", Math.min(900, D_MAX - n)); if (d) add(X, "【預けた書類の中身（抜粋）】\n" + clean(d)); }
+    if (on("docs") && k !== "tdl") { const d = V.docCtx(a, outw || web || k === "list" ? "pub" : "in", Math.min(900, D_MAX - n)); if (d) add(X, "【預けた書類の中身（抜粋）】\n" + clean(d)); }
     if (k === "rq" || k === "rr" || k === "cty") add(F, std(a));
     if (k === "td" || k === "tdl") { try { const m = fn("v83mCtx") ? String(W.v83mCtx() || "").trim() : ""; if (m) add(X, clean(m)); } catch (e) { /* 無し */ } }
     if (!P.length && !F.length && !X.length) return "";
@@ -784,11 +796,11 @@
     try {
       if (on("digest") && typeof q === "string" && q.indexOf("=== 学びの要点") < 0 && q.indexOf("=== 社内の覚え書き") < 0) {
         k = V.kindOf(q, opts);
-        if (k) { const d = V.digest(k, q); if (d) { a = [V.place(String(a[0]), d)].concat([].slice.call(arguments, 1)); cnt("dig_" + k); V.last = { k, len: d.length, at: Date.now() }; } }
+        if (k) { const d = V.digest(k, q, !(opts && opts.noWeb)); if (d) { a = [V.place(String(a[0]), d)].concat([].slice.call(arguments, 1)); cnt("dig_" + k); V.last = { k, len: d.length, at: Date.now() }; } }
       }
     } catch (e) { err("dig", e); }
     let r = o.apply(this, a);
-    try { const B = plainOn() ? V.kbBodies(String(q) + "\n" + String((opts && opts.sys) || "")) : []; if (B.length && r && typeof r.then === "function") r = r.then((x) => V.uncopyAns(x, B)); } catch (e) { err("copy", e); }
+    try { const cx = String(a[0]) + "\n" + String((opts && opts.sys) || ""), B = V.kbBodies(cx); if (B.length && r && typeof r.then === "function") r = r.then((x) => V.uncopyAns(x, B, cx)); } catch (e) { err("copy", e); }
     if (!RX_OUT[k] || !on("guard")) return r;
     return Promise.resolve(r).then((x) => { try { return V.guardAns(k, String(q) + "\n" + String((opts && opts.sys) || ""), x); } catch (e) { err("guard", e); return x; } });
   });

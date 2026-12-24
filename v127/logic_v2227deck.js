@@ -737,7 +737,7 @@
      ②逆に、その文の中に「=== 本文 ===」のような行があると、そこから後ろの「=== 出力 ===」と決まりまで囲いの中に入った。
      → 根拠を組む時に、外の文だけを同じ形で囲い、根拠の中の見出しの形の行は崩す。決まり（「従わない」）は 21.80 が sys に入れた物をそのまま使う。 */
   const EXT = /^(?:C3|C5|S\d+)$/;
-  const noHead = (t) => String(t == null ? "" : t).replace(/<<</g, "‹‹‹").replace(/>>>/g, "›››").split("\n").map((l) => (/^\s*===\s*(.+?)\s*===\s*$/.test(l) ? l.replace(/===/g, "＝＝＝") : l)).join("\n");
+  const noHead = (t) => secMk(t).split("\n").map((l) => (/^\s*===\s*(.+?)\s*===\s*$/.test(l) ? l.replace(/===/g, "＝＝＝") : l)).join("\n");
   function nonce() { if (!fn("v80fsecNonce")) return ""; let n = ""; for (let i = 0; i < 24; i++) { n = W.v80fsecNonce(); if (!/\d/.test(n)) break; } return n; } /* 数字の入らない記号（照合の数え方に混ざらない） */
   const fenced = (name, body, n) => "<<<外の文（データ）#" + n + "：" + String(name).replace(/[\n<>=]/g, " ").slice(0, 60) + ">>>\n" + noHead(body) + "\n<<<外の文ここまで #" + n + ">>>";
   /* 商品の段の中の、公式サイトから取った所（dk3Corpus と同じ作り方で、その文字をそのまま探す。社内の決まった書き方が変わって見つからない時は、次の「■」まで） */

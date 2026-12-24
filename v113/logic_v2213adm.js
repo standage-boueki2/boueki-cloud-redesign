@@ -144,8 +144,8 @@
      同期サーバー（gas230）の決まり：
        毎朝8時のまとめ（digestRun_）＝配信ジョブがある・通知が有効・宛先がある・要対応がある・アカウントが有効（st=active・期限内）・体験用の共通コード（PUBLIC_CODES）でない
        バイヤーの返信のお知らせ（mailWatch_・15分ごと）＝ジョブがある・メール中継が ON・通知が有効・宛先がある・アカウントが有効・体験用の共通コードでない
-     体験用の共通コードは同期サーバーの PUBLIC_CODES（TRIAL-2026・FWD-2026・BC-MIDORI-24・BC-KAKO-77）。同期サーバーの設定で足したコードはここでは分からない。 */
-  V.PUB = ["TRIAL-2026", "FWD-2026", "BC-MIDORI-24", "BC-KAKO-77"];
+     体験用の共通コードは同期サーバーの PUBLIC_CODES（体験用コード・体験用コード（物流）・見本コード1・見本コード2）。同期サーバーの設定で足したコードはここでは分からない。 */
+  V.PUB = { indexOf: (s) => (window.BCPUB && window.BCPUB.is(s) ? 0 : -1) };
   V.dig = V.dig || null;   /* { r, at } digest_status の答え */
   V.ping = V.ping || null; /* { r, at } ping の答え（管理者の項目があるとき） */
   wrapG("syncCall", (o) => function (op, body) {

@@ -568,7 +568,7 @@
     bar.insertBefore(sp, btn || null);
     cnt("fwdbar");
   }
-  /* N14（本番で確かめた結果）：物流会社（FWD-2026）の画面には上の帯（#v57demobar）も 21.69 の注記も出ていなかった。
+  /* N14（本番で確かめた結果）：物流会社（体験用コード（物流））の画面には上の帯（#v57demobar）も 21.69 の注記も出ていなかった。
      → 見積受信箱の「依頼一覧」の見出しの下に、ログアウトで消えるもの・消えないものを1行で（体験の世界の物流会社の画面だけ） */
   function paintFwdLogout(w) {
     const t = inboxTable(w); if (!t) return;

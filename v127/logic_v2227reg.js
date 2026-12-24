@@ -364,7 +364,7 @@
     } catch (e) { err("std", e); }
     return out;
   };
-  const defang = (s) => String(s || "").replace(/===/g, "＝＝＝").replace(/<<</g, "‹‹‹").replace(/>>>/g, "›››").replace(/\[\[/g, "［［");
+  const defang = (s) => secMk(s || "").replace(/===/g, "＝＝＝").replace(/\[\[/g, "［［");
   V.stdTxt = function (c, d) { try { if (!on("std")) return ""; const L = V.stdPick(c, d).ok; V.stdUsed = { c, n: L.length, at: Date.now() }; return L.length ? "\nSTANDAGE が公的なページで確かめた知識（手がかり）：\n" + L.map((x) => "・" + defang((x.q ? x.q + " → " : "") + x.a) + "／ページ " + x.u + "／確かめた日 " + x.at).join("\n") : ""; } catch (e) { err("stdTxt", e); return ""; } };
   const STDR = "「データ」の終わりに「STANDAGE が公的なページで確かめた知識」がある時は、その URL のページも開いて、今も同じかを確かめ、ページで確かめられた分だけを書いてください（知識の文をそのまま写さない・違っていたらページの方を書く）。";
   // 全部の知識を、いまの商品と国ごとに点検する（食い違いの一覧）

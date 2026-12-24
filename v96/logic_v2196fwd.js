@@ -435,7 +435,7 @@ if (typeof v90fRateLine === "function") {
    No.521 見本データの B/L の HS（日本酒に 22.08）を 2206.00 に直す
    ══════════════════════════════════════════════════════════════════════ */
 var V96F_SAKE_HS = "2206.00";
-var V96F_PUBRE = /^(TRIAL-2026|FWD-2026|BC-MIDORI-24|BC-KAKO-77)/;
+var V96F_PUBRE = { test: (s) => !!(window.BCPUB && window.BCPUB.is(s)) };
 /* 見本・体験用のアカウント（共通のコード＝体験用・デモ用アカウント＝初期状態がサーバーの見本） */
 function v96fSmpAcct() {
   try { if (typeof window.v57demoOn === "function" && window.v57demoOn()) return true; } catch (e) { v96fErr("demo", e); }

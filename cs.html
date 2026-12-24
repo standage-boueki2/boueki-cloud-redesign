@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><base target="_blank">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZEcwnKz6sbc46rfTvyclUVBLGqmw8fA4e+0O3ezHps4=' 'sha256-EqTofKnDzjhx7YC75zSbtUPVTm8Kuy989rDbSVzGRLQ=' 'sha256-6aBHxx2Fm3nLOU8JwJhZuk0lUGFm6jHSCE7nOgCOQNo=' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><base target="_blank">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STANDAGE 通関統計エクスプローラー（網羅版）</title>
@@ -157,14 +157,14 @@ footer b{color:var(--ink2)}footer .src{margin-top:8px}
       <div class="ctrl-group"><label>対象年</label><div class="toggle year" id="yearToggle"></div></div>
       <div class="ctrl-group"><label>貿易フロー</label>
         <div class="toggle flow" id="flowToggle">
-          <button data-v="M" onclick="setFlow('M')">輸入</button>
-          <button data-v="X" class="on" onclick="setFlow('X')">輸出</button>
+          <button data-v="M" data-csact="setFlow('M')">輸入</button>
+          <button data-v="X" class="on" data-csact="setFlow('X')">輸出</button>
         </div>
       </div>
       <div class="ctrl-group"><label>通貨</label>
         <div class="toggle" id="curToggle">
-          <button data-v="USD" class="on" onclick="setCur('USD')">USD（原データ）</button>
-          <button data-v="JPY" onclick="setCur('JPY')">円（概算）</button>
+          <button data-v="USD" class="on" data-csact="setCur('USD')">USD（原データ）</button>
+          <button data-v="JPY" data-csact="setCur('JPY')">円（概算）</button>
         </div>
       </div>
     </div>
@@ -192,10 +192,10 @@ footer b{color:var(--ink2)}footer .src{margin-top:8px}
       <div class="row-between">
         <div><h3><span class="dot"></span>年次推移（日本・対 世界全体）</h3><div class="cap" id="trendCap"></div></div>
         <div class="mini-toggle" id="trendMetric">
-          <button data-v="value" class="on" onclick="setTrendMetric('value')">金額</button>
-          <button data-v="qty" onclick="setTrendMetric('qty')">数量</button>
-          <button data-v="upkg" onclick="setTrendMetric('upkg')">単価/kg</button>
-          <button data-v="upunit" onclick="setTrendMetric('upunit')">単価/単位</button>
+          <button data-v="value" class="on" data-csact="setTrendMetric('value')">金額</button>
+          <button data-v="qty" data-csact="setTrendMetric('qty')">数量</button>
+          <button data-v="upkg" data-csact="setTrendMetric('upkg')">単価/kg</button>
+          <button data-v="upunit" data-csact="setTrendMetric('upunit')">単価/単位</button>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--teal)"></i>輸入</span><span><i style="background:var(--o500)"></i>輸出</span></div>
@@ -228,16 +228,16 @@ footer b{color:var(--ink2)}footer .src{margin-top:8px}
     <div class="card">
       <div class="row-between" style="margin-bottom:14px">
         <div><h3><span class="dot"></span>相手国別 明細テーブル</h3><div class="cap" style="margin-bottom:0">日本 ｜ <span class="curYear"></span>年 ｜ 列ヘッダーで並べ替え</div></div>
-        <button class="dlbtn" onclick="downloadCSV()">&#11015; CSVダウンロード</button>
+        <button class="dlbtn" data-csact="downloadCSV()">&#11015; CSVダウンロード</button>
       </div>
       <div class="table-wrap"><table class="main" id="dataTable">
         <thead><tr>
-          <th onclick="sortTable('name')">相手国<span class="ar">&#8645;</span></th>
-          <th onclick="sortTable('flow')">区分<span class="ar">&#8645;</span></th>
-          <th onclick="sortTable('value')">金額<span class="ar">&#8645;</span></th>
-          <th onclick="sortTable('qty')">数量<span class="ar">&#8645;</span></th>
-          <th onclick="sortTable('upkg')">単価/kg<span class="ar">&#8645;</span></th>
-          <th onclick="sortTable('upunit')">単価/単位<span class="ar">&#8645;</span></th>
+          <th data-csact="sortTable('name')">相手国<span class="ar">&#8645;</span></th>
+          <th data-csact="sortTable('flow')">区分<span class="ar">&#8645;</span></th>
+          <th data-csact="sortTable('value')">金額<span class="ar">&#8645;</span></th>
+          <th data-csact="sortTable('qty')">数量<span class="ar">&#8645;</span></th>
+          <th data-csact="sortTable('upkg')">単価/kg<span class="ar">&#8645;</span></th>
+          <th data-csact="sortTable('upunit')">単価/単位<span class="ar">&#8645;</span></th>
         </tr></thead>
         <tbody id="tableBody"></tbody>
       </table></div>
@@ -275,8 +275,8 @@ function init(){
   const cf=document.getElementById("catfilter");
   const counts={}; CAT_ORDER.forEach(c=>counts[c]=0);
   Object.values(HS_META).forEach(m=>{if(counts[m.cat]!=null)counts[m.cat]++;});
-  let chips='<button class="catbtn" data-c="all" onclick="setCat(\'all\')">すべて<span class="n">'+Object.keys(HS_META).length+'品目</span></button>';
-  CAT_ORDER.forEach(c=>{const cc=catCustomerCount(c);chips+='<button class="catbtn" data-c="'+c+'" onclick="setCat(\''+c+'\')">'+c+'<span class="n">'+(cc?cc+'社/':'')+counts[c]+'品目</span></button>';});
+  let chips='<button class="catbtn" data-c="all" data-csact="setCat(\'all\')">すべて<span class="n">'+Object.keys(HS_META).length+'品目</span></button>';
+  CAT_ORDER.forEach(c=>{const cc=catCustomerCount(c);chips+='<button class="catbtn" data-c="'+c+'" data-csact="setCat(\''+c+'\')">'+c+'<span class="n">'+(cc?cc+'社/':'')+counts[c]+'品目</span></button>';});
   cf.innerHTML=chips;
   document.getElementById("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderCatalog();});
   setCat("食品");
@@ -305,7 +305,7 @@ function renderCatalog(){
       html+='<div class="subgroup"><div class="subt">'+sub+'</div><div class="items">';
       items.forEach(e=>{
         const nd=hasData(e.hs)?"":" nodata";
-        html+='<div class="item'+nd+(e.hs===curHs?" sel":"")+'" onclick="selectProduct(\''+e.hs+'\')">'+e.m.ja+' <span class="hs">'+e.hs+'</span></div>';
+        html+='<div class="item'+nd+(e.hs===curHs?" sel":"")+'" data-csact="selectProduct(\''+e.hs+'\')">'+e.m.ja+' <span class="hs">'+e.hs+'</span></div>';
       });
       html+='</div></div>';
     });
@@ -339,7 +339,7 @@ function selectProduct(hs){
   try{const el=document.getElementById("detail");if(el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
 }
 function buildYearToggle(){const ys=availYears(curHs),box=document.getElementById("yearToggle");
-  box.innerHTML=ys.map(y=>'<button data-v="'+y+'" class="'+(y===year?"on":"")+'" onclick="setYear(\''+y+'\')">'+y+'年</button>').join("");}
+  box.innerHTML=ys.map(y=>'<button data-v="'+y+'" class="'+(y===year?"on":"")+'" data-csact="setYear(\''+y+'\')">'+y+'年</button>').join("");}
 function setYear(y){year=y;document.querySelectorAll("#yearToggle button").forEach(b=>b.classList.toggle("on",b.dataset.v===y));renderYearViews();}
 function isPrelim(y){return parseInt(y,10)>=2025;}
 function yl(y){return y==="2026H1"?"2026年1-6月":y+"年";}
@@ -454,6 +454,7 @@ function downloadCSV(){if(!curHs||!hasData(curHs))return;buildRows();sortRows();
   let csv="HSコード,品目,カテゴリ,対象年,相手国,区分,金額(USD),数量("+u+"),正味重量(kg),単価/kg(USD),単価/単位(USD)\n";
   tableRows.forEach(r=>{csv+=[curHs,'"'+HS_META[curHs].ja+'"',HS_META[curHs].cat,year,r.name,FLOW_LABEL[r.flow],r.value?r.value.toFixed(0):"",r.qty||"",r.nw||"",r.upkg?r.upkg.toFixed(3):"",r.upunit?r.upunit.toFixed(4):""].join(",")+"\n";});
   const blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="STANDAGE_通関統計_"+curHs+"_"+year+".csv";a.click();}
+document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("[data-csact]");if(!b)return;var m=/^(downloadCSV|selectProduct|setCat|setCur|setFlow|setTrendMetric|setYear|sortTable)\((?:'([^'<>"]{0,60})')?\)$/.exec(b.getAttribute("data-csact")||"");if(!m)return;var F={downloadCSV:downloadCSV,selectProduct:selectProduct,setCat:setCat,setCur:setCur,setFlow:setFlow,setTrendMetric:setTrendMetric,setYear:setYear,sortTable:sortTable};F[m[1]](m[2]);});
 init();
 </script>
 <script>/*__bcHook*/window.__bcEmbed=1;window.addEventListener("message",function(e){try{if(e.source!==window.parent)return;var d=e.data||{};if(d&&d.hs&&typeof selectProduct==="function"){if(typeof setCat==="function")setCat("all");var P=Element.prototype,orig=P.scrollIntoView;P.scrollIntoView=function(){};try{selectProduct(String(d.hs));}finally{P.scrollIntoView=orig;}window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0);},80);}}catch(err){}});</script><script>/*__v801cs*/(function(){try{var YL=function(y){y=String(y);return /H1$/.test(y)?y.replace("H1","年上期（1-6月）"):/H2$/.test(y)?y.replace("H2","年下期（7-12月）"):y+"年";};var R=null;function rng(){if(R)return R;var n=0,ys={},an={},tot=0;try{for(var k in RAW_DATA){tot++;var d=RAW_DATA[k]||{};var pk=Object.keys(d.partners||{});if(pk.length){n++;pk.forEach(function(y){ys[y]=1;});}Object.keys(d.annual||{}).forEach(function(y){an[y]=1;});}}catch(e){}var py=Object.keys(ys).sort();var half=Object.keys(an).sort().filter(function(y){return /H\d$/.test(y)&&!ys[y];});R={n:n,tot:tot,py:py,half:half};return R;}function span(a){return !a.length?"":a.length===1?YL(a[0]):(a.every(function(y){return /^\d{4}$/.test(y);})?a[0]+"〜"+a[a.length-1]+"年":a.map(YL).join("・"));}function why(){var r=rng();var d=(typeof curHs!=="undefined"&&curHs&&RAW_DATA[curHs])||{};var pk=Object.keys(d.partners||{}).sort();var hs=(typeof curHs!=="undefined"&&curHs)?String(curHs):"";var hf=hs.length===6?hs.slice(0,4)+"."+hs.slice(4):hs;var me=pk.length?"この品目の国別の明細は "+span(pk)+" だけです。":"この品目（HS "+hf+"）は、国別の明細が1年もありません（世界の合計だけ）。";return me+"（内蔵の統計の範囲：国別の明細があるのは "+r.tot+"品目のうち "+r.n+"品目・"+span(r.py)+(r.half.length?"。"+r.half.map(YL).join("・")+"はどの品目も世界の合計だけ":"")+"）";}function fx(id,what,long){var w=document.getElementById(id);if(!w)return;var nd=w.querySelector(".nodata");if(!nd||nd.getAttribute("data-v801"))return;var y=(typeof year!=="undefined")?year:"";nd.textContent=YL(y)+"の"+what+"はありません。"+(long?why():"");nd.setAttribute("data-v801","1");}function fxT(){var tb=document.getElementById("tableBody");if(!tb)return;var td=tb.querySelector("td[colspan]");if(!td||td.getAttribute("data-v801")||!/明細はありません/.test(td.textContent))return;var y=(typeof year!=="undefined")?year:"";td.textContent=YL(y)+"の相手国別（ベトナムなど）の明細はありません。"+why();td.setAttribute("data-v801","1");}function all(){try{fx("countryWrap","相手国別（ベトナムなど）の明細",1);fx("priceWrap","相手国別の単価",0);fx("worldWrap","世界概況（国別）",0);fxT();}catch(e){}}["renderCountry","renderPrice","renderWorld","renderTable"].forEach(function(f){try{var o=window[f];if(typeof o!=="function")return;window[f]=function(){var r=o.apply(this,arguments);all();return r;};}catch(e){}});window.__v801csFix=all;all();}catch(e){}})();</script></body>

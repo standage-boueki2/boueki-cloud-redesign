@@ -3,7 +3,7 @@
    データ（台帳・同期サーバー）は変えない。数え方と見せ方だけ。最後のエラーは window.V105ADM.err。
    切り替え：window.V105ADM.sw.{last, ppl, sec, first, spark, near, wait}（false でその直しを外す＝22.04 の表示）
 
-   ── No.708（新規）TRIAL-2026 の「最終利用」が場所で違う（7日以内の内訳 04:39・一覧と詳細 04:35・詳細の時系列の先頭 04:38。FWD-2026 は時系列 04:53・一覧 04:43）
+   ── No.708（新規）体験用コード の「最終利用」が場所で違う（7日以内の内訳 04:39・一覧と詳細 04:35・詳細の時系列の先頭 04:38。体験用コード（物流） は時系列 04:53・一覧 04:43）
      原因：「最終利用」を3つの場所が別の記録から出していた。
            ①一覧・詳細（index.html の renderAdmin・admDetail）＝本物の行の usage.lastActive（端末の操作の時刻・同期サーバーの記録と大きい方）
            ②「7日以内に利用」の内訳（22.03 の V103admAcct）＝重なりの行（端末の控え k…）も含めた lastActive のいちばん新しい時刻。
@@ -28,10 +28,10 @@
    ── No.667（改善どまり）初回利用は発行日、利用の記録の最初（2026/8/13 17:12）が発行（2026/8/21 16:51）より前・理由が要確認のまま・時系列にも残る
      原因（コードと記録で確かめた）：①同期サーバーの利用の記録（usage.json）はコードの鍵（kid）ごと。kid はコードの文字だけから決まる（PBKDF2）ので、
            同じコードを使った端末の記録はいつのものでも同じ記録にまとまり、初回は全部の端末のいちばん古い時刻（usageSave_ の first＝min）。
-           ②21.46.1（2026/10/12）より前のアプリは、体験用の共通コード（TRIAL-2026・FWD-2026・BC-MIDORI-24・BC-KAKO-77）を各端末が自分の台帳に
-           作っていた（aSeed：発行日＝その端末で最初に開いた時刻の2日前／FWD-2026 は更新のとき今の時刻）。同期サーバーの台帳の発行日は、その端末が
-           付けた日付がそのまま載ったもの（手元の模擬の台帳も 9/15 12:11＝-2日・BC-MIDORI-24 は -9日・BC-KAKO-77 は -20日と aSeed の形）。
-           ③体験版は 2026/8/13 から公開（旧 URL）。利用の記録の最初 8/13 17:12 は、台帳に載る前に端末で TRIAL-2026 を使った記録。
+           ②21.46.1（2026/10/12）より前のアプリは、体験用の共通コード（体験用コード・体験用コード（物流）・見本コード1・見本コード2）を各端末が自分の台帳に
+           作っていた（aSeed：発行日＝その端末で最初に開いた時刻の2日前／体験用コード（物流） は更新のとき今の時刻）。同期サーバーの台帳の発行日は、その端末が
+           付けた日付がそのまま載ったもの（手元の模擬の台帳も 9/15 12:11＝-2日・見本コード1 は -9日・見本コード2 は -20日と aSeed の形）。
+           ③体験版は 2026/8/13 から公開（旧 URL）。利用の記録の最初 8/13 17:12 は、台帳に載る前に端末で 体験用コード を使った記録。
            22.04 の注記は①の仕組みだけで、なぜこのコードで起きるか（②）を書いていなかった。時系列も同じ一覧に「発行より前」として並べていた。
      直し：理由を、コードの種類（体験用の共通コード）・台帳の変更履歴（削除と発行し直し）・日数の差から、利用者に分かる言葉で書く（V104ADM.firstWhy を包む）。
            時系列は「台帳に発行」より前の記録を、下の「台帳に載る前の記録（同じコード）」の枠に分けて出す（同じ時系列に並べない）。
@@ -299,7 +299,7 @@
   };
 
   /* ══════════ No.667：発行より前の利用の記録の理由（利用者に分かる言葉で） ══════════ */
-  V.BUILTIN = /^(TRIAL-2026|FWD-2026|BC-MIDORI-24|BC-KAKO-77)$/;
+  V.BUILTIN = { test: (s) => !!(window.BCPUB && window.BCPUB.is(s)) };
   V.firstWhyBody = function (I) {
     if (!I) return "";
     const del = (I.dels || []).filter((t) => t <= I.created).pop() || 0;
@@ -311,10 +311,10 @@
       ` «Primer uso» muestra la fecha de emisión (${YmdHm(I.created)}); los registros anteriores se listan aparte en «Registros antes del registro».`);
     const key = M("同期サーバーの利用の記録は、コードの文字から決まる鍵ごとにまとまるので、同じコードを使った端末の記録は、台帳の行ができる前のものも入ります。", "The sync server keeps usage per key derived from the code text, so records from any device that used the same code are included, even from before the ledger row existed.", "同步服务器的使用记录按由代码文字决定的密钥汇总，因此使用同一代码的设备记录（包括台账行建立之前的）都会计入。", "El servidor agrupa el uso por una clave derivada del texto del código, así que incluye registros de cualquier equipo que usó el mismo código, incluso antes de existir la fila.");
     if (V.BUILTIN.test(String(I.code || ""))) {
-      return M(`21.46.1（2026/10/12）より前のアプリは、このコードを各端末が自分の台帳に作っていました（台帳の発行日 ${YmdHm(I.created)} も、端末が自動で付けた日付です）。利用の記録はコードの文字から決まる鍵ごとにまとまるので、台帳に載る前の利用（最初は ${YmdHm(I.first)}・発行日の ${dd}日前${I.code === "TRIAL-2026" ? "・体験版は 2026/8/13 から公開" : ""}）も入ります。`,
-        `Before 21.46.1 (2026/10/12) the app created this code in each device's own ledger (the ledger issue date ${YmdHm(I.created)} was also set automatically by a device). Usage is grouped per key derived from the code text, so use before the ledger (first: ${YmdHm(I.first)}, ${dd} days before issue${I.code === "TRIAL-2026" ? "; the trial has been public since 2026/8/13" : ""}) is included.`,
-        `21.46.1（2026/10/12）之前的应用会在各设备自己的台账中创建此代码（台账发放日 ${YmdHm(I.created)} 也是设备自动设置的日期）。使用记录按由代码文字决定的密钥汇总，因此包括登记台账之前的使用（最早 ${YmdHm(I.first)}・发放日前 ${dd} 天${I.code === "TRIAL-2026" ? "・体验版自 2026/8/13 起公开" : ""}）。`,
-        `Antes de 21.46.1 (2026/10/12) la app creaba este código en el registro de cada equipo (la fecha de emisión ${YmdHm(I.created)} también la puso un equipo). El uso se agrupa por una clave derivada del código, así que incluye el uso anterior al registro (primero: ${YmdHm(I.first)}, ${dd} días antes${I.code === "TRIAL-2026" ? "; la prueba es pública desde 2026/8/13" : ""}).`);
+      return M(`21.46.1（2026/10/12）より前のアプリは、このコードを各端末が自分の台帳に作っていました（台帳の発行日 ${YmdHm(I.created)} も、端末が自動で付けた日付です）。利用の記録はコードの文字から決まる鍵ごとにまとまるので、台帳に載る前の利用（最初は ${YmdHm(I.first)}・発行日の ${dd}日前${window.BCPUB && window.BCPUB.k(I.code) === "t" ? "・体験版は 2026/8/13 から公開" : ""}）も入ります。`,
+        `Before 21.46.1 (2026/10/12) the app created this code in each device's own ledger (the ledger issue date ${YmdHm(I.created)} was also set automatically by a device). Usage is grouped per key derived from the code text, so use before the ledger (first: ${YmdHm(I.first)}, ${dd} days before issue${window.BCPUB && window.BCPUB.k(I.code) === "t" ? "; the trial has been public since 2026/8/13" : ""}) is included.`,
+        `21.46.1（2026/10/12）之前的应用会在各设备自己的台账中创建此代码（台账发放日 ${YmdHm(I.created)} 也是设备自动设置的日期）。使用记录按由代码文字决定的密钥汇总，因此包括登记台账之前的使用（最早 ${YmdHm(I.first)}・发放日前 ${dd} 天${window.BCPUB && window.BCPUB.k(I.code) === "t" ? "・体验版自 2026/8/13 起公开" : ""}）。`,
+        `Antes de 21.46.1 (2026/10/12) la app creaba este código en el registro de cada equipo (la fecha de emisión ${YmdHm(I.created)} también la puso un equipo). El uso se agrupa por una clave derivada del código, así que incluye el uso anterior al registro (primero: ${YmdHm(I.first)}, ${dd} días antes${window.BCPUB && window.BCPUB.k(I.code) === "t" ? "; la prueba es pública desde 2026/8/13" : ""}).`);
     }
     if (del) {
       return M(`このコードは ${YmdHm(del)} に台帳から削除し、${YmdHm(add || I.created)} に同じコードで発行し直しています（台帳の変更履歴）。${key}削除する前の利用の記録（最初は ${YmdHm(I.first)}）も残っています。`,
