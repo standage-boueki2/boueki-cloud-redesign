@@ -554,3 +554,56 @@ html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:la
   html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy .v127g-top .v127g-ttl.v127g-ttl { font-size: 14px !important; line-height: 1.22 !important; }
   html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) body.dens-comfy .v127g-top .v127g-act .btn.btn { font-size: 14.5px !important; padding-left: 10px !important; padding-right: 10px !important; min-height: 38px !important; }
 }
+/* 22.29.6：規制調査：スマホ幅の英語・中国語・スペイン語（12/24）。文字は書き換えない */
+/* 長い説明を1行で切らない（全部出す。PC 幅でも） */
+html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #well#well .nnc.nnc, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well .nnc.nnc, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well .nnc.nnc { display: block !important; -webkit-line-clamp: none !important; line-clamp: none !important; overflow: visible !important; cursor: auto !important; }
+html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #well#well .nnc.nnc::before, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #well#well .nnc.nnc::before, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well .nnc.nnc::before { content: none !important; }
+@media (max-width:640px){
+  /* 工程の名前を単語の途中で切らない（4列 → 3列） */
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #rdjny#rdjny .k-jny-ol.k-jny-ol, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-ol.k-jny-ol, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en):not(.dz) #rdjny#rdjny .k-jny-ol.k-jny-ol, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es):not(.dz) #rdjny#rdjny .k-jny-ol.k-jny-ol { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #rdjny#rdjny .k-jny-li.k-jny-li .k-jny-nm, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-li.k-jny-li .k-jny-nm { overflow-wrap: break-word !important; max-width: 100% !important; }
+  /* 税の図：帯の中の札が切れる。英語・スペイン語は、名前と金額をすぐ下の色つきの一覧で読む */
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g-bar.v127g-bar > i, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(ja) .v127g-bar.v127g-bar > i { font-size: 13px !important; letter-spacing: -.04em !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v127g-bar.v127g-bar > i:not(:first-child), html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-bar.v127g-bar > i:not(:first-child) { content-visibility: hidden !important; font-size: 0 !important; }
+  /* 横に送る表：単語の途中で切らず、列を広げる */
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #well#well .tw td, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #well#well .tw th, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #well#well .tw td *, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well .tw td, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well .tw th, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #well#well .tw td * { overflow-wrap: break-word !important; word-break: normal !important; }
+}
+/* 「一部は日本語のまま」のお知らせ：スマホ幅では下の5分の1をふさぐ。開いた所では今までどおり出し、下へ読み進めたら引っ込める（上に戻ると出る） */
+@supports (animation-timeline: scroll()) {
+  @media (max-width:640px){
+    html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v92misc-tr#v92miscTr, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v92misc-tr#v92miscTr, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v92misc-tr#v92miscTr { animation: v127trOut 1ms linear both !important; animation-timeline: scroll(root block) !important; animation-range: 0px 500px !important; }
+  }
+}
+@keyframes v127trOut { 0%, 50% { opacity: 1; visibility: visible; } 51%, 100% { opacity: 0; visibility: hidden; } }
+/* 国ごとのまとめ表：スマホでは縦に積む形なのに、PC 用の最低の幅（680px）が残って右が切れていた（日本語でも同じ） */
+@media (max-width:640px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(ja) #v107cSum#v107cSum table.v107c-st, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #v107cSum#v107cSum table.v107c-st, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #v107cSum#v107cSum table.v107c-st, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #v107cSum#v107cSum table.v107c-st { min-width: 0 !important; width: 100% !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(ja) #v107cSum#v107cSum table.v107c-st td, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #v107cSum#v107cSum table.v107c-st td, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #v107cSum#v107cSum table.v107c-st td, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #v107cSum#v107cSum table.v107c-st td { white-space: normal !important; overflow-wrap: anywhere !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(ja) #v107cSum#v107cSum table.v107c-st td *, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #v107cSum#v107cSum table.v107c-st td *, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) #v107cSum#v107cSum table.v107c-st td *, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #v107cSum#v107cSum table.v107c-st td * { max-width: 100%; white-space: normal !important; }
+}
+/* 上の検索の札（スマホ幅）：CSS に日本語で書いてあったので、言語に合わせる（全部の画面） */
+html.rd:lang(en) .bar.k-bar2 #uxsearch::after { content: "Search"; }
+html.rd:lang(zh) .bar.k-bar2 #uxsearch::after { content: "搜索"; }
+html.rd:lang(es) .bar.k-bar2 #uxsearch::after { content: "Buscar"; }
+@media (max-width:640px){
+  /* 3列にした工程：下の段の「いまここ」の札が、上の段の数字に触れないように */
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) #rdjny#rdjny .k-jny-ol.k-jny-ol, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) #rdjny#rdjny .k-jny-ol.k-jny-ol { row-gap: 26px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.dz:lang(es) #rdjny#rdjny .k-jny-li.k-jny-li .k-jny-nm { font-size: 15px !important; letter-spacing: -.02em !important; }
+}
+/* 狭いスマホ（360px など）：金額・ボタンの欄が広すぎて、名前が単語の途中で折れる */
+@media (max-width:420px){
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v127g-leg.v127g-leg, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-leg.v127g-leg { grid-template-columns: 18px minmax(0, 1fr) auto !important; column-gap: 7px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v127g-leg.v127g-leg > span:not(.sq), html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-leg.v127g-leg > span:not(.sq) { font-size: 15px !important; letter-spacing: -.01em !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v127g-leg.v127g-leg > b, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-leg.v127g-leg > b { font-size: 15px !important; letter-spacing: -.02em !important; }
+}
+@media (max-width:420px){
+  /* ラベルの図：図を少し細くして、右の一覧の文の欄を広げる */
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v127g-lab.v127g-lab, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-lab.v127g-lab { grid-template-columns: 64px minmax(0, 1fr) !important; column-gap: 8px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v127g-lab.v127g-lab > svg, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-lab.v127g-lab > svg { width: 64px !important; height: auto !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v127g-lab.v127g-lab li, html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-lab.v127g-lab li { column-gap: 6px !important; }
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(en) .v127g-lab.v127g-lab li > span:not(.v127g-tick), html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(es) .v127g-lab.v127g-lab li > span:not(.v127g-tick) { font-size: 15px !important; letter-spacing: -.01em !important; }
+}
+@media (max-width:385px){
+  /* 税の図の札：小さいスマホでは枠が足りない（字は14px より小さくしない決まり）。2つ目からの札は出さない＝名前と金額は、すぐ下の色つきの一覧に全部ある */
+  html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(ja) .v127g-bar.v127g-bar.v127g-bar > i:not(:first-child), html.rd.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr.v127g-scr:lang(zh) .v127g-bar.v127g-bar.v127g-bar > i:not(:first-child) { content-visibility: hidden !important; font-size: 0 !important; }
+}
