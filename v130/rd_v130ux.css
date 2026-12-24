@@ -1,0 +1,68 @@
+/* 22.31 */
+
+/* ink：薄い字を読める濃さに（白・薄い地の上で 4.5 以上） */
+html.v130ux-ink.v130ux-ink.v130ux-ink, html.v130ux-ink.v130ux-ink.v130ux-ink body, html.v130ux-ink.v130ux-ink #well, html.v130ux-ink.v130ux-ink .rd-p2, html.v130ux-ink.v130ux-ink .rd-x, html.v130ux-ink.v130ux-ink #v110mob {
+  --rd-ink3: #566379 !important; --k-ink3: #566379 !important; --v114-mute: #566379 !important; --ink3: #566379 !important;
+  --rd-crit: #c8282e !important; --k-rd: #bf262b !important; --dz2-red: #c8282e !important;
+  --k-gr: #0b6e3e !important; --v114-greenT: #0b6e3e !important; --v114-orangeT: #a34600 !important; --dz-or-d: #a34600 !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink.v130ux-ink #rdjny .k-jny-st .k-jny-no, html.v130ux-ink.v130ux-ink.v130ux-ink.v130ux-ink #rdjny .k-jny-st .k-jny-no * { color: #566379 !important; -webkit-text-fill-color: #566379 !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink #uxsearch .hm { color: #566379 !important; -webkit-text-fill-color: #566379 !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink #belln { background: #c8282e !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink #rdside .k-v96bdg { background: #c8282e !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink .rd-btn.ghost.k-xsb2 { color: #a34600 !important; -webkit-text-fill-color: #a34600 !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink #well tr.clk > td, html.v130ux-ink.v130ux-ink.v130ux-ink #well .v71pt, html.v130ux-ink.v130ux-ink.v130ux-ink #well button.optab > i { -webkit-text-fill-color: currentColor; }
+html.v130ux-ink.v130ux-ink.v130ux-ink #well .v71rk.v71rk-C { background: #5f6b80 !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink :is(.k-tag.or, .k-pill.or b, .k-v95scx.on > span, .v113d-ln, li.v92prod-optli b, .k-nx-follow span, .v101d-grow b) { color: #9c4300 !important; -webkit-text-fill-color: #9c4300 !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink :is(.k-tag.bl, .p.on, .k-xsno) { color: #1a5fb4 !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink :is(.k-stc, .k-stc b, .v109p1-chip, .v109p1-chip span, .v109p1-chip b, button.tb .tbl):not(.on):not(.on *) { color: #566379 !important; -webkit-text-fill-color: #566379 !important; }
+html.v130ux-ink #well#well :is(.k-pcl, .k-pcnm small, .k-pcv small, .k-pcst > span:not(.ok), .v109p1-chl) { color: #566379 !important; -webkit-text-fill-color: #566379 !important; }
+html.v130ux-ink #well#well .v113d-ln, html.v130ux-ink #rdjny#rdjny .k-jny-st.now .k-jny-nl { color: #a34600 !important; -webkit-text-fill-color: #a34600 !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink .dz-pri { background: #c8282e !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink #v110mob .v110p-num.red { background: #c8282e !important; }
+/* 選んだタブの字の色が件数の印に受け継がれて、数字が丸と同じ色になるのを防ぐ */
+html.v130ux-ink.v130ux-ink.v130ux-ink #v110mob .v110p-tabs button .v110p-num { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html.v130ux-ink.v130ux-ink.v130ux-ink #v110mob .v110p-tabs button:is([aria-selected="true"], .on), html.v130ux-ink.v130ux-ink.v130ux-ink #v110mob .v110p-tabs button:is([aria-selected="true"], .on) > span:not(.v110p-num) { color: #a34600 !important; -webkit-text-fill-color: #a34600 !important; }
+
+/* prim：その画面の主役のボタンが1画面目にある時、上の「今日の1手」は白地の枠に（押せる・文字はそのまま） */
+html.v130ux-prim.v130ux-prim.v130ux-prim.v130ux-prim.v130ux-prim.v130ux-sub #rdjny > .v118jb .v118jb-go { background: #fff !important; color: #a34600 !important; -webkit-text-fill-color: #a34600 !important; border: 2px solid var(--rd-or, #FD9400) !important; box-shadow: none !important; }
+html.v130ux-prim.v130ux-prim.v130ux-prim.v130ux-prim.v130ux-prim.v130ux-sub #rdjny > .v118jb .v118jb-go > .v118jb-gt { color: #a34600 !important; -webkit-text-fill-color: #a34600 !important; }
+html.v130ux-prim.v130ux-sub #rdjny#rdjny > .v118jb .v118jb-go > .v126p-od { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html.v130ux-prim #well#well button.v130ux-2nd { background: #fff !important; color: #1f2a44 !important; -webkit-text-fill-color: #1f2a44 !important; border: 1px solid #c9d5e6 !important; box-shadow: none !important; }
+/* 選んだ国の札の［選択中］は「済んだ印」に（主役は［この n か国で確定する］） */
+html.v130ux-prim.v130ux-prim.v130ux-prim #well .k-ctyt button.v130ux-sel, html.v130ux-prim.v130ux-prim.v130ux-prim #well button.v130ux-sel { background: #e7f6ee !important; color: #0b6e3e !important; -webkit-text-fill-color: #0b6e3e !important; border: 2px solid #14995a !important; box-shadow: none !important; }
+
+/* head：字が消えて絵や ? だけ残った見出し */
+html.v130ux-head #well#well#well :is(#sec-2 > h3 > span[data-v121wh="up-h3"], h3 > span[data-v121wh="od-h"], li.v92prod-optli span[data-v121wh="it-opt"]) { display: inline !important; }
+/* 同じ名前のボタンがある札（やりとりの［メールを取り込む］）は、? をボタンの横へ */
+html.v130ux-head #well#well section.k-card:has(> .k-h > h2 > span[data-v120xh="ms-mail"]) { display: flex !important; align-items: center; gap: 12px; }
+html.v130ux-head #well#well section.k-card:has(> .k-h > h2 > span[data-v120xh="ms-mail"]) > .k-h { order: 2; margin: 0 !important; flex: none; width: auto !important; }
+html.v130ux-head #well#well section.k-card:has(> .k-h > h2 > span[data-v120xh="ms-mail"]) > .k-h > svg { display: none !important; }
+html.v130ux-head #well#well section.k-card:has(> .k-h > h2 > span[data-v120xh="ms-mail"]) > .k-btn { flex: 1 1 auto; min-width: 0; }
+html.v130ux-head #well#well .v130ux-noh { display: none !important; }
+/* due：いちばん先の1件のボタンが画面に無い時は、「今日までのタスク」の行を出す（中身が空の札にしない） */
+html.v130ux-due #well#well#well section.k-r3adue.v130ux-rows > div.k-rows { display: block !important; }
+
+/* tap：小さい押す所を 44px に */
+html.v130ux-tap #v1811ov .v1811back { min-height: 44px; min-width: 88px; padding: 0 16px; font-size: 16px !important; border: 1px solid #c9d5e6; border-radius: 12px; background: #fff; color: #1f2a44; }
+html.v130ux-tap #v1811ov .v1811o .t { text-wrap: balance; word-break: auto-phrase; }
+html.v130ux-tap #v1811ov .v1811o .d { font-size: 16px; } html.v130ux-tap #v1811ov .v1811h .s, html.v130ux-tap #v1811ov .v1811o .m { font-size: 14px; color: #566379; }
+html.v130ux-tap.v130ux-tap.v130ux-tap #well .k-v95scx { min-height: 44px !important; }
+html.v130ux-tap.v130ux-tap.v130ux-tap #well .k-card button.rd-lnk, html.v130ux-tap.v130ux-tap.v130ux-tap #well .rd-tbl button:not(.k-q), html.v130ux-tap.v130ux-tap.v130ux-tap #well button.k-btn.k-mini { min-height: 44px !important; min-width: 44px; }
+
+@media (max-width: 700px) {
+  html.v130ux-tap.v130ux-tap.v130ux-tap :is(#uxsearch, #bell, button.k-co, .rd-main, .rd-allh, .dz-chip, #k-clq, #k-clsort, .k-v95scx, .k-v92icatb) { min-height: 44px !important; min-width: 44px; }
+}
+
+/* hs：HS コードの候補（宿題の窓） */
+.v130ux-hs { display: grid; gap: 8px; margin: 0 0 10px; }
+.v130ux-hs button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 14px; border: 2px solid #c9d5e6; border-radius: 12px; background: #fff; color: #1f2a44; font-family: inherit; font-weight: 700; font-size: 16px; line-height: 1.5; text-align: left; cursor: pointer; }
+.v130ux-hs button b { flex: none; font-size: 18px; color: #0b3d73; }
+.v130ux-hs button[aria-pressed="true"] { border-color: var(--rd-or, #FD9400); background: #fff5ea; }
+.v130ux-hs button:focus-visible { outline: 3px solid #1f6fd1; outline-offset: 2px; }
+@media (max-width: 700px) { .v130ux-hs button { font-size: 17px; } }
+
+/* lit：着いた所を光らせる */
+.v130ux-lit { outline: 3px solid var(--rd-or, #FD9400) !important; outline-offset: 3px; }
+
+/* cty：右の列が空の時は、上位3か国の札を幅いっぱいに */
+html.v130ux #well#well .k-grid.v130ux-one { grid-template-columns: minmax(0, 1fr) !important; }
