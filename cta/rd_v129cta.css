@@ -1,0 +1,28 @@
+/* 22.29.5 cta（両版に共通・いちばん最後に読む）：アプリの中のボタンを、ログイン画面・ロゴと同じ正規のオレンジ #FD9400 に。
+   22.27 の「D11 ボタンを濃く（#C4520A・#B04600）」を置き換える。色の値はここだけ。札・線・「いまここ」・数の丸は変えない。戻す時はこのファイルの読み込みを外す。 */
+html.v127u-cta.v127u-cta.v127u-cta { --v127-cta1: #FD9400; --v127-cta2: #FD9400; --v127-cta: linear-gradient(180deg, #FD9400, #FD9400); --v129-ts: 0 1px 2px rgba(120,60,0,.42); }
+/* 枠と影も同じ色に（前は #EE6A0C・赤みのある影） */
+html.rd.v127u-cta.v127u-cta .well .btn:not(.g):not(.gai):not(.askai),
+html.rd.v127u-cta.v127u-cta .dw .btn:not(.g):not(.gai):not(.askai) { border-color: #FD9400 !important; box-shadow: 0 4px 12px rgba(253,148,0,.24); text-shadow: var(--v129-ts); }
+html.rd.v127u-cta.v127u-cta .well .btn:not(.g):not(.gai):not(.askai):hover,
+html.rd.v127u-cta.v127u-cta .dw .btn:not(.g):not(.gai):not(.askai):hover { box-shadow: 0 8px 18px rgba(253,148,0,.32); }
+html.rd.v127u-cta.v127u-cta .well .b30bar button.on,
+html.rd.v127u-cta.v127u-cta .well #bmStF button.on,
+html.rd.v127u-cta.v127u-cta .well .acfilt button.on { border-color: #FD9400 !important; text-shadow: var(--v129-ts); }
+html.rd.v127u-cta.v127u-cta .k-btn:not(.ghost):not(.white):not(.blue):not([disabled]) { border-color: #FD9400; box-shadow: 0 6px 16px rgba(253,148,0,.24); text-shadow: var(--v129-ts); }
+html.rd.v127u-cta.v127u-cta .k-btn:not(.ghost):not(.white):not(.blue):not([disabled]):hover { box-shadow: 0 10px 22px rgba(253,148,0,.32); }
+/* 白い字は、ログイン画面のボタンと同じ細い影で読みやすく */
+html.rd.v127u-cta.v127u-cta .rd-btn:not(.ghost):not(.done),
+html.rd.v127u-cta.v127u-cta .k-pill.k92r4b-main,
+html.rd.v127u-cta.v127u-cta .v109p3-sb.on,
+html.rd.v127u-cta.v127u-cta .dz-next-in .dz-go,
+html.rd.dz.v127u-cta.v127u-cta .v118jb-go,
+html.rd.dz.v127u-cta.v127u-cta .z6-one-b,
+html.v127u-cta.v127u-cta #v110mob .v110p-btn:not(.sec):not(.bl):not(.txt) { text-shadow: var(--v129-ts); }
+/* 刷新版の出荷・受注の「開く」：地はオレンジなのに枠だけ青かったのを合わせる */
+html.rd.dz.v127u-cta.v127u-cta.z6-has1 #well .v110pi-card .btn.v110pi-big:not(.g) { border-color: #FD9400 !important; }
+/* トライアル版の「開く」は白地に青い字のまま（影は付けない）。「今日の1手」の2つも、トライアル版は青のまま */
+html.rd.z6-has1:not(.dz) #well .v110pi-card .btn.v110pi-big { text-shadow: none; }
+/* 画面と引き出しの外に出る窓のボタン（元の .btn は var(--or) を地と枠に使う）。ボタンの中だけ変数を正規の色に＝白・青のボタンには効かない */
+html.v127u-cta .btn { --or: #FD9400; }
+.btn.gai { background: #FD9400; }
