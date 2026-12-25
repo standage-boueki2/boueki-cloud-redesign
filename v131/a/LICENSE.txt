@@ -1,0 +1,112 @@
+v131/ の素材と、その許諾（v131/a/ のファイルを使う時は、この文を一緒に置く）
+
+【書体】どれも SIL Open Font License 1.1。使う字だけを残した部分集合で、gzip で縮めてある（fude.woff2 は woff2）。
+  jp4.bin・jp7.bin   Noto Sans JP（Regular・Bold）
+  sc4.bin・sc7.bin   Noto Sans SC（Regular・Bold）
+  tc4.bin・tc7.bin   Noto Sans TC（Regular・Bold）
+  kr4.bin・kr7.bin   Noto Sans KR（Regular・Bold）
+      Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+  g4.bin・g5.bin・gi.bin   EB Garamond（Regular・Medium・Italic）
+      Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+  s3.bin・s4.bin・s6.bin   TC Sans（Light・Regular・Semibold）＝ Selawik を元にした部分集合。名前は変えてある
+      Copyright 2015, Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik.
+  v4.bin・v7.bin   Noto Sans（Regular・Bold。ベトナム語の字を含む）　t4.bin・t7.bin   Noto Sans Thai（Regular・Bold）
+      Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
+  fude.woff2・fude2.woff2（fude2.txt はその字の一覧）   Yuji Boku
+      Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
+
+【言葉の切れ目の表】v131/logic_v2233jp.js の MODEL は BudouX 0.11.0 の日本語の表。
+      Copyright 2021 Google LLC
+      Licensed under the Apache License, Version 2.0. You may obtain a copy of the License at
+      https://www.apache.org/licenses/LICENSE-2.0
+      Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+
+【画像】paper.jpg（和紙の地）・enso1.png・enso2.png（筆の円）は、このアプリのために作った物。
+        cvo.jpg・lg.png・lgw.png・om.png・omw.png は STANDAGE の表紙の地とロゴ。
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
