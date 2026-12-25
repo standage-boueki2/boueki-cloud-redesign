@@ -1,0 +1,39 @@
+/* uat1224 ui（12/24 版 UAT の直し・両版に共通の見た目）。動きは u_ui.js。切り替え：window.U24UI.sw / .opt.<名前>。
+   今までの層のファイルは書き換えない。ここの決めは、下の印（html の class）が付いている間だけ効く：
+     u24-hold  ＝左のメニューを触っている間（メニューの高さを動かさない）
+     u24-rail  ＝② の細い左の列（［≡］）の字の直し */
+
+/* ───── nav（No.827）：左のメニューの中を送って押すまでの間、下の知らせの出入りでメニューの高さが変わらないように止める ─────
+   知らせの箱（#v125u1-dock）は、空いている高さまで（入りきらない分は箱の中で動かして読む）。空きが無い時は、メニューから離れるまで場所を取らない
+   （読み上げには残る）。#rdside を4つ重ねるのは、22.26 ui2（rd_v126ui2.css の --v126u2-navmin・#rdside 3つ）より後に効かせるため。 */
+html.u24-hold body:not(.locked) .app > aside.side > #rdside#rdside#rdside#rdside > nav {
+  flex: 0 0 auto !important; height: var(--u24-navh) !important; min-height: var(--u24-navh) !important; max-height: var(--u24-navh) !important;
+}
+html.u24-hold body:not(.locked) aside.side #v125u1-dock#v125u1-dock#v125u1-dock { max-height: var(--u24-dkh, none) !important; overflow-y: auto !important; overflow-x: hidden !important; }
+html.u24-hold.u24-hold0 body:not(.locked) aside.side #v125u1-dock#v125u1-dock#v125u1-dock {
+  position: absolute !important; width: 1px !important; height: 1px !important; max-height: 1px !important; margin: 0 !important; overflow: hidden !important; clip-path: inset(50%) !important; pointer-events: none !important;
+}
+
+/* ───── rail（②の細い左の列）：アイコンだけにする時の字の直し ─────
+   ・［ログアウト］の字が大きさの底上げで見えてしまい、列の外へはみ出していた → 絵だけ（字は読み上げと title に残す）
+   ・「残り 60日（2/23 まで）」が3行に折れていた → 「残り 60日」（全文は title と読み上げ）
+   ・要対応の件数の札が「要対」「応 5」と折れて、絵に重なっていた → 数だけ（意味は今までどおり title と読み上げ） */
+@media (min-width: 960px) {
+  html.u24-rail.rd.dz.dz3.rd-nav body.narrow:not(.locked) .app > aside.side #sft .v120n-lo > span,
+  html.u24-rail.rd.dz.dz3.rd-nav body.narrow:not(.locked) .app > aside.side #sft .v121n-rest > .u24-rt {
+    position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important;
+  }
+  html.u24-rail.rd.dz.dz3.rd-nav body.narrow:not(.locked) .app > aside.side #sft .v120n-lo { gap: 0 !important; position: relative !important; }
+  html.u24-rail.rd.dz.dz3.rd-nav body.narrow:not(.locked) .app > aside.side #sft .v121n-rest { position: relative !important; word-break: keep-all !important; overflow-wrap: normal !important; }
+  html.u24-rail.rd.dz.dz3.rd-nav body.narrow:not(.locked) .app > aside.side #sft .v121n-rest[data-u24s]::before { content: attr(data-u24s); display: block; font-size: 12px; line-height: 1.35; }
+  html.u24-rail.rd.dz.dz3.rd-nav body.narrow:not(.locked) .app > aside.side #rdside .rd-main[data-rdk="dash:home"] .rd-bdg.k-v90todo::before { content: none !important; }
+}
+
+/* ───── yen：① の受注の箱の「合計 US$…」の横に円（②は 22.27 dz5 ui2 が出している。同じ見た目＝合計と同じ行の小さな字） ───── */
+#well #v107o small.u24-yen { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ink-2, #46546b); overflow-wrap: anywhere; }
+
+/* ai（u_ai.js）：入れ替え待ちの経過・登録データの答えの箇条書き */
+.u24-el{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bb .u24-soft{margin:0}
+.bb .u24-ul{margin:8px 0;padding-left:1.25em}
+.bb .u24-ul li{margin:3px 0;overflow-wrap:anywhere}
