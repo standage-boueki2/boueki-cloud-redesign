@@ -1,4 +1,4 @@
-/* 22.31.1 */
+/* 22.34.1 */
 
 /* ask：やりとりの画面でも、左の欄の［AI商社マンに聞く］を出す（左の欄がある広い画面だけ。狭い画面では送信ボタンに重なるので、前と同じ） */
 @media (min-width: 960px) {
@@ -15,3 +15,6 @@ html.a25-txt.a25-txt.a25-txt.a25-txt body.dens-comfy:not(.dens-compact) :is(#wel
 @media (max-width: 700px) {
   html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note) { font-size: 17px !important; }
 }
+/* 国の画面：AI の要約に付く注意と、点の説明・理由の文。まわりの本文と同じ 16px（「ゆったり」でも本文より大きくしない） */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(:is(.v97cty-audit, .v96cty-note), :is(.v97cty-audit, .v96cty-note) :is(b, p, li, small, summary, .v109c-w, .v109c-ck):not(button *), .v109c-aians .a25-tx, .v109c-aians.a25-tx):not(#a25x) { font-size: 16px !important; }
+@media (max-width: 700px) { html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(:is(.v97cty-audit, .v96cty-note), :is(.v97cty-audit, .v96cty-note) :is(b, p, li, small, summary, .v109c-w, .v109c-ck):not(button *), .v109c-aians .a25-tx, .v109c-aians.a25-tx):not(#a25x) { font-size: 17px !important; } }

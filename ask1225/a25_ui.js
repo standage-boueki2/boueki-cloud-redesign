@@ -1,9 +1,9 @@
-/* 22.31.1 */
+/* 22.34.1 */
 (function () {
   "use strict";
   const W = window, D = document, H = D.documentElement;
   if (W.A25UI === false) return;
-  const V = (W.A25UI = Object.assign({ v: "22.31.1 ui", sw: true }, W.A25UI && typeof W.A25UI === "object" ? W.A25UI : {}));
+  const V = (W.A25UI = Object.assign({ v: "22.34.1 ui", sw: true }, W.A25UI && typeof W.A25UI === "object" ? W.A25UI : {}));
   if (V.__on) return;
   V.__on = 1; V.err = null; V.errs = []; V.n = {};
   V.opt = Object.assign({ ask: true, txt: true }, V.opt || {});
@@ -12,7 +12,7 @@
   // 文か：句点がある・「〜ます／です／ください」で終わる・※や注意で始まる／英・西は文の終わりの点がある5語以上
   const SEN = (t) => /。/.test(t) || /(?:ます|です|ません|ました|でした|ください)[！？!?）)」]*$/.test(t) || /^(?:※|⚠|注意|ご注意)/.test(t) || (/[A-Za-z]{2,}/.test(t) && /[.!?](?:\s|$)/.test(t) && t.split(/\s+/).length >= 5);
   // 札・ボタン・表・入力欄・地図の中は、今の大きさのまま
-  const SKIP = "button,a,th,td,select,option,textarea,input,svg,canvas,[contenteditable],[role=tab],[role=button],.k-tag,.k-pill,.p,.bdg,.badge,#v110mob";
+  const SKIP = "button,a,th,td,select,option,textarea,input,svg,canvas,[contenteditable]:not([contenteditable=false]),[role=tab],[role=button],.k-tag,.k-pill,.p,.bdg,.badge,#v110mob";
   function mark(root) {
     if (!root || !on("txt")) return 0;
     const m = min(), hit = [], TW = D.createTreeWalker(root, NodeFilter.SHOW_TEXT), blk = new Map(); let x;
