@@ -332,7 +332,7 @@
   qObs(); setTimeout(qObs, 1500); setTimeout(qObs, 5000);
 
   /* ── 開示事項：相見積の依頼の前の確かめ ── */
-  const trial = () => { try { const S = typeof SES !== "undefined" ? SES : null; return !!(S && (S.t === "trial" || S.demo || /TRIAL|DEMO/i.test(String(S.code || "")))); } catch (e) { return false; } }; // eslint-disable-line no-undef
+  const trial = () => { try { const S = typeof SES !== "undefined" ? SES : null; return !!(S && (S.t === "trial" || S.demo || !!(window.BCPUB && window.BCPUB.shared(String(S.code || ""))))); } catch (e) { return false; } }; // eslint-disable-line no-undef
   function planOf(opts) {
     const d = dd() || {}, t = ten() || {}, S = d.ship || {};
     let only = !!opts.only;

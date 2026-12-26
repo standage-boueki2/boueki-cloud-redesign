@@ -386,22 +386,22 @@ function v96admV1Info() {
 function v96admV1Html(I) {
   const M = v96admM, E = v96admE;
   const own = I.owner ? E(I.owner) + E(M("（同期サーバーの設定）", " (sync server setting)")) : E(M("STANDAGE の管理者（担当の設定がまだ無いため）", "STANDAGE administrator (no owner is set yet)"));
-  const cmd = "python v1_learn.py --push";
+  const cmd = String((I.st && I.st.how) || "");
   const alt2 = I.token
     ? `<button type="button" class="btn g v96adm-b" data-v96adm="v1run">${E(M("▶ 同期サーバーに今すぐ取り込ませる", "▶ Have the sync server import now"))}</button> ${E(M("（「今すぐ全社データを更新」と同じ。管理者 PC は要りません）", "(same as “Update company-wide data now”; no admin PC needed)"))}`
-    : E(M("いまは使えません：同期サーバーが自分で Ver1.0 を読みに行く設定（スクリプト プロパティ DIGITRAD_TOKEN）がありません。設定すると、毎週月曜 6:00 の同期サーバーのジョブで取り込むので、管理者 PC が止まっていても届きます（設定は STANDAGE の管理者がサーバー側で行います）。",
-      "Not available now: the sync server has no setting to read Ver1.0 by itself (script property DIGITRAD_TOKEN). With it, the server's Monday 6:00 job imports Ver1.0 even when the admin PC is off (set on the server side by the STANDAGE administrator)."));
+    : E(M("いまは使えません：同期サーバーが自分で Ver1.0 を読みに行く設定がありません。設定すると、毎週月曜 6:00 の同期サーバーのジョブで取り込むので、管理者 PC が止まっていても届きます（設定は STANDAGE の管理者がサーバー側で行います）。",
+      "Not available now: the sync server has no setting to read Ver1.0 by itself. With it, the server's Monday 6:00 job imports Ver1.0 even when the admin PC is off (set on the server side by the STANDAGE administrator)."));
   return `<div class="v96adm-v1fix" id="v96admV1" role="note" data-noi18n>
     <b class="v96adm-v1h">${E(M("届いていないときの直し方", "How to fix a missing import"))}</b>
     <dl>
       <dt>${E(M("再実行の方法", "Re-run"))}</dt>
-      <dd>${E(M("管理者 PC（タスク スケジューラ「貿易クラウド2.0_全社版AI_Ver1学習」を入れた Windows の PC）で PowerShell を開き、v1_learn.py のあるフォルダで次を実行します（約30分）。", "On the admin PC (the Windows PC with the Task Scheduler job “貿易クラウド2.0_全社版AI_Ver1学習”), open PowerShell in the v1_learn.py folder and run (about 30 min):"))}
-        <span class="v96adm-cmd"><code>${E(cmd)}</code><button type="button" class="btn g v96adm-b" data-v96adm="copy" data-v="${E(cmd)}">${E(M("コピー", "Copy"))}</button></span>
-        <small>${E(M("Digitrad の認証が切れているときは、先に digitrad-openapi-cli auth --user-email （メールアドレス）で認証し直します。終わると、この欄の「最後に届いた取込」が新しくなります。", "If the Digitrad sign-in has expired, first run digitrad-openapi-cli auth --user-email (your email). When it finishes, “last import” here is updated."))}</small></dd>
+      <dd>${E(M("管理者 PC（週次ジョブを入れた Windows の PC）で、社内の手順書のとおりに集計を動かします（約30分）。", "On the admin PC (the Windows PC with the weekly job), run the aggregation as described in the internal manual (about 30 min)."))}
+        ${cmd ? `<span class="v96adm-cmd"><code>${E(cmd)}</code><button type="button" class="btn g v96adm-b" data-v96adm="copy" data-v="${E(cmd)}">${E(M("コピー", "Copy"))}</button></span>` : ""}
+        <small>${E(M("Ver1.0 の認証が切れているときは、先に認証し直します。終わると、この欄の「最後に届いた取込」が新しくなります。", "If the Ver1.0 sign-in has expired, sign in again first. When it finishes, “last import” here is updated."))}</small></dd>
       <dt>${E(M("担当", "Owner"))}</dt><dd>${own}${I.host ? E(M("・前回の取込の PC：", " · PC of the last import: ") + I.host) : ""}</dd>
       <dt>${E(M("次の自動実行", "Next automatic run"))}</dt><dd>${E(v96admWd(I.next) + " 6:30" + M("（毎週月曜・管理者 PC が起動しているとき）", " (every Monday, when the admin PC is on)"))}</dd>
       <dt>${E(M("管理者 PC を待たずに", "Without the admin PC"))}</dt>
-      <dd><span class="v96adm-alt">① <button type="button" class="btn g v96adm-b" data-v96adm="v1up">${E(M("📥 集計ファイル（v1_learn_last.json）を取り込む", "📥 Import the aggregate file (v1_learn_last.json)"))}</button> ${E(M("v1_learn.py を動かした PC にできるファイルを、どの PC のブラウザからでもここで取り込めます。", "The file made where v1_learn.py ran can be imported here from any PC's browser."))}</span>
+      <dd><span class="v96adm-alt">① <button type="button" class="btn g v96adm-b" data-v96adm="v1up">${E(M("📥 集計ファイル（JSON）を取り込む", "📥 Import the aggregate file (JSON)"))}</button> ${E(M("週次ジョブを動かした PC にできるファイルを、どの PC のブラウザからでもここで取り込めます。", "The file made on the PC that ran the weekly job can be imported here from any PC's browser."))}</span>
         <span class="v96adm-alt">② ${alt2}</span></dd>
     </dl></div>`;
 }

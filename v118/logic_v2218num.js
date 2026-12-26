@@ -260,7 +260,7 @@
   wrapW("buildNav", (o) => function () { const r = o.apply(this, arguments); try { schedLabel(); } catch (e) { err("buildNav", e); } return r; });
 
   /* ═════════ R769 today：共有のコードでは、自分の数を主に・共有の分は「残り n%」だけ ═════════ */
-  function shared() { try { const S = ses(); return !!(S && /^(TRIAL|FWD|DEMO)-/i.test(String(S.code || ""))); } catch (e) { return false; } }
+  function shared() { try { const S = ses(); return !!(S && !!(window.BCPUB && window.BCPUB.shared(String(S.code || "")))); } catch (e) { return false; } }
   V.shared = shared;
   function leftPct() {
     try {

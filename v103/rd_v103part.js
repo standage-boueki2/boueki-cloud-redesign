@@ -310,8 +310,8 @@
     $$("#v90v1why.late").forEach((p) => {
       if (p.querySelector(".v103p-v1")) return;
       const s = document.createElement("span"); s.className = "v103p-v1"; s.setAttribute("data-noi18n", "");
-      s.textContent = M(" 認証切れのとき：管理者 PC で digitrad-openapi-cli auth（管理者のアカウント）を入れ直してから python v1_learn.py --push。取込のログ（v1_learn.log）に「auth refresh: FAILED」が続くときは、届いていても早めに入れ直してください。",
-        " If authentication expired: on the admin PC run digitrad-openapi-cli auth (admin account), then python v1_learn.py --push. If v1_learn.log keeps showing “auth refresh: FAILED”, re-authenticate soon even if imports still arrive.");
+      s.textContent = M(" 認証切れのとき：管理者 PC で Ver1.0 の認証を入れ直してから、集計をもう一度動かします（社内の手順書）。取込のログに認証の失敗が続くときは、届いていても早めに入れ直してください。",
+        " If authentication expired: sign in to Ver1.0 again on the admin PC, then run the aggregation again (internal manual). If the import log keeps showing sign-in failures, re-authenticate soon even if imports still arrive.");
       p.appendChild(s);
       cnt("526paint");
     });

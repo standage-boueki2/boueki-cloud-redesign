@@ -88,7 +88,7 @@
         V.tok.forEach((x) => { if (x.at > (fresh ? at : resetAt(at) - 1)) r.used += x.n; });
       }
       if (l && +l.cap > 0) r.n = { used: fresh ? +l.used || 0 : 0, cap: +l.cap };
-      try { const S = typeof SES !== "undefined" ? SES : null; r.shared = !!(S && /^(TRIAL|FWD|DEMO)-/i.test(String(S.code || ""))); } catch (e) { /* 無視 */ } // eslint-disable-line no-undef
+      try { const S = typeof SES !== "undefined" ? SES : null; r.shared = !!(S && !!(window.BCPUB && window.BCPUB.shared(String(S.code || "")))); } catch (e) { /* 無視 */ } // eslint-disable-line no-undef
       const h = capHit();
       if (h) { r.hit = true; r.known = true; r.hitAt = h.at; }
       if (r.cap > 0) { r.left = Math.max(0, r.cap - r.used); r.ratio = Math.min(1, r.used / r.cap); if (r.used >= r.cap) { r.hit = true; r.hitAt = r.hitAt || at; } }

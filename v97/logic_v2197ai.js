@@ -39,7 +39,7 @@ function v97aiLang() { try { if (typeof v96aiLang === "function") return v96aiLa
 function v97aiM(ja, en, zh, es) { const l = v97aiLang(); return l === "en" ? (en || ja) : l === "zh" ? (zh || en || ja) : l === "es" ? (es || en || ja) : ja; }
 function v97aiE(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function v97aiCode(s) { try { if (typeof v56authCode === "function") return v56authCode(s); } catch (e) { /* 無視 */ } return String(s == null ? "" : s).replace(/\s+/g, "").toUpperCase(); }
-function v97aiPubCode(code) { try { const c = v97aiCode(code); return !!(c && ((typeof V95PUB_CODES !== "undefined" && V95PUB_CODES[c]) || (typeof V95PUB !== "undefined" && V95PUB && V95PUB.seen && V95PUB.seen[c] && /^(TRIAL|FWD)-/.test(c)))); } catch (e) { return false; } }   // eslint-disable-line no-undef
+function v97aiPubCode(code) { try { const c = v97aiCode(code); return !!(c && ((typeof V95PUB_CODES !== "undefined" && V95PUB_CODES[c]) || (typeof V95PUB !== "undefined" && V95PUB && V95PUB.seen && V95PUB.seen[c] && window.BCPUB && window.BCPUB.is(c)))); } catch (e) { return false; } }   // eslint-disable-line no-undef
 const V97AI_SELF = { ja: "（自己申告）", en: " (self-reported)", zh: "（自行申报）", es: " (autodeclarado)" };
 function v97aiSelfTag() { return V97AI_SELF[v97aiLang()] || V97AI_SELF.ja; }
 function v97aiHasSelfTag(s) { return /（自己申告）|\(self-reported\)|（自行申报）|\(autodeclarado\)/.test(String(s || "")); }

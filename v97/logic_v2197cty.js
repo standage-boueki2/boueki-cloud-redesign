@@ -530,7 +530,7 @@ var V97CTY = window.V97CTY = { v: "21.97", err: [], n: { own: 0, facts: 0, migr:
         });
         // 事実の違い（内訳に出ない分）
         const fa = x.f || {}, fb = y.f || {};
-        if (fa.b !== fb.b) row.why.push(M("STANDAGE が商談したバイヤー " + fa.b + "社 → " + fb.b + "社", "Buyers " + fa.b + " → " + fb.b));
+        if (v78Rg(fa.b) !== v78Rg(fb.b)) row.why.push(M("STANDAGE が商談したバイヤー " + v78Rg(fa.b) + "社 → " + v78Rg(fb.b) + "社", "Buyers " + v78Rg(fa.b) + " → " + v78Rg(fb.b)));
         if (fa.x !== fb.x) row.why.push(M("日本からの輸出（通関統計）の数字が変わりました", "Customs statistics figure changed"));
         if (fa.kb !== fb.kb) row.why.push(fb.kb ? M("規制の AI 詳細調査をこの国に反映しました（＋5）", "AI regulation research applied (+5)") : M("規制の AI 詳細調査の反映を外しました", "AI research no longer applied"));
         if (fa.d !== fb.d) row.why.push(M("関税 " + fa.d + " → " + fb.d, "Duty " + fa.d + " → " + fb.d));

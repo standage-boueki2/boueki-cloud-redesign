@@ -233,7 +233,7 @@
     if (C && (c.cap || c.reserve) && C.day !== dayJ()) {
       capTxt = F(M("{d} に公式サイトの確かめの上限に当たり、{x}社がまだです。日付が変わったので、この画面を開いたときに続きから確かめます（表の上の「確かめ直す」でも確かめられます）。", "The website-check limit was reached on {d} and {x} are still unchecked. The date has changed, so the checks continue when you open this screen (or use “Check again”).", "{d} 达到官网核实上限，还有 {x} 家未核实。日期已变更，打开本页面时会继续核实（也可按“重新核实”）。", "El {d} se alcanzó el límite y quedan {x}. Como cambió la fecha, se continúa al abrir esta pantalla (o use «Verificar de nuevo»)."), { d: dayLabel(C.day), x: c.cap + c.reserve });
     } else if (C && (c.cap || c.reserve)) {
-      const shared = (() => { try { return /^(TRIAL|FWD|DEMO)-/i.test(String((typeof SES !== "undefined" && SES && SES.code) || "")); } catch (e) { return false; } })(); // eslint-disable-line no-undef
+      const shared = (() => { try { return !!(window.BCPUB && window.BCPUB.shared(String((typeof SES !== "undefined" && SES && SES.code) || ""))); } catch (e) { return false; } })(); // eslint-disable-line no-undef
       capTxt = C.left == null
         ? F(M("{d} の公式サイトの確かめの上限に当たりました。", "The daily website-check limit for {d} was reached.", "已达到 {d} 的官网核实上限。", "Se alcanzó el límite diario de verificación del {d}."), { d: dayLabel(C.day) })
         : F(M("{d} の公式サイトの確かめの上限に当たりました（今日の残り {k}社）。", "The daily website-check limit for {d} was reached ({k} left today).", "已达到 {d} 的官网核实上限（今日剩余 {k} 家）。", "Se alcanzó el límite diario de verificación del {d} (quedan {k} hoy)."), { d: dayLabel(C.day), k: C.left });

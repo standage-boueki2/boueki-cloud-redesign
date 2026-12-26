@@ -266,7 +266,7 @@
   /* ══════════════ No.732 古い分析の数といまの値の違い ══════════════ */
   const AXN = { reg: ["規制", "regulation", "法规", "regulación"], mkt: ["市場性", "market", "市场性", "mercado"], comp: ["競合", "competition", "竞争", "competencia"], base: ["拠点", "base", "据点", "base"] };
   const axNm = (k) => M(AXN[k][0], AXN[k][1], AXN[k][2], AXN[k][3]);
-  const RE_BUY = /(?:バイヤー(?:数)?|商談先|商談したバイヤー)\s*(?:は|が|：|:)?\s*(\d[\d,]*)\s*社?/g;
+  const RE_BUY = /(?:バイヤー(?:数)?|商談先|商談したバイヤー)\s*(?:は|が|：|:)?\s*(\d[\d,]*)(?:\s*[〜–~-]\s*\d[\d,]*)?\s*社?/g;
   const RE_TOT = /総合(?:スコア|点)?\s*(?:は|が|：|:)?\s*(\d{1,3})\s*点?/g;
   const RE_AX = /(規制|市場性|競合|拠点)\s*(?:スコア|の点|点)?\s*(?:は|が|：|:)?\s*(\d{1,3})(?![\d.%％社か日])/g;
   const AXK = { 規制: "reg", 市場性: "mkt", 競合: "comp", 拠点: "base" };
@@ -283,7 +283,7 @@
         const r = recOf(c); if (!r) return;
         let m;
         RE_BUY.lastIndex = 0;
-        while ((m = RE_BUY.exec(txt))) { const v = +m[1].replace(/,/g, ""); const now = num(r.facts && r.facts.buyers); if (now != null && v !== now && !/ネットワーク|全業種|計/.test(txt.slice(Math.max(0, m.index - 8), m.index))) push(c, "buyers", v, now, where); }
+        while ((m = RE_BUY.exec(txt))) { const v = +m[1].replace(/,/g, ""); const now = num(r.facts && r.facts.buyers); if (now != null && v78Rg(v) !== v78Rg(now) && !/ネットワーク|全業種|計/.test(txt.slice(Math.max(0, m.index - 8), m.index))) push(c, "buyers", v, now, where); }
         RE_TOT.lastIndex = 0;
         while ((m = RE_TOT.exec(txt))) { const v = +m[1]; const now = num(r.sc && r.sc.total); if (now != null && v !== now) push(c, "total", v, now, where); }
         RE_AX.lastIndex = 0;

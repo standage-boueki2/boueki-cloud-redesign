@@ -60,7 +60,7 @@
       if (shelf && s.indexOf("賞味期限・保証期間") >= 0) { n.nodeValue = s.replace(/賞味期限・保証期間/g, "保証・品質の条件"); return; }
       if (s.indexOf("その他") < 0) return;
       let t = s;
-      t = t.replace(/似た商材（その他）の STANDAGE の記録 (\d+)案件から/, (m, a) => `STANDAGE の記録 ${a}案件（さまざまな業種を含む区分「その他」。「${cat}」だけの記録はまだありません）から`);
+      t = t.replace(/似た商材（その他）の STANDAGE の記録 約?(\d+)案件から/, (m, a) => `STANDAGE の記録 約${a}案件（さまざまな業種を含む区分「その他」。「${cat}」だけの記録はまだありません）から`);
       t = t.replace(/その他（共通の物差し）/g, `共通の物差し（「${cat}」専用の物差しはまだありません）`);
       if (t !== s) n.nodeValue = t;
     });

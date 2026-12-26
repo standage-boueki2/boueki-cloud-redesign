@@ -419,7 +419,7 @@
       const R = W.v88Get(), B = W.v88Bench(); if (!R || !B || !Array.isArray(R.props)) return;
       R.props.forEach((p) => {
         if (!p || p.kind !== "goal" || !Array.isArray(p.lines) || p.lines.length < 2) return;
-        const cat = T8(B.nm), s = M8(`似た商材（${cat}）の STANDAGE の記録 ${B.projects}案件から、道筋の目安を出します`, `I'll use STANDAGE records from ${B.projects} similar projects (${cat})`);
+        const cat = T8(B.nm), s = M8(`似た商材（${cat}）の STANDAGE の記録 約${B.projects}案件から、道筋の目安を出します`, `I'll use STANDAGE records from about ${B.projects} similar projects (${cat})`);
         if (p.lines[1] !== s) { p.lines[1] = s; cnt("goal"); }
       });
     } catch (e) { err("goal", e); }

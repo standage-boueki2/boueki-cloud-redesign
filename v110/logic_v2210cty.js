@@ -50,7 +50,7 @@
   V.was = was;
 
   /* ══════════════ No.731・732 文の中の古い数 ══════════════ */
-  const RE_BUY = /(バイヤー(?:数)?|商談先|商談したバイヤー)\s*(?:は|が|：|:)?\s*(?:約)?\s*(\d[\d,]*)\s*(社|名)?/dg;
+  const RE_BUY = /(バイヤー(?:数)?|商談先|商談したバイヤー)\s*(?:は|が|：|:)?\s*(?:約)?\s*(\d[\d,]*(?:\s*[〜–~-]\s*\d[\d,]*)?)\s*(社|名)?/dg;
   const RE_TOT = /総合(?:スコア|点|得点)?\s*(?:は|が|：|:)?\s*(\d{1,3})(?![\d.,位%％])\s*(点)?/dg;
   const RE_AX = /(STANDAGE\s*拠点|規制|市場性|競合|拠点)\s*(?:スコア|の点数|の点|点数|点)?\s*(?:は|が|も|：|:)?\s*(\d{1,3})(\s*点)?(?![\d.,%％社か日つ件年月位倍万カ箇ヶ名])/dg;
   const AXK = (w) => (/拠点/.test(w) ? "base" : w === "規制" ? "reg" : w === "市場性" ? "mkt" : "comp");
@@ -106,13 +106,13 @@
         // バイヤー数
         RE_BUY.lastIndex = 0;
         while ((m = RE_BUY.exec(s))) {
-          const v = +m[2].replace(/,/g, ""); const now = num(r.facts && r.facts.buyers);
-          if (now == null || v === now) continue;
+          const v = parseInt(m[2].replace(/,/g, ""), 10); const now = num(r.facts && r.facts.buyers);
+          if (now == null || v78Rg(v) === v78Rg(now)) continue;
           const pre = s.slice(Math.max(0, m.index - 8), m.index), post = s.slice(m.index + m[0].length, m.index + m[0].length + 8);
           // 「ネットワークのバイヤー」「バイヤー（全業種）」などは別の数（後ろの「、ネットワーク208社」は別の項目なので置き換える）
           if (/ネットワーク|全業種|合計|累計/.test(pre) || /^\s*[（(][^）)]{0,10}(全業種|ネットワーク|合計)/.test(post)) continue;
           const [a, b] = m.indices[2]; const u = m[3] || "";
-          ed.push({ i: g.at + a, j: g.at + b, rep: String(now), add: g.at + m.index + m[0].length, note: was(cx.at, v + u), c, k: "buyers", old: v, now });
+          ed.push({ i: g.at + a, j: g.at + b, rep: v78Rg(now), add: g.at + m.index + m[0].length, note: was(cx.at, m[2] + u), c, k: "buyers", old: v, now });
         }
         // 総合点
         RE_TOT.lastIndex = 0;

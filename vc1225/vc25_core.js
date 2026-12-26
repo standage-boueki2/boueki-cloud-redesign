@@ -91,7 +91,7 @@
   V.close = () => { try { W.v33SheetClose(); } catch (e) { V.err("close", e); } };
   V.save = (name, text, mime) => { const a = D.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: mime || "text/plain" })); a.href = u; a.download = name; D.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
   // 表計算ソフトで式として動く文字（= + - @）は、文字として渡す
-  V.csv = (rows) => "\ufeff" + rows.map((r) => r.map((x) => { let s = String(x == null ? "" : x); if (typeof x !== "number" && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(",")).join("\r\n") + "\r\n";
+  V.csv = (rows) => "\ufeff" + rows.map((r) => r.map((x) => { let s = String(x == null ? "" : x); if (typeof x !== "number") s = W.secCsv ? W.secCsv(s) : (/^[=+\-@\t\r]/.test(s) ? "'" + s : s); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(",")).join("\r\n") + "\r\n";
   // 印刷：その時だけ、印刷する物だけを出す
   V.print = (html, cls) => {
     const H = D.documentElement; let b = D.getElementById("vc25print"); if (b) b.remove();

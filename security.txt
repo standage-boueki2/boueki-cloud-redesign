@@ -1,0 +1,6 @@
+# 安全についてのご連絡先（株式会社STANDAGE・貿易クラウドAI商社マン）
+# 弱い所を見つけた方は、お客様の情報に触れずに、下の窓口までお知らせください。
+Contact: mailto:sales_domestic@standage.co.jp
+Contact: tel:+81-3-6435-3371
+Expires: 2027-12-20T00:00:00Z
+Preferred-Languages: ja, en

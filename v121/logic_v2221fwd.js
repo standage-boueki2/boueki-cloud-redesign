@@ -56,7 +56,7 @@
       if (!on("early")) return;
       const A = W.V56AUTH, P = A && A.pre;
       const S0 = ses(); const c = (S0 && S0.code) || codeNow();
-      if (!P || !P.kid || !c || norm(P.code) !== norm(c) || /^FWD/.test(norm(c)) || typeof SC0 !== "function") { V.n.earlySkip++; return; }
+      if (!P || !P.kid || !c || norm(P.code) !== norm(c) || (W.BCPUB && W.BCPUB.k(c) === "f") || typeof SC0 !== "function") { V.n.earlySkip++; return; }
       const e = (E = { at: now(), kid: null, ops: {} });
       Promise.resolve(P.kid).then((kid) => {
         try {

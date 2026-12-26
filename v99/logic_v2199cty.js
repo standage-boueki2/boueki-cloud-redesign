@@ -487,7 +487,7 @@ var V99CTY = window.V99CTY = { v: "21.99", err: null, errs: [], n: { none: 0, dr
       const fa = x.f || {}, fb = y.f || {};
       if (fa.d !== fb.d) out.facts.push({ k: "duty", t: M("関税の判定 " + (fa.d || "—") + " → " + (fb.d || "—"), "Duty " + (fa.d || "—") + " → " + (fb.d || "—"), "关税判定 " + (fa.d || "—") + " → " + (fb.d || "—"), "Arancel " + (fa.d || "—") + " → " + (fb.d || "—")) });
       if (fa.x !== fb.x) out.facts.push({ k: "stat", t: M("通関統計（日本からの輸出）の数字が変わりました", "Customs statistics figure changed", "海关统计（日本出口）数字有变化", "Cambió la cifra de estadísticas aduaneras") });
-      if (fa.b !== fb.b) out.facts.push({ k: "buy", t: M("STANDAGE が商談したバイヤー " + fa.b + "社 → " + fb.b + "社", "Buyers " + fa.b + " → " + fb.b, "STANDAGE 洽谈过的买家 " + fa.b + " → " + fb.b, "Compradores " + fa.b + " → " + fb.b) });
+      if (v78Rg(fa.b) !== v78Rg(fb.b)) { const a = v78Rg(fa.b), b = v78Rg(fb.b); out.facts.push({ k: "buy", t: M("STANDAGE が商談したバイヤー " + a + "社 → " + b + "社", "Buyers " + a + " → " + b, "STANDAGE 洽谈过的买家 " + a + " → " + b, "Compradores " + a + " → " + b) }); }
       if (fa.kb !== fb.kb) out.facts.push({ k: "kb", t: fb.kb ? M("規制の AI 詳細調査をこの国に反映しました", "AI regulation research applied", "已反映 AI 法规详细调查", "Se aplicó la investigación IA") : M("規制の AI 詳細調査の反映を外しました", "AI research no longer applied", "已取消反映 AI 详细调查", "Se quitó la investigación IA") });
       if (fa.bk !== fb.bk) out.facts.push({ k: "base", t: M("STANDAGE 拠点の状況が変わりました", "STANDAGE base status changed", "STANDAGE 据点状况有变化", "Cambió la base STANDAGE") });
       // 入力の違い（商品）

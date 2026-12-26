@@ -1,4 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/8gmLgXkQhMy7Lj54oxgT5Bn+syDzKjHBDsDD2ls/Qc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com/macros/s/AKfycbxw23_UfyVvAgo3uERncVvXosCkoAH9t5h1wyrw4XjHg_yxRUu-HZkgKyNvgUL2W1nrJA/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Request · Trade Cloud AI Agent</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"><style>html,
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fnKO2n2cGEFxDDawzsXKPiODEs2eEseDNxfLMeXKqjg=' 'sha256-gCE4tbPJgTxBmwNvRwgGs7Jbh1xRYE54co5KrsLyis0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com/macros/s/AKfycbxw23_UfyVvAgo3uERncVvXosCkoAH9t5h1wyrw4XjHg_yxRUu-HZkgKyNvgUL2W1nrJA/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><script data-s26="frame">(function(){if(window.top===window.self)return;var o=location.origin,ok=false,app=document.currentScript.hasAttribute("data-app");
+try{ok=window.top.location.origin===o&&o!=="null"}catch(e){if(app){var a=location.ancestorOrigins,i=0;ok=true;if(a)for(;i<a.length;i++){if(a[i]!==o)ok=false}else ok=document.referrer.indexOf(o+"/")===0}}
+if(ok)return;window.stop();var d=document.documentElement;while(d.firstChild)d.removeChild(d.firstChild);
+var p=document.createElement("body");p.textContent="このページは、ほかのサイトの中では開けません。届いたリンクを、そのまま開いてください。 / This page cannot be shown inside another site. Please open the original link directly.";d.appendChild(p)})();</script><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Request · Trade Cloud AI Agent</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"><style>html,
 body {
   margin: 0;
   background: #f4f6f9;
@@ -138,7 +141,7 @@ var RQP = {
         S.req = r.req;
         S.ans = r.ans || null;
         S.state = r.state || "";
-        S.files = r.files || [];
+        S.files = r.files || []; S.lock = r.lock ? 1 : 0;
         S.lg = opt.lang || RQP.savedLang() || S.req.lang || RQP.navLang();
         const draw = () => {
             const q = S.req.q || [], A = (S.ans && S.ans.a) || {}, left = RQP.left(S.req.exp), sent = S.state === "sent";
@@ -156,7 +159,7 @@ var RQP = {
           ${RQP.prodHtml(S.req, S.lg)}
           <span class="rqp-due">${E(T("due"))}${CO}${E(RQP.day(S.req.exp, S.lg))}${PO}${E(left <= 0 ? T("today") : T(left === 1 ? "left1" : "left", left))}${PC}</span>
           ${S.req.note ? `<p class="rqp-note">${E(RQP.pick(S.req.note, S.lg))}</p>` : ""}</section>
-        <form class="rqp-c" id="rqpf" novalidate>
+        <form class="rqp-c" id="rqpf" novalidate>${S.lock ? `<p class="rqp-msg ok" id="rqplock" role="status">${E(T("lock"))}</p>` : ""}
           <div class="rqp-g2" style="margin-bottom:6px"><div class="rqp-q"><label for="rqp_name">${E(T("name"))}</label><input type="text" id="rqp_name" autocomplete="name" value="${E((S.ans && S.ans.name) || "")}"></div>
             <div class="rqp-q" style="border-top:0;padding-top:0"><label for="rqp_co">${E(T("co"))}</label><input type="text" id="rqp_co" autocomplete="organization" value="${E((S.ans && S.ans.co) || (S.req.to && S.req.to.co) || "")}"></div></div>
           ${q.map((x, i) => {
@@ -170,7 +173,7 @@ var RQP = {
             <div class="rqp-fz" id="rqpfz"><button type="button" class="rqp-b g s" id="rqpfb">${E(T("addf"))}</button> ${E(T("drop"))}<br><small>${E(T("fmax", fMax))}</small><input type="file" id="rqpfi" multiple hidden>
             <div class="rqp-fl">${S.files.map(f => `<div class="rqp-f"><span>${E((f.m && f.m.name) || f.id)}${PO}${Math.max(1, Math.round(((f.m && f.m.size) || f.size || 0) / 1024))} KB${PC}</span><button type="button" class="rqp-b g s" data-rmf="${E(f.id)}">${E(T("rmf"))}</button></div>`).join("")}</div></div></div>` : ""}
           <div class="rqp-q"><label for="rqp_note">${E(T("note"))}</label><textarea id="rqp_note">${E((S.ans && S.ans.note) || "")}</textarea></div>
-          <p class="rqp-priv">${E(T("priv"))}${sent ? " " + E(T("sentNote")) : ""}</p>
+          <p class="rqp-priv">${E(T("priv"))}${sent && !S.lock ? " " + E(T("sentNote")) : ""}</p>
           <div class="rqp-bar">${S.msg ? `<p class="rqp-msg ${S.msg[0]}" role="status">${E(S.msg[1])}</p>` : ""}
             <div class="rqp-prog"><span id="rqpprog"></span><span id="rqpleft"></span></div><div class="rqp-pb" aria-hidden="true"><i id="rqppb"></i></div>
             <div class="rqp-act">${sent ? "" : `<button type="button" class="rqp-b q" id="rqpsave">${E(T("save"))}</button>`}<button type="submit" class="rqp-b" id="rqpsend">${E(sent ? T("resend") : T("send"))}</button></div></div></form>
@@ -311,7 +314,7 @@ var RQP = {
                 const x = await io.ans(Object.assign({}, S.ans, { lang: S.lg, files: S.files.map(f => ({ fid: f.id, name: f.m && f.m.name, size: f.m && f.m.size, type: f.m && f.m.type })), at: Date.now() }), state);
                 if (x && x.ok) {
                     S.state = state;
-                    S.msg = ["ok", state === "sent" ? T("sent") : T("saved")];
+                    S.lock = 0; S.msg = ["ok", state === "sent" ? T("sent") : T("saved")];
                 }
                 else
                     S.msg = ["ng", EM(x)];
@@ -373,7 +376,7 @@ var RQP = {
             RQP.mount(el, { get: async () => ({ ok: false, reason: "bad" }) });
             return;
         }
-        const call = async (op, b) => { const r = await fetch(url, { method: "POST", mode: "cors", redirect: "follow", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(Object.assign({ op, v: 1, t: Date.now(), id }, b || {})) }); return r.json(); };
+        const call = async (op, b) => { const r = await fetch(url, { method: "POST", mode: "cors", redirect: "follow", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(Object.assign({ op, v: 1, t: Date.now(), id }, RQP.ck(id), b || {})) }); return r.json(); };
         const io = {
             get: async () => {
                 const r = await call("req_get");
@@ -398,9 +401,9 @@ var RQP = {
                     catch (e) { }
                     files.push({ id: f.id, size: f.size, m: mm });
                 }
-                return { ok: true, req, ans, state, files };
+                return { ok: true, req, ans, state: state || (r.sent ? "sent" : ""), files, lock: r.sent && !ans ? 1 : 0 };
             },
-            ans: async (a, state) => call("req_ans", { enc: await RQC.enc(key, a), state }),
+            ans: async (a, state) => { const x = await call("req_ans", { enc: await RQC.enc(key, a), state }); if (x && x.ok && x.ck) RQP.ck(id, x.ck); return x; },
             fput: async (f) => {
                 const fid = RQC.hex(16);
                 const buf = await f.arrayBuffer();
@@ -462,6 +465,8 @@ RQP_L.ar = { lang: "اللغة", from: "طلب من", due: "يُرجى الرد 
     upl: "جارٍ الإرسال…", st_draft: "مسودة", st_sent: "تم الإرسال", pv: "معاينة فقط (لن يُرسل أي شيء)", pw: "Powered by Trade Cloud AI Agent",
     steps: "الخطوات", s1: "المراجعة", s2: "الإجابة", s3: "الإرسال", prog: "إجاباتك {a}/{n}", rql: "الحقول المطلوبة المتبقية: {n}", okall: "تم تعبئة جميع الحقول المطلوبة", prod: "المنتج", prods: "المنتجات ({n})", pn: "رقم الصنف", pic: "صورة المنتج" };
 RQP.NEWL = ["de", "fr", "vi", "th", "ko", "ar"];
+Object.entries({"ja": "この依頼への回答は、提出済みです。安全のため、前の回答はここに表示しません。直すときは、もう一度入力して提出してください。", "en": "Your answers have already been submitted. For security, they are not shown here. To make changes, please fill in the form and submit again.", "zh": "您的回答已提交。出于安全考虑，此处不显示之前的回答。如需修改，请重新填写并再次提交。", "es": "Sus respuestas ya se han enviado. Por seguridad, no se muestran aquí. Para hacer cambios, rellene el formulario y envíelo de nuevo.", "de": "Ihre Antworten wurden bereits abgesendet. Aus Sicherheitsgründen werden sie hier nicht angezeigt. Für Änderungen füllen Sie das Formular bitte erneut aus und senden Sie es ab.", "fr": "Vos réponses ont déjà été envoyées. Pour des raisons de sécurité, elles ne sont pas affichées ici. Pour les modifier, remplissez à nouveau le formulaire et renvoyez-le.", "vi": "Câu trả lời của bạn đã được gửi. Vì lý do bảo mật, nội dung đó không hiển thị ở đây. Nếu cần chỉnh sửa, vui lòng điền lại và gửi lại.", "th": "คำตอบของคุณถูกส่งแล้ว เพื่อความปลอดภัย จึงไม่แสดงคำตอบเดิมที่นี่ หากต้องการแก้ไข โปรดกรอกและส่งใหม่อีกครั้ง", "ko": "답변이 이미 제출되었습니다. 보안을 위해 이전 답변은 여기에 표시되지 않습니다. 수정하려면 다시 입력하여 제출해 주세요.", "ar": "تم إرسال إجاباتك بالفعل. لأسباب أمنية لا تظهر هنا. لإجراء تعديل، يُرجى تعبئة النموذج وإرساله مرة أخرى."}).forEach(([k, v]) => { if (RQP_L[k]) RQP_L[k].lock = v; });
+RQP.ck = function (id, v) { const k = "rqp_ck_" + id; try { if (v) { if (/^[0-9a-f]{32}$/.test(v)) localStorage.setItem(k, v); return {}; } const x = localStorage.getItem(k) || ""; return /^[0-9a-f]{32}$/.test(x) ? { ck: x } : {}; } catch (e) { return {}; } };
 RQP.JP = /[぀-ヿ㐀-䶿一-鿿豈-﫿ｦ-ﾟ]/;
 RQP.KANA = /[぀-ヿｦ-ﾟ]/;
 RQP.jpLeft = function (s, lg) { s = String(s == null ? "" : s); if (lg === "ja")

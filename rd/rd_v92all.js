@@ -4774,7 +4774,7 @@ window.V90I18N_EN2 = [
   ["同じ方（メールアドレス、無ければ氏名が同じ）の行が複数あります。実人数では1名と数えています（消さずに印だけ付けています）", "Several rows for the same person (same email, or same name if no email). Counted as 1 person (marked only, not deleted)"],
   ["全社版のアカウント：", "Company-wide accounts: "], ["（台帳の行の数・物流会社を除く・無効と期限切れを含む）", "(ledger rows; excluding forwarders; including disabled and expired)"], ["匿名ダイジェスト：", "Anonymous digest: "],
   ["（匿名の集計を送ってきたアカウントの数・120日更新が無いものは整理）", "(accounts that sent anonymous totals; those not updated for 120 days are cleaned up)"],
-  ["匿名ダイジェストの週次更新（同期サーバー）：", "Weekly anonymous digest update (sync server): "], ["サーバーの直接取込（DIGITRAD_TOKEN）は使っていません・管理者PCの週次ジョブで取込", "Direct server import (DIGITRAD_TOKEN) is not used; imported by the weekly job on the admin PC"],
+  ["匿名ダイジェストの週次更新（同期サーバー）：", "Weekly anonymous digest update (sync server): "], ["サーバーの直接取込は使っていません・管理者PCの週次ジョブで取込", "Direct server import is not used; imported by the weekly job on the admin PC"],
   ["期間の開始日", "Start date"], ["期間の終了日", "End date"], ["いま表示している期間の開始日（変えて「期間指定」で切り替え）", "Start of the period shown (change it and use “Set period”)"], ["いま表示している期間の終了日", "End of the period shown"],
   ["※ 行ごと・日ごとの金額は1円未満を四捨五入して出しています。足し合わせると、上の合計（丸める前の額から計算）と1〜数円ずれることがあります。", "* Amounts per row and per day are rounded to the nearest yen. Their sum may differ by a few yen from the total above (calculated before rounding)."],
   ["画面", "Screen"], ["お客様の画面（デモ）", "Customer screen (demo)"], ["操作の記録（台帳の変更履歴・利用状況）", "Activity log (ledger change history & usage)"], ["管理", "Admin"],
@@ -4868,7 +4868,7 @@ window.V90I18N_PAT2 = (tr, cnt, plur) => [
     [/^物流会社モード／(.+)$/, (m, d) => "Forwarder mode / " + tr(m[1], d), 1],
     [/^次：(.+)$/, (m, d) => "Next: " + tr(m[1], d), 1],
     [/^フォローの連絡（(\d+)日 返事なし）$/, (m) => "Follow up (no reply for " + cnt(m[1], "日") + ")"],
-    [/^似た商材（(.+)）の STANDAGE の記録 (\d+)案件から、道筋の目安を出します$/, (m, d) => "Estimates the roadmap from " + m[2] + " STANDAGE cases with similar products (" + tr(m[1], d) + ")", 1],
+    [/^似た商材（(.+)）の STANDAGE の記録 約?(\d+)案件から、道筋の目安を出します$/, (m, d) => "Estimates the roadmap from about " + m[2] + " STANDAGE cases with similar products (" + tr(m[1], d) + ")", 1],
     [/^(\d[\d,]*)\s*(件|社|名|人|商品|か国|日|回|点|レーン|項目)$/, (m) => cnt(m[1], m[2])],
     [/^(\d+)\s*〜\s*(\d+)日$/, (m) => m[1] + "–" + m[2] + " days"],
     [/^[−-](\d+)日$/, (m) => "−" + cnt(m[1], "日")],
@@ -7944,7 +7944,7 @@ try {
       if (shelf && s.indexOf("賞味期限・保証期間") >= 0) { n.nodeValue = s.replace(/賞味期限・保証期間/g, "保証・品質の条件"); return; }
       if (s.indexOf("その他") < 0) return;
       let t = s;
-      t = t.replace(/似た商材（その他）の STANDAGE の記録 (\d+)案件から/, (m, a) => `STANDAGE の記録 ${a}案件（さまざまな業種を含む区分「その他」。「${cat}」だけの記録はまだありません）から`);
+      t = t.replace(/似た商材（その他）の STANDAGE の記録 約?(\d+)案件から/, (m, a) => `STANDAGE の記録 約${a}案件（さまざまな業種を含む区分「その他」。「${cat}」だけの記録はまだありません）から`);
       t = t.replace(/その他（共通の物差し）/g, `共通の物差し（「${cat}」専用の物差しはまだありません）`);
       if (t !== s) n.nodeValue = t;
     });

@@ -47,8 +47,27 @@
     return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
   }
   window.secKey = function (s) { return s ? "h" + h53("bc-key|" + s) : ""; };
-  var PUB = { "101sin3ha2a": "t", "1wx2k7op3zb": "f", "sge9pr4uq": "m", "sxc9h91chf": "k" };
-  window.BCPUB = { k: function (c) { return PUB[h53(String(c == null ? "" : c).replace(/[\s\u200b-\u200d\ufeff]+/g, "").toUpperCase())] || ""; }, is: function (c) { return !!window.BCPUB.k(c); } };
+  /* 体験用・見本の共通コードの見分け：コードの文字も、印の表も持たない。同期サーバーの答えで決め、この端末で一度使ったコードだけ、端末の控え（戻せない短い名前→種類）で先に分かる */
+  window.BCPUB = (function () {
+    var LS = "bc20_pubk", M = null;
+    function N(c) { return String(c == null ? "" : c).replace(/[\s\u200b-\u200d\ufeff]+/g, "").toUpperCase(); }
+    function T(f) { try { return f(); } catch (e) { return undefined; } }
+    function box() { if (!M) { M = T(function () { return JSON.parse(localStorage.getItem(LS)); }); if (!M || typeof M !== "object" || Array.isArray(M)) M = {}; } return M; }   /* 控えの形がこわれていたら（数・文字・並び）、空から作り直す */
+    function srv(c) { /* t＝荷主の体験・f＝物流会社の体験・d＝見本・空＝ふつうのコード・null＝まだ聞いていない */
+      var own = T(function () { return N(SES.code) === c; }), kid = T(function () { return v56authKidOf(c); }) || (own && T(function () { return SYNC.kid; })) || "";
+      var p = T(function () { return V56AUTH.pubKid[kid]; }), a = T(function () { return V61.acct[kid]; }) || {}, s = (own && T(function () { return SYNC.srvAcct; })) || {};
+      var m = T(function () { return V63A.adm.accts.filter(function (x) { return x && N(x.code) === c; })[0]; }) || {}; /* 管理者の画面：管理者にだけ届く一覧の印 */
+      if (p === 1 || +a.pub === 1 || +s.pub === 1 || +m.pub === 1) return (s.role || m.role || (T(function () { return findAcct(c); }) || {}).role) === "fwd" ? "f" : "t";
+      return +a.demo === 1 || +s.demo === 1 || +m.demo === 1 ? "d" : p === 0 || a.at || s.role || m.code ? "" : null;
+    }
+    function get(c) {
+      c = N(c); if (!c) return ""; var v = srv(c), b = box(), n = window.secKey(c);
+      if (v === null) return typeof b[n] === "string" ? b[n] : "";
+      if ((b[n] || "") !== v) { if (v) b[n] = v; else delete b[n]; T(function () { localStorage.setItem(LS, JSON.stringify(b)); }); }
+      return v;
+    }
+    return { k: function (c) { var v = get(c); return v === "t" || v === "f" ? v : ""; }, is: function (c) { return !!window.BCPUB.k(c); }, shared: function (c) { return !!get(c); } };
+  })();
   /* CSV の欄：= + - @ などで始まる文を、表計算ソフトが式として動かさないように ' を付ける（数字はそのまま） */
   window.secCsv = function (v) {
     var s = String(v == null ? "" : v);
@@ -259,8 +278,17 @@
   function neut(s) { return String(s).replace(CTRL, "").replace(/</g, "＜").replace(/>/g, "＞"); }
   S.neut = neut;
   /* データの中に「押すと動く・自動で動く」属性や危ない要素が書かれていたら、その文はまるごと文字として扱う */
-  var GADGET = /<\s*[a-z][^>]*?[\s/"'](?:on[a-z]+|data-(?:on[a-z]+|act[\w-]*|args?|kact|rd[\w-]*|k[a-z][\w-]*|qg[\w-]*|v\d[\w-]*|s|tm[\w-]*))\s*=|<\s*(?:script|iframe|frame|object|embed|base|meta|portal|applet|svg|math)\b/i;
-  S.gadget = function (s) { return typeof s === "string" && s.indexOf("<") >= 0 && GADGET.test(s); };
+  /* 2026-12-26（sec1226）：①引用符の中の「>」で、タグが終わったように見せる書き方（<b title=">" data-onclick=…>）も拾う ②押すと動く属性のうち、前の並びに無かった物を足した
+     ③ログアウトのボタンになりすます id ④とても長い文でも、かかる時間が長さに比例するだけになる形（前は、わざと作った文で画面が止まった） */
+  var G_TAG0 = /<\s*[a-z]/i, G_EL = /<\s*(?:script|iframe|frame|object|embed|base|meta|portal|applet|svg|math)\b/i;
+  var G_IN = /[\s/"'](?:on[a-z]+|data-(?:on[a-z]+|act[\w-]*|args?|kact|rd[\w-]*|k[a-z][\w-]*|qg[\w-]*|v\d[\w-]*|s|tm[\w-]*))\s*=/i;
+  var G_ANY = /[\s/"'](?:data-(?:on[a-z]+|act[\w-]*|args?|kact|rd[\w-]*|k[a-z][\w-]*|qg[\w-]*|v\d[\w-]*|s|tm[\w-]*|zsh?|zsf|zsp|zsi2?|z6[a-z0-9]*|z7i|z7u[a-z]*|z8[a-z]+|tb|jny[a-z]+|ctypick|ck(?:ok|no)|mtgl|r3ago|r4c[a-z]+|r5c|r6a[a-z]*|r7b|r9bcty|frdel|srcdel|lr83[a-z]*|glclose|dk[\w-]*|w1[26][a-z]+|vc|xs[a-z]?|pick|tgl|fw(?:go|td)|fwd(?:go|ask)|hj|lg29a|uxf|mi|thid|mscope|agt|go|it|mz|bmopen|tsw|pgo|memotodo|pptest|poolsel|ok|sec)|on(?:click|dblclick|auxclick|error|load|focus\w*|blur|mouse\w*|pointer\w*|touch\w*|key\w*|toggle|beforetoggle|animation\w*|transition\w*|begin|input|change|submit|wheel|scroll\w*|contextmenu|drag\w*|drop|copy|cut|paste))\s*=|[\s/"']id\s*=\s*["']?lgout(?![\w-])/i;
+  /* 値の無い書き方（<b data-名前>）も、押すと動く属性なら拾う */
+  var G_BARE = new RegExp("[\\s/\"']data-(?:" + /data-\(\?:([\s\S]*?\|ok\|sec)\)/.exec(G_ANY.source)[1] + ")(?=[\\s/>]|$)", "i");
+  S.gadget = function (s) {
+    if (typeof s !== "string") return false; var i = s.search(G_TAG0), re = /<\s*[a-z][^>]*/gi, m; if (i < 0) return false; if (i) s = s.slice(i);
+    if (G_EL.test(s) || G_ANY.test(s)) return true; while ((m = re.exec(s))) if (G_IN.test(m[0]) || G_BARE.test(m[0])) return true; return false;
+  };
   var MIME = /^[a-z]+\/[a-z0-9][a-z0-9.+\-]{0,80}$/i;
   var B64 = /^[A-Za-z0-9+/=_\-\s]*$/;
   /* 値がそのまま「入れ物の鍵」に使われる欄（会社名・案件番号・仕向国など）。__proto__ などはアプリ全体を壊すので別の文字にする */

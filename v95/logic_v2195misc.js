@@ -210,8 +210,8 @@ function v95miscPropLines(p) {
   return (p.lines || []).map((s) => {
     s = String(s);
     let m;
-    if ((m = s.match(/^似た商材（(.+?)）の STANDAGE の記録 (\d+)案件から、道筋の目安を出します$/)) || /^I'll use STANDAGE records from \d+ similar projects/.test(s))
-      return v88M(`似た商材（${cat}）の STANDAGE の記録 ${B.projects}案件から、道筋の目安を出します`, `I'll use STANDAGE records from ${B.projects} similar projects (${cat})`);
+    if ((m = s.match(/^似た商材（(.+?)）の STANDAGE の記録 約?(\d+)案件から、道筋の目安を出します$/)) || /^I'll use STANDAGE records from (?:about )?\d+ similar projects/.test(s))
+      return v88M(`似た商材（${cat}）の STANDAGE の記録 約${B.projects}案件から、道筋の目安を出します`, `I'll use STANDAGE records from about ${B.projects} similar projects (${cat})`);
     if ((m = s.match(/^STANDAGE の記録では、(.+?)は契約から初めての商談まで中央値 ([\d.]+)か月、最初の取引までに会うバイヤーは中央値 (\d+)社でした$/)))
       return `STANDAGE の記録では、${cat}は契約から初めての商談まで中央値 ${B.firstMeet}か月、最初の取引までに会うバイヤーは中央値 ${bd}社でした`;
     if ((m = s.match(/^STANDAGE の記録では、会ってから6か月以上たったバイヤーのうち取引まで進んだのは ([\d.]+)%（(.+?)）。(.*)$/)))
@@ -246,7 +246,7 @@ if (typeof v88PropHtml === "function") {
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   No.504 根拠の「取引に進んだ割合が高い国（同じ商材・5案件以上）」と、販売先国の選定の関係を書く
+   No.504 根拠の「取引に進んだ割合が高い国（同じ商材・取引の記録が多い国だけ）」と、販売先国の選定の関係を書く
    前：STANDAGE の記録（ほかのお客様の案件の集計）の国の順位だけが並び、選んだ販売先国と食い違って見えた。
    直し：国名を同じ書き方にそろえ、選んだ国に ✓。「参考の国で、販売先国はこの商品の規制・市場・競合で選ぶので一致しないことがある」と、
          選んだ国がこの記録の何位か（無ければ「5案件に満たない」）を1行で。
@@ -264,13 +264,13 @@ function v95miscBasisLi(pl) {
   const L = (B.countries || []).map((c, i) => ({ cn: v95miscCtyStd(c.cn).std, pct: c.deal_pct, rank: i + 1 }));
   const ch = v95miscChosen();
   const top = L.slice(0, 6).map((c) => (ch.indexOf(c.cn) >= 0 ? "✓ " : "") + v95miscE(c.cn) + " " + c.pct + "%").join("・");
-  const where = ch.map((c) => { const f = L.find((x) => x.cn === c); return f ? v95miscM(`${c}（この記録では ${f.rank}位・${f.pct}%）`, `${c} (#${f.rank}, ${f.pct}%)`) : v95miscM(`${c}（この商材で5案件に満たないため、この順位に入っていません）`, `${c} (fewer than 5 projects, not ranked)`); });
+  const where = ch.map((c) => { const f = L.find((x) => x.cn === c); return f ? v95miscM(`${c}（この記録では ${f.rank}位・${f.pct}%）`, `${c} (#${f.rank}, ${f.pct}%)`) : v95miscM(`${c}（記録が少ないため、この順位に入っていません）`, `${c} (too few records, not ranked)`); });
   const note = v95miscM(
     `STANDAGE がこれまでに支援した同じ商材の案件の記録（社名は使っていない）から見た、参考の国の順位です。販売先国は、この商品の規制・市場・競合で選ぶ（「販売先国の選定」）ので、この順位とは一致しないことがあります。` +
       (ch.length ? `選んだ販売先国：${where.join("・")}` : `販売先国はまだ選んでいません（「販売先国の選定」で選ぶと、ここで照らし合わせます）`),
     `Reference ranking from STANDAGE's past projects in the same category. Target markets are chosen from this product's regulations, market and competition, so they can differ. ` +
       (ch.length ? `Your markets: ${where.join(", ")}` : `No target markets chosen yet.`));
-  return `<li data-v95basis="1"><b>${v88M("取引に進んだ割合が高い国（同じ商材・5案件以上）", "Countries where deals progressed (5+ projects)")}</b>：${top}<br><small class="v88mute v95basis">${v95miscE(note)}</small></li>`;
+  return `<li data-v95basis="1"><b>${v88M("取引に進んだ割合が高い国（同じ商材・取引の記録が多い国だけ）", "Countries where deals progressed (only those with enough deals)")}</b>：${top}<br><small class="v88mute v95basis">${v95miscE(note)}</small></li>`;
 }
 if (typeof v88Basis === "function") {
   const __bs95 = v88Basis;
@@ -278,7 +278,7 @@ if (typeof v88Basis === "function") {
     const h = __bs95.apply(this, arguments);
     try {
       if (!pl || !pl.B || !(pl.B.countries || []).length) return h;
-      const re = /<li><b>(?:取引に進んだ割合が高い国（同じ商材・5案件以上）|Countries where deals progressed \(5\+ projects\))<\/b>：[^<]*<\/li>/;
+      const re = /<li><b>(?:取引に進んだ割合が高い国（同じ商材・取引の記録が多い国だけ）|Countries where deals progressed \(only those with enough deals\))<\/b>：[^<]*<\/li>/;
       if (re.test(h)) return String(h).replace(re, v95miscBasisLi(pl));
     } catch (e) { v95miscErr("basis", e); }
     return h;

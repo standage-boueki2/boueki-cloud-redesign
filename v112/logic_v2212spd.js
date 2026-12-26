@@ -52,7 +52,7 @@
       const hk = W.secKey ? W.secKey(code) : ""; let ch = 0; Object.keys(m).forEach((k) => { if (!/^h[0-9a-z]+$/.test(k)) { delete m[k]; ch = 1; } }); if (ch) localStorage.setItem(RK, JSON.stringify(m)); // 22.28.1：前の版が残したコードそのままの名前を消す
       if (code && hk && m[hk]) return m[hk];
     } catch (e) { /* */ }
-    return /^FWD-/i.test(String(code || "")) ? "fwd" : "ship";
+    return window.BCPUB && window.BCPUB.k(code) === "f" ? "fwd" : "ship";
   }
   V.roleOf = roleOf;
   const med = (a) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
