@@ -134,7 +134,7 @@
     // まとめ役（12/13）：22.08 zua の提案の箱（.z8a-tips）も「見出しのすぐ後ろ」に置く決まり。両方が同じ場所を取り合うと、描き直しのたびに入れ替わって
     // #well が変わり続け、AI商社マンの画面が止まっていた。z8a の箱がすぐ後ろにあれば、その後ろに置く（z8a の箱は上の CSS で隠れているので、見た目は見出しのすぐ下）
     let after = one || hero;
-    if (after) { let nx = after.nextElementSibling; while (nx && nx !== box && nx.classList && nx.classList.contains("z8a-tips")) { after = nx; nx = nx.nextElementSibling; } }
+    if (after) { let nx = after.nextElementSibling; while (nx && nx !== box && nx.classList && (nx.classList.contains("z8a-tips") || nx.hasAttribute("data-dz5u2-g2"))) { after = nx; nx = nx.nextElementSibling; } } // 見出しのすぐ下に上がっている相談の欄も飛ばす（取り合わない）
     if (after) { if (after.nextElementSibling !== box) after.after(box); } else if (w.firstElementChild !== box) { const z8 = $(":scope > .z8a-tips", w); if (z8 && w.firstElementChild === z8) { if (z8.nextElementSibling !== box) z8.after(box); } else w.prepend(box); }
   }
   // すべて見る：7つのフェーズ（いまのフェーズを先に）

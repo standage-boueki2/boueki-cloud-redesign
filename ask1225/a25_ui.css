@@ -18,3 +18,218 @@ html.a25-txt.a25-txt.a25-txt.a25-txt body.dens-comfy:not(.dens-compact) :is(#wel
 /* 国の画面：AI の要約に付く注意と、点の説明・理由の文。まわりの本文と同じ 16px（「ゆったり」でも本文より大きくしない） */
 html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(:is(.v97cty-audit, .v96cty-note), :is(.v97cty-audit, .v96cty-note) :is(b, p, li, small, summary, .v109c-w, .v109c-ck):not(button *), .v109c-aians .a25-tx, .v109c-aians.a25-tx):not(#a25x) { font-size: 16px !important; }
 @media (max-width: 700px) { html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(:is(.v97cty-audit, .v96cty-note), :is(.v97cty-audit, .v96cty-note) :is(b, p, li, small, summary, .v109c-w, .v109c-ck):not(button *), .v109c-aians .a25-tx, .v109c-aians.a25-tx):not(#a25x) { font-size: 17px !important; } }
+
+/* 22.41.1：本文の枠の外にある説明も 16px（上のデモ用の帯・左下のお知らせ・登録の3つの選び方・右下の吹き出し）。ボタン・札の字は今のまま */
+/* 帯：短い言い方を ::after に出し（元の字は 0px・読み上げは元のまま）、行の高さも詰めて、帯を前より高くしない。編集中・最小化した時・物流会社の帯は変えない */
+html.a25-txt body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) { row-gap: 0; }
+html.a25-txt body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) > :is(b, .v57demo-sub) { font-size: 16px !important; line-height: 1.3 !important; }
+html.a25-txt body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) > .v59note,
+html.a25-txt:is(:lang(en), :lang(zh), :lang(es)) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > b { font-size: 0 !important; letter-spacing: 0 !important; }
+html.a25-txt body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) > :is(b, .v59note)::after { font-size: 16px !important; line-height: 1.3 !important; }
+html.a25-txt:is(:lang(en), :lang(zh), :lang(es)) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > .v57demo-sub:not(.v59note) { display: none !important; }
+html.a25-txt body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) > .v59note { flex: 1 1 auto !important; }
+html.a25-txt body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) > .v59note::after { content: "見積依頼は体験用の会社に3日残ります" !important; }
+html.a25-txt:lang(en) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > b::after { content: "Demo: changes stay on this PC until logout (your product reopens next time)" !important; }
+html.a25-txt:lang(en) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) > .v59note::after { content: "Quote requests stay with a demo forwarder for 3 days" !important; }
+html.a25-txt:lang(zh) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > b::after { content: "演示：更改仅存于此电脑，退出后清除（下次从贵公司产品开始）" !important; }
+html.a25-txt:lang(zh) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) > .v59note::after { content: "报价请求在演示物流公司保留3天" !important; }
+html.a25-txt:lang(es) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > b::after { content: "Demo: los cambios quedan en este PC hasta salir (luego se abre su producto)" !important; }
+html.a25-txt:lang(es) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) > .v59note::after { content: "Las cotizaciones quedan 3 días en una logística de demo" !important; }
+/* 英・西は［最小化］のボタンが長いので、字が重ならないように右を空ける（規制調査の画面） */
+@media (min-width: 1200px) and (max-height: 900px) {
+  html.a25-txt.dz.v127g-scr:lang(en) body:not(.dens-compact) #v57demobar#v57demobar#v57demobar:not(.k-dmin) { padding-right: 106px !important; }
+  html.a25-txt.dz.v127g-scr:lang(es) body:not(.dens-compact) #v57demobar#v57demobar#v57demobar:not(.k-dmin) { padding-right: 112px !important; }
+}
+/* スマホ：1文だけ。2行に収める */
+@media (max-width: 560px) {
+  html.a25-txt body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) { padding-top: 6px; padding-bottom: 6px; }
+  html.a25-txt body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin) > .v57demo-sub { display: none !important; }
+  html.a25-txt:lang(ja) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > b { font-size: 0 !important; letter-spacing: 0 !important; }
+  html.a25-txt:lang(ja) body:not(.dens-compact) #v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > b::after { content: "デモ用：変更はログアウトで消えます（商品は次も開きます）" !important; }
+  html.a25-txt:lang(en) body:not(.dens-compact) #v57demobar#v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > b::after { content: "Demo: changes clear at logout (your product reopens)" !important; }
+  html.a25-txt:lang(zh) body:not(.dens-compact) #v57demobar#v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > b::after { content: "演示：更改在退出后清除（产品下次仍打开）" !important; }
+  html.a25-txt:lang(es) body:not(.dens-compact) #v57demobar#v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar)) > b::after { content: "Demo: cambios se borran al salir (su producto se reabre)" !important; }
+}
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) .v92misc-tr#v92miscTr > :is(b, p) { font-size: 16px; line-height: 1.5; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) #v1811ov .v1811h .s { font-size: 16px; }
+/* 本文の中でも、字を ::before に出している1行（今日の1手・図の見出し） */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) #well#well .z6-one .z6-one-s,
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) #well#well .zs-fig .zs-fig-h { font-size: 16px !important; }
+/* 下に数秒だけ出る知らせ（ログイン画面など、隅の枠に入っていない時） */
+html.a25-txt.a25-txt body:not(.dens-compact) > #tst#tst { font-size: 16px !important; }
+html.rd.dz.dz3.a25-txt.a25-txt body:not(.dens-compact) .dz-help .dz-bub { font-size: 16px !important; }
+/* 上に出る「新しい版があります」の知らせ */
+html.a25-txt.a25-txt body:not(.dens-compact) #v214upd .v104ver-msg > p { font-size: 16px; line-height: 1.5; }
+/* 1〜2行で切って「…」にしていた説明も、全部見せる（畳まない。規制調査の画面は 22.29.6 から同じ）。行数の上限だけを外し、display は変えない＝ほかの部品がわざと隠している説明は、隠れたまま */
+html.a25-txt body:not(.dens-compact) #well#well .nnc.nnc:not(.open):not(.k-qhide),
+html.a25-txt body:not(.dens-compact) #well#well :is(.g3, .g4) > .c > .kd:not(.k-qhide) { -webkit-line-clamp: 999 !important; overflow: visible !important; cursor: auto !important; }
+html.a25-txt body:not(.dens-compact) #well#well .nnc.nnc::before { content: none !important; }
+html.a25-txt body:not(.dens-compact) #well#well dl.rd-kv > dd { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+/* 語の途中で折れないように包んだ言葉（中国語など）は、まわりの字と同じ大きさ */
+html.a25-txt body:not(.dens-compact) :is(#well#well#well#well, #dw#dw#dw#dw) .v126u1-wd { font-size: inherit !important; }
+/* 大きくした文の中の太字・リンクも、まわりの字と同じ大きさ（ボタンの形の物は除く） */
+html.a25-txt body:not(.dens-compact) :is(#well#well#well#well, #dw#dw#dw#dw) :is(.a25-tx, .v126u1-f16) > :is(a:not(.btn, [role=button]), b, strong, em, i).v126u1-f14 { font-size: inherit !important; }
+/* 入力欄の下の1行（AI商社マンが登録データ＋…）も、切らずに全部見せる。横に並べたまま折り返すので、下の欄は前より高くならない */
+html.a25-txt body:not(.dens-compact) #dw#dw .composer > .rw:has(> .rw > .nn[style*="ellipsis"]) { flex-wrap: nowrap !important; }
+html.a25-txt body:not(.dens-compact) #dw#dw .composer > .rw > .rw:has(> .nn[style*="ellipsis"]) { flex: 1 1 0 !important; }
+html.a25-txt body:not(.dens-compact) #dw#dw .composer > .rw > .rw > .nn[style*="ellipsis"] { flex: 1 1 0 !important; min-width: 0 !important; white-space: normal !important; overflow: visible !important; line-height: 1.4 !important; }
+/* 刷新版の受注・出荷の画面：前からある「今日の1手」の箱（同じ中身は上の帯と、この画面の「今日の1手」に出ている）は、22.07 の決まりどおり外す。
+   見えないまま残っていると、3つの部品が「この箱のすぐ後ろ」を取り合い、並べ替えが止まらなくなる（画面が重くなる） */
+html.rd.dz.v107o-has1 #well#well > .z6-one[data-z6] { display: none !important; }
+/* 枠の外の窓の説明（会社の追加・どこへでも移動・デモの初期状態） */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#v1811ov .v1811c > p.nn, #uxpal .box > .ft, .v57demo-dc > p.nn) { font-size: 16px !important; line-height: 1.6; }
+@media (max-width: 700px) {
+  /* 横に伸びたままの補足（「案件数無制限（…）」など）は、画面の幅で折り返す */
+  html.a25-txt body:not(.dens-compact) #well#well .rw > .nn.a25-tx[style*="flex"] { flex-shrink: 1 !important; min-width: 0 !important; }
+  /* 引き出しの下の注意書き：字を大きくした分だけ上の会話の欄が狭くならないように、行の間を詰める。会話の欄は、いつも読める高さを残す */
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) #dw#dw#dw .dwfoot.dwfoot .a25-tx.a25-tx.a25-tx.a25-tx { font-size: 16px !important; line-height: 1.4 !important; }
+  html.a25-txt body:not(.dens-compact) #dw#dw .dwbody > .chat { min-height: 150px !important; }
+  /* 見出しのとなりの補足が長い時は、見出しの下の行へ送る（見出しが2〜3行に細く折れたり、印の絵がつぶれたりしないように） */
+  html.a25-txt body:not(.dens-compact) #well#well .k-card > div:has(> b + .k-hs) { flex-wrap: wrap; }
+  html.a25-txt body:not(.dens-compact) #well#well .k-card > div:has(> b + .k-hs) > svg { flex: none; }
+}
+/* 押すと進む行の2行目の説明も、「…」で切らずに全部見せる */
+html.a25-txt body:not(.dens-compact) #well#well .k-row .k-rt > small { display: block; white-space: normal; overflow: visible; text-overflow: clip; -webkit-line-clamp: none; }
+/* 国の表の行の下に開く箱（総合点が同じ理由・AI がすすめた理由）は、表の字ではなく説明 */
+html.a25-txt body { --a25-fs: 16px; }
+html.a25-txt body.dens-comfy { --a25-fs: 17px; }
+@media (max-width: 700px) { html.a25-txt body { --a25-fs: 17px; } }
+html.a25-txt body:not(.dens-compact) #well#well .v99cty-in { font-size: var(--a25-fs); line-height: 1.6; }
+/* 営業資料の「入っている項目・足すとよい項目」の一覧：説明を大きくした分、項目の名前も同じ大きさに（日本語の画面は説明を出していないので、今のまま） */
+html.a25-txt:not(:lang(ja)) body:not(.dens-compact) #well#well .dk3-gi b, html.a25-txt body:not(.dens-compact) #well#well .dk3-gi:has(.nn.a25-tx) b { font-size: var(--a25-fs); }
+/* 用語集：用語の名前（長い添え書きつき）の列は、いちばん広くても4割まで。右の説明が細く折れないように */
+@media (min-width: 701px) { html.a25-txt body:not(.dens-compact) #well#well .v54dl { grid-template-columns: fit-content(40%) minmax(0, 1fr); } }
+/* 書類の紙面：項目名の中の長い語（Consumption・Transaction など）が、右の値に重ならないように、項目名の列を 76px → 96px に */
+html.a25-txt body:not(.dens-compact) #well#well .doc .dl { grid-template-columns: 96px minmax(0, 1fr) !important; }
+/* 本文の外に出る窓（確認の窓・パスワードを作る窓・下から出る窓・下の帯・知らせ）の説明も 16px。題名は、本文より小さくしない */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > .a25-out.a25-out :is(.a25-tx.a25-tx.a25-tx):not(#a25x#a25x#a25x),
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > .a25-out.a25-out.a25-tx:not(#a25x#a25x#a25x) { font-size: 16px !important; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > .a25-out.a25-out :is(.a25-tx.a25-lh.a25-lh):not(#a25x#a25x#a25x),
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > .a25-out.a25-out.a25-tx.a25-lh:not(#a25x#a25x#a25x) { line-height: 1.6 !important; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(:is(.v65a-ov, .v70adm-ov, .v80adm-ov, #v70prodAsk, #v92r7b-ask, #v100fAsk, #v102apr) h3, #v61otp .v61h, #v54sask #v54stt, #v58lcf #v58lcft, #synckick b, #repgate b):not(#a25x#a25x) { font-size: 18px !important; line-height: 1.5; }
+/* 用語・印の吹き出しと、かんたんガイドの案内：開く時に大きさを測って置き場所を決めるので、初めから 16px にしておく（ボタン・リンクの字は今のまま） */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > :is(#v54tp, #k7-tp, #w12-tp, #k-qtip, #v38tip):not(#a25x#a25x) { font-size: 16px !important; line-height: 1.6 !important; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > :is(#v54tp, #k-tp, #k7-tp, #w12-tp, #v38tip, .w16-tp) :is(p:not(.w16-tpm), .w16-tps):not(#a25x#a25x),
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #v40gd :is(.v40ld, .v40er p):not(#a25x#a25x) { font-size: 16px !important; line-height: 1.6; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > :is(#v54tp, #k-tp, #k7-tp, #v38tip) > b:not(#a25x#a25x) { font-size: 17px !important; line-height: 1.45; }
+/* 言葉によって「文」と見なされない短い知らせ・注意（英語の3〜4語の文など）と、1秒ごとに書き直すつながりの知らせは、css だけで 16px に。どの言葉でも同じ大きさにする */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > :is(#v217bar, #v56uiChip, #v65uiChip, .v97fvoltoast, .v99fnotice) > :is(span, b):not(:has(button)):not(#a25x#a25x),
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #v84kov:not(#a25x#a25x),
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > :is(.v70adm-ov, .v80adm-ov) li:not(#a25x#a25x),
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #v102apr .v102apr-err:not(#a25x#a25x),
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #v33sheet :is(.v33empty, .v84a-empty, .v84a-see li > span, .v33ck-i b, .v33aqg-h b):not(#a25x#a25x),
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #repview > div > .rw > :is(b, .nn):not(#a25x#a25x) { font-size: 16px !important; line-height: 1.6; }
+html.a25-txt body:not(.dens-compact) > #v65uiChip > b { max-width: 18em; }
+/* 「AI が考え中」の知らせ：左の列に出せない時（スマホ幅・左を閉じた時）も、左の列の中（v125 の決まり）と同じ 16px に */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) #aiThink :is(.att, .ats, .atm, .v109ai-note):not(#a25x#a25x) { font-size: 16px !important; line-height: 1.5 !important; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) #aiThink :is(.ats, .atm, .v109ai-note):not(#a25x#a25x) { max-width: none !important; white-space: normal !important; overflow-wrap: anywhere; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) #aiThink.k-mini:not(#a25x#a25x) .att::after { font-size: 16px !important; }
+/* スマホ幅では、顔の絵を1行目の左に小さく置き、2行目からは幅いっぱいに書く（左の列の中と同じ並べ方。字を大きくしても、箱が高くならないように） */
+@media (max-width: 700px) {
+  html.a25-txt.a25-txt body:not(.dens-compact) #v125u1-mdock > #aiThink .atc { display: block !important; position: relative !important; padding: 10px 14px !important; }
+  html.a25-txt.a25-txt body:not(.dens-compact) #v125u1-mdock > #aiThink .atav { position: absolute !important; left: 12px; top: 10px; width: 26px !important; height: 26px !important; font-size: 14px !important; }
+  html.a25-txt.a25-txt body:not(.dens-compact) #v125u1-mdock > #aiThink .att { padding: 0 34px; min-height: 26px; }
+}
+/* 別の画面へ移った時の添え書き（「別の画面で処理中・終わると反映されます」・日本語だけ）は、すぐ下の行が同じことをその言葉で書いている時（.k-v90）と、終わった後（.done）は出さない */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) #aiThink.k-mini:is(.k-v90, .done):not(#a25x#a25x) .att::after { content: none !important; }
+/* 画面の真ん中に出す知らせのうち、幅の決まりが無い6つは、スマホ幅で画面の半分（約195px）に細長く折れていた。中身に合わせた幅に（いちばん広い時の幅は、それぞれの前からの決まりのまま） */
+html.a25-txt body:not(.dens-compact) > :is(#tst, #v2129warn, #c30why, #v65uiChip, #v109aiTry, .v97fvoltoast) { width: max-content; }
+/* 下から出る窓の説明の段落（「：」だけが 15px で残る行など） */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #v33sheet .v33p:not(.v33mute):not(#a25x#a25x) { font-size: 16px !important; }
+/* 商談の数の並び（「5社 商談の相手」「うち送った 5社」）：項目名と補足の1行を、どの言葉でも同じ大きさに（日本語の「リストはまだありません」だけが 16px で、ほかの行は 14px だった）。数字の大きさは今のまま */
+html.a25-txt.a25-txt body:not(.dens-compact) #well#well .v101d-nums.v101d-nums :is(li, span, small):not(b *) { font-size: var(--a25-fs) !important; line-height: 1.5; }
+/* 説明の文の中の用語の添え書き（中国語・スペイン語）は、まわりの字と同じ大きさに（書類の画面の「T/T 30日（＝銀行振込での支払い）」の1か所だけ 14px だった） */
+html.a25-txt body:not(.dens-compact) :is(#well#well, #dw#dw) .a25-tx.a25-tx > .w12-gl { font-size: inherit !important; }
+/* 商品の情報のいちばん上のカード：幅 901〜1199px（横向きのタブレット・狭い窓）では、右の「登録のそろい具合」を下の段へ。3列のままだと真ん中の列が 14px しか残らず、商品の名前と説明が1字ずつ縦に並んで読めなかった（1200px 以上・900px 以下は今のまま） */
+@media (min-width: 901px) and (max-width: 1199px) {
+  html.a25-txt #well#well section.k-card[style*="200px minmax(0"][style*="minmax(280px"] { grid-template-columns: 200px minmax(0, 1fr) !important; align-items: start !important; }
+  html.a25-txt #well#well section.k-card[style*="200px minmax(0"][style*="minmax(280px"] > :nth-child(3) { grid-column: 1 / -1; border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--k-line, #e2e8f0); padding-top: 16px !important; }
+}
+/* 本文が狭くなる幅（タブレット・横向きのスマホ）で、文が1〜4字ずつ縦に折れて読めなかった所（両方の版・前からある崩れ）。
+   821px からは左のメニューが出て、本文が 460〜600px しか無い。前からの並びは「820px（か 760px）以下」でだけ狭い画面用に切り替わり、この幅では広い画面用のままだった。
+   前からある狭い画面用の並びを、この幅でも使う（字も機能も減らさない）。戻し方：下の @media 4つを消す */
+@media (min-width: 821px) and (max-width: 980px) {
+  /* 規制調査：出典の一覧（番号・役所・題名・日付） */
+  html.a25-txt .v127g.v127g.v127g .v127g-src li { grid-template-columns: 30px minmax(0, 1fr); }
+  html.a25-txt .v127g.v127g.v127g .v127g-src li :is(a, .v127g-dt) { grid-column: 2; }
+  /* 営業資料：そろえる項目の一覧（「必須」などの見出しを一覧の上へ）と、言語の一覧（5列→3列） */
+  html.a25-txt #well#well .k-items .k-ig { grid-template-columns: minmax(0, 1fr); }
+  html.a25-txt #well#well .dk3-langs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 出荷の手順：ボタンを文の下へ */
+  html.a25-txt #well#well .v107s-steps > li { grid-template-columns: auto minmax(0, 1fr); }
+  html.a25-txt #well#well .v107s-steps > li > .v107o-racts { grid-column: 1 / -1; justify-content: flex-start; }
+  /* バイヤーとのやりとりの表（横に送る表）：いちばん左の相手の欄 */
+  html.a25-txt #well#well table.v92mcards td:first-child { min-width: 150px; }
+}
+@media (min-width: 821px) and (max-width: 1060px) {
+  /* AIの相談：残りの行を1列に（「83%」が3行に折れていた） */
+  html.a25-txt #well#well .v96ai-ms { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 821px) and (max-width: 1199px) {
+  /* ゴミ箱：説明の3つの札を1列に */
+  html.a25-txt #well#well section.k-card > div[style*="200px 1fr"] .k-tiles { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* 規制調査の結論のカード：761〜1180px では、結論の文を上の1段に、ボタンと信号をその下に（760px 以下と同じ順）。
+   3列のままだと、左のメニューが出る 821px からは文の欄が 0〜156px、英語・スペイン語ではボタンの字が長い分、768px でも 56〜107px しか残らず、結論が単語の途中で折れるか、1字ずつ縦に並んで読めなかった */
+@media (min-width: 761px) and (max-width: 1180px) {
+  html.a25-txt .v127g.v127g.v127g .v127g-top { grid-template-columns: minmax(0, 1fr); }
+  html.a25-txt .v127g.v127g.v127g .v127g-top > .v127g-tx { order: 0; }
+  html.a25-txt .v127g.v127g.v127g .v127g-top > .v127g-act { order: 1; justify-self: start; }
+  html.a25-txt .v127g.v127g.v127g .v127g-top > .v127g-lamp { order: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px; }
+  html.a25-txt .v127g.v127g.v127g .v127g-top > .v127g-lamp span { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 2px; }
+}
+/* 規制のまとめ表（国 × 項目・横に送る表）の「気をつけること」の欄：英・中・西では見出しが短い分だけ細くなり、説明が 57px の幅に28行で折れていた。641px 以上（表の形で出る幅）で、日本語の見出しの時と同じくらいより広く */
+@media (min-width: 641px) {
+  html.a25-txt #well#well table.v107c-st td:nth-child(7) { min-width: 180px; }
+}
+
+/* スマホの幅で、右の言葉が長いと左の項目名に 0〜58px しか残らず、1字ずつ縦に折れて読めなかった所（英・中・西。両方の版・前からある崩れ）。
+   ①AI の成長の6つの項目名：右の「19/19 …」を名前の下の行へ（日本語は今のまま） ②商品情報の項目の一覧：入りきらない時は「入力済み」の言葉を次の行へ。業種ごとの項目の表（項目名・値・出どころの3列）は、出どころを値の下の行へ回して2列に
+   ③AI の残りの行：担当者の名前が長い時は、数を次の行へ。戻し方：下の @media 2つを消す */
+@media (max-width: 600px) {
+  html.a25-txt:not([lang^="ja"]) #well#well .growcat > summary > .g2nm { grid-column: 2 / -1; }
+  html.a25-txt:not([lang^="ja"]) #well#well .growcat > summary > .v120n-cp { grid-column: 2 / -1; grid-row: 3; }
+  html.a25-txt:not([lang^="ja"]) #well#well .k-ck li { flex-wrap: wrap; }
+  html.a25-txt:not([lang^="ja"]) #well#well .k-ck li > .k-v92inm { flex-basis: 4.5em !important; }
+  html.a25-txt:not([lang^="ja"]) #well#well .k-ck li > .k-v92inm ~ * { margin-left: auto; }
+  html.a25-txt:not([lang^="ja"]) #well#well table.v68ptbl:has(tr[data-v68f]), html.a25-txt:not([lang^="ja"]) #well#well table.v68ptbl:has(tr[data-v68f]) > tbody { display: block; }
+  html.a25-txt:not([lang^="ja"]) #well#well table.v68ptbl tr[data-v68f] { display: grid; grid-template-columns: minmax(92px, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; border-bottom: 1px solid var(--line); }
+  html.a25-txt:not([lang^="ja"]) #well#well table.v68ptbl tr[data-v68f]:last-child { border-bottom: 0; }
+  html.a25-txt:not([lang^="ja"]) #well#well table.v68ptbl tr[data-v68f] > td { width: auto; min-width: 0; border-bottom: 0; white-space: normal !important; }
+  html.a25-txt:not([lang^="ja"]) #well#well table.v68ptbl tr[data-v68f] > td.k { grid-row: 1 / span 2; }
+  html.a25-txt:not([lang^="ja"]) #well#well table.v68ptbl tr[data-v68f] > td:has(+ td.v68psrc:not(:empty)) { padding-bottom: 0 !important; }
+  html.a25-txt:not([lang^="ja"]) #well#well table.v68ptbl tr[data-v68f] > td.v68psrc { grid-column: 2; padding-top: 2px !important; }
+  html.a25-txt:not([lang^="ja"]) #well#well table.v68ptbl tr[data-v68f] > td.v68psrc:empty { display: none; }
+}
+@media (max-width: 1060px) {
+  html.a25-txt #well#well .v96ai-m:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  html.a25-txt #well#well .v96ai-m > .v96ai-ml { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  html.a25-txt #well#well .v96ai-m > .v96ai-mv { margin-left: auto; }
+  html.a25-txt #well#well .v96ai-m > .v96ai-pg { flex: 0 0 100%; }
+}
+
+/* 「やりとり中のバイヤー」の表がカードになる幅（560px 以下）：右の「状態・日時」が長いと、左の会社名に 32〜56px しか残らず、1〜3字ずつ縦に折れていた
+   （前からある崩れ）。会社名に 110px を残せない時だけ、「状態・日時」を次の行へ。戻し方：下の @media を消す */
+@media (max-width: 560px) {
+  html.a25-txt #well#well table.v92mcards tr { display: flex; flex-wrap: wrap; }
+  html.a25-txt #well#well table.v92mcards td:nth-child(1) { flex: 1 1 110px; }
+  html.a25-txt #well#well table.v92mcards td:nth-child(2) { flex: 0 1 auto; margin-left: auto; }
+  html.a25-txt #well#well table.v92mcards td:nth-child(n+3) { flex: 1 1 100%; }
+}
+/* AI の相談の「成長の5つの段階」（スマホの幅・英中西）：段階の名前が2〜3行に折れると、「You are here」の札が、となりの「75%〜」に重なっていた。
+   名前・％・札の行を5つの段階でそろえ、札をいちばん下の行へ。日本語は、札が「25%〜」「75%〜」の端にかぶる 341〜380px だけ（390px は今のまま）。戻し方：下の2つの @media を消す */
+@media (max-width: 600px) {
+  html.a25-txt:not([lang^="ja"]) #well#well .c.grow .g2track { grid-template-rows: repeat(4, auto); row-gap: 5px; }
+  html.a25-txt:not([lang^="ja"]) #well#well .c.grow .g2st { display: grid; grid-row: span 4; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; justify-items: center; }
+}
+@media (min-width: 341px) and (max-width: 380px) {
+  html.a25-txt[lang^="ja"] #well#well .c.grow .g2track { grid-template-rows: repeat(4, auto); row-gap: 5px; }
+  html.a25-txt[lang^="ja"] #well#well .c.grow .g2st { display: grid; grid-row: span 4; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; justify-items: center; }
+}
+
+/* 22.41 で増えた窓と知らせ（画面の鍵・保存を止めている時の帯・端末で本人を確かめる窓）の説明も 16px に。題名は、本文より小さくしない。
+   大きさだけで、動きには触らない。戻し方：この塊を消す（ログイン画面の「共用のパソコン・スマホ」の行は login/lg29.css） */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > :is(#s26lock, #s26pk-ov) p:not(#a25x#a25x) { font-size: 16px !important; line-height: 1.7 !important; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #s26lock h2:not(#a25x#a25x),
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #s26pk-ov h3:not(#a25x#a25x) { font-size: 18px !important; line-height: 1.5; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #s26mt:not(#a25x#a25x) { font-size: 16px !important; }

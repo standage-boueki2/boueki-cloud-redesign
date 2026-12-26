@@ -247,6 +247,9 @@
     });
     at(G("v65a-mail"), "placeholder", "name@example.com");
     ["v65a-pw", "ad-id", "ad-pw"].forEach((id) => at(G(id), "placeholder", ""));
+    D.querySelectorAll("#lgv :is(#r9bLgHint,.v95pub-note,#v84knote,.lgerr,.v92e-err,#lgsync,.v97ai-lgh)").forEach((e) => {
+      if (e.style.getPropertyPriority("font-size")) e.style.removeProperty("font-size");
+    });
   }
   const GO_OLD = ["ログインする", "会員ログイン", "Sign in", "Member login", "登录", "会员登录", "Iniciar sesión", "Acceso de miembros"];
   function face(b, k, re) {
@@ -340,7 +343,7 @@
     } catch (e) {
       o = s.textContent;
     }
-    s.classList.toggle("lg29-warn", !/クラウド同期：有効|Cloud sync: (on|enabled|active)/i.test(o) && !!o.trim());
+    s.classList.toggle("lg29-warn", !/クラウド同期：有効|Cloud sync: (on|enabled|active)|云同步：已启用|Sincronización: activa/i.test(o) && !!o.trim());
   }
   function mode(v, c) {
     if (G("ad-id")) return "adm";

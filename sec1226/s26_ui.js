@@ -367,7 +367,7 @@
     try {
       if (ses()) return;
       ["v65a-go", "lg-go"].forEach(function (id) {
-        var go = document.getElementById(id), nx = go && go.nextElementSibling; if (!go || (nx && nx.classList.contains("s26sh"))) return;
+        var go = document.getElementById(id), bx = go && go.parentElement; if (!bx || [].some.call(bx.children, function (e) { return e.classList.contains("s26sh"); })) return;
         var i = el("input", { type: "checkbox", css: "all:revert;flex:none;width:18px;height:18px;margin:2px 0 0;cursor:pointer;accent-color:#0B4DB8" }), n = el("span", { css: "display:block;margin:2px 0 0 26px;font-size:12px;line-height:1.6", text: T("shn") });
         i.checked = shared(); n.hidden = !i.checked;
         i.addEventListener("change", function () { try { if (i.checked) rs("bc20_s26sh", "1"); else rd("bc20_s26sh"); } catch (e) {  } document.querySelectorAll(".s26sh").forEach(function (b) { b.querySelector("input").checked = i.checked; b.lastElementChild.hidden = !i.checked; }); });

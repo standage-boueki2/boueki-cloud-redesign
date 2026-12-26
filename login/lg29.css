@@ -84,22 +84,27 @@ html body #lgv#lgv#lgv.lg29 .lg29-tel:hover,html body #lgv#lgv#lgv.lg29 .lg29-ml
 html body #lgv#lgv#lgv.lg29 .lg29-lost{all:revert!important;display:block!important;margin:calc(15*var(--u)) 0 0!important;padding:max(10px,calc(13*var(--u))) max(14px,calc(24*var(--u)))!important;border-radius:max(10px,calc(12*var(--u)))!important;background:#F2F6FC!important}
 html body #lgv#lgv#lgv.lg29 .lg29-lost > div:first-child{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;justify-content:space-between!important;gap:0 16px!important}
 html body #lgv#lgv#lgv.lg29 .lg29-lost .lg29-a{font-size:max(14px,calc(19*var(--u)))!important;min-height:max(28px,calc(32*var(--u)))!important}
-html body #lgv#lgv#lgv.lg29 .lg29-lost h2{all:revert!important;margin:0!important;font-size:max(15px,calc(23*var(--u)))!important;font-weight:800!important;line-height:1.5!important;color:var(--l-nv)!important}
-html body #lgv#lgv#lgv.lg29 .lg29-lost p{all:revert!important;margin:0!important;font-size:max(14px,calc(19.500*var(--u)))!important;line-height:1.65!important;color:#2B3A55!important}
+html body #lgv#lgv#lgv.lg29 .lg29-lost h2{all:revert!important;margin:0!important;font-size:max(17px,calc(23*var(--u)))!important;font-weight:800!important;line-height:1.5!important;color:var(--l-nv)!important}
+html body #lgv#lgv#lgv.lg29 .lg29-lost p{all:revert!important;margin:0!important;font-size:max(16px,calc(19.500*var(--u)))!important;line-height:1.65!important;color:#2B3A55!important}
 html body #lgv#lgv#lgv.lg29 .lg29-ct{all:revert!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:0 max(14px,calc(26*var(--u)))!important;margin:calc(4*var(--u)) 0 0!important;font-size:max(14px,calc(19*var(--u)))!important}
 html body #lgv#lgv#lgv.lg29 .lg29-ct .lg29-tel{font-size:max(16px,calc(24*var(--u)))!important}
 html body #lgv#lgv#lgv.lg29:not([data-m=code]) .lg29-lost,html body #lgv#lgv#lgv.lg29:not([data-m=mail]) .lg29-q{display:none!important}
 html body #lgv#lgv#lgv.lg29[data-m=code] .lg29-or{display:none!important}
 html body #lgv#lgv#lgv.lg29[data-m=code] .lg29-b2{margin-top:calc(12*var(--u))!important}
 html body #lgv#lgv#lgv.lg29[data-m=code] .lg29-pw img{height:max(34px,calc(48*var(--u)))!important}
-html body #lgv#lgv#lgv.lg29 #lg-err{all:revert!important;order:5!important;display:block!important;margin:calc(14*var(--u)) 0 0!important;padding:10px 14px!important;border-radius:10px!important;border:1.5px solid #E7A39B!important;background:#FDF0EE!important;color:#A32B1F!important;font-size:max(14px,calc(20*var(--u)))!important;font-weight:700!important;line-height:1.65!important}
+html body #lgv#lgv#lgv.lg29 #lg-err{all:revert!important;order:5!important;display:block!important;margin:calc(14*var(--u)) 0 0!important;padding:10px 14px!important;border-radius:10px!important;border:1.5px solid #E7A39B!important;background:#FDF0EE!important;color:#A32B1F!important;font-size:max(16px,calc(20*var(--u)))!important;font-weight:700!important;line-height:1.65!important}
 html body #lgv#lgv#lgv.lg29 #lg-err.lgwait{border-color:#B9CCE6!important;background:#F1F6FD!important;color:#27456F!important}
 html body #lgv#lgv#lgv.lg29 #lg-err[hidden]{display:none!important}
 html body #lgv#lgv#lgv.lg29.v92e-mir #lg-err{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important;border:0!important}
-html body #lgv#lgv#lgv.lg29 .v92e-err{margin:calc(12*var(--u)) 0 0!important;font-size:max(14px,calc(20*var(--u)))!important}
-html body #lgv#lgv#lgv.lg29 .v97ai-lgh{margin:calc(12*var(--u)) 0 0!important;font-size:max(14px,calc(19*var(--u)))!important;line-height:1.65!important;color:#2B3A55!important}
+html body #lgv#lgv#lgv.lg29 .v92e-err{margin:calc(12*var(--u)) 0 0!important;font-size:max(16px,calc(20*var(--u)))!important}
+html body #lgv#lgv#lgv.lg29 .v97ai-lgh{margin:calc(12*var(--u)) 0 0!important;font-size:max(16px,calc(19*var(--u)))!important;line-height:1.65!important;color:#2B3A55!important}
 html body #lgv#lgv#lgv.lg29 #lgsync:not(.lg29-warn){display:none!important}
-html body #lgv#lgv#lgv.lg29 #lgsync{all:revert!important;margin:10px 0 0!important;padding:8px 12px!important;border:1px solid #E3C27A!important;border-radius:10px!important;background:#FFF8E8!important;color:#5F4300!important;font-size:max(13px,calc(18*var(--u)))!important;line-height:1.6!important}
+html body #lgv#lgv#lgv.lg29 #lgsync{all:revert!important;margin:10px 0 0!important;padding:8px 12px!important;border:1px solid #E3C27A!important;border-radius:10px!important;background:#FFF8E8!important;color:#5F4300!important;font-size:max(16px,calc(18*var(--u)))!important;line-height:1.6!important}
+html body #lgv#lgv#lgv.lg29 :is(#r9bLgHint,.v95pub-note,#v84knote){font-size:16px!important;line-height:1.6!important}
+html body #lgv#lgv#lgv.lg29 .k-r4c-gnote{display:none!important}
+/* 「共用のパソコン・スマホです」のチェックと、入れた時に出る説明も 16px に */
+html body #lgv#lgv#lgv.lg29 .s26sh{font-size:max(16px,calc(18*var(--u)))!important}
+html body #lgv#lgv#lgv.lg29 .s26sh>span{font-size:max(16px,calc(17*var(--u)))!important}
 html body #lgv#lgv#lgv.lg29 .lg29-pw{all:revert!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:calc(22*var(--u))!important;margin:0!important;color:#4A4F58!important;font-size:max(14px,calc(25*var(--u)))!important;font-weight:500!important}
 html body #lgv#lgv#lgv.lg29 .lg29-pw img{height:max(38px,calc(66*var(--u)))!important;width:auto!important;display:block!important}
 html body #lgv#lgv#lgv.lg29 .lg29-mini{all:revert!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:0 14px!important;margin:calc(8*var(--u)) 0 0!important;color:#5F6673!important;font-size:12px!important;line-height:1.5!important}
@@ -117,9 +122,9 @@ html body #lgv#lgv#lgv.lg29 .lg29-x{all:revert!important;min-height:40px!importa
 html body #lgv#lgv#lgv.lg29 .lg29-hb{position:relative!important;overflow-y:auto!important;padding:6px 24px 22px!important;overscroll-behavior:contain!important}
 html body #lgv#lgv#lgv.lg29 .lg29-hb section{all:revert!important;display:block!important;margin:16px 0 0!important}
 html body #lgv#lgv#lgv.lg29 .lg29-hb h3{all:revert!important;margin:0 0 6px!important;font-size:17px!important;font-weight:800!important;line-height:1.5!important}
-html body #lgv#lgv#lgv.lg29 .lg29-hb p,html body #lgv#lgv#lgv.lg29 .lg29-hb ul{all:revert!important;margin:0!important;font-size:15px!important;line-height:1.75!important;color:#2B3A55!important}
+html body #lgv#lgv#lgv.lg29 .lg29-hb p,html body #lgv#lgv#lgv.lg29 .lg29-hb ul{all:revert!important;margin:0!important;font-size:16px!important;line-height:1.75!important;color:#2B3A55!important}
 html body #lgv#lgv#lgv.lg29 .lg29-hb ul{padding-left:1.25em!important;list-style:disc!important}
-html body #lgv#lgv#lgv.lg29 .lg29-hb li{all:revert!important;display:list-item!important;margin:0 0 5px!important;font-size:15px!important;line-height:1.75!important}
+html body #lgv#lgv#lgv.lg29 .lg29-hb li{all:revert!important;display:list-item!important;margin:0 0 5px!important;font-size:16px!important;line-height:1.75!important}
 html body #lgv#lgv#lgv.lg29 .lg29-hb > .lg29-desk{padding:14px 18px!important;border-radius:12px!important;background:#F2F6FC!important}
 html body #lgv#lgv#lgv.lg29 .lg29-hb .lg29-desk .lg29-ct{margin:0!important;font-size:16px!important;gap:2px 28px!important}
 html body #lgv#lgv#lgv.lg29 .lg29-hb .lg29-desk .lg29-tel{font-size:22px!important}

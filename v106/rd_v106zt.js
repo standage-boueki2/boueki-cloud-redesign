@@ -287,7 +287,9 @@
       box.__z6sig = sig;
     }
     // 置き場所：見出し（.rd-hero）のすぐ後ろ。見出しが無ければ先頭
-    const hero = w.querySelector(":scope > .rd-hero");
+    // 相談の画面で、相談の欄が見出しのすぐ下に上がっている時は、その後ろ（同じ場所を取り合うと、描き直しが止まらなくなる）
+    let hero = w.querySelector(":scope > .rd-hero");
+    if (hero && hero.nextElementSibling && hero.nextElementSibling.hasAttribute("data-dz5u2-g2")) hero = hero.nextElementSibling;
     const want = hero ? hero.nextSibling : w.firstChild;
     if (box.parentElement !== w || (hero ? box.previousElementSibling !== hero : w.firstElementChild !== box)) w.insertBefore(box, want);
     H.classList.add("z6-has1");
