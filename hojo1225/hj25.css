@@ -1,4 +1,4 @@
-/* 22.35 */
+/* 22.42 */
 .hj25 { font-size: 16px; line-height: 1.6; color: #14233A; }
 .hj25-q, .hj25-y { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 12px; }
 .hj25-q span { padding: 3px 12px; border-radius: 999px; background: #EEF4FB; color: #1F4E8C; font-weight: 700; overflow-wrap: anywhere; }
@@ -26,3 +26,11 @@
 .hj25-go:focus-visible, .hj25-l:focus-visible, .hj25-p select:focus-visible { outline: 3px solid #1F6FD1; outline-offset: 2px; }
 .hj25-n, .hj25-f { margin: 0 0 12px; color: #42526B; }
 @media (max-width: 599px) { .hj25-c { padding: 12px; } .hj25-c dl { grid-template-columns: 1fr; gap: 0; } .hj25-c dd { margin: 0 0 6px; } .hj25-a .hj25-go { flex: 1 1 100%; } }
+
+/* 要確認の制度（2026-12-26） */
+.hj25-k { margin: 18px 0 6px; font-size: 18px; line-height: 1.45; color: #14233A; }
+.hj25-t.ak { background: #FFF0D6; color: #7A4300; }
+.hj25-c.ak { border-color: #F3C58B; }
+.hj25-c.ak dl { align-items: baseline; }
+.hj25-c dd .hj25-tel { padding: 8px 0; }
+@media (max-width: 599px) { .hj25-c dd .hj25-tel { display: flex; width: fit-content; } }
