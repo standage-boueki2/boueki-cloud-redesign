@@ -1,4 +1,4 @@
-/* 22.39 */
+/* 22.43 */
 (function () {
   "use strict";
   const W = window, T = W.V127DUTY;
@@ -6,7 +6,7 @@
   if (U.__du26 || !T || T.sw === false || typeof T.of !== "function" || typeof T.vat !== "function") return;
   U.__du26 = 1; U.ver = "duty1226";
   if (U.sw === undefined) U.sw = true;
-  U.opt = Object.assign({ roll: 1, ctx: 1, reg: 1, pre: 1, off: 1, fix: 1, px: 1, tax: 1, ui: 1 }, U.opt || {});
+  U.opt = Object.assign({ roll: 1, ctx: 1, reg: 1, pre: 1, off: 1, fix: 1, late: 1, say: 1, px: 1, tax: 1, ui: 1 }, U.opt || {});
   U.err = null; U.errs = []; U.n = {};
   const err = (k, e) => { try { const m = k + ": " + String((e && (e.stack || e.message)) || e).slice(0, 300); U.err = m; U.errs.push(m); if (U.errs.length > 30) U.errs.shift(); } catch (x) { /* 記録だけ */ } };
   const cnt = (k) => { U.n[k] = (U.n[k] | 0) + 1; };
@@ -146,7 +146,7 @@
   /* ── AI の材料：「関税・税の決まり」の節に、聞かれた国（と進出希望国）の行を足す ── */
   function ruleLine(o, h) {
     const nm = o.eu ? "EU（関税は EU 共通）" : o.k, v = o.v;
-    return "- " + nm + "（この商品には未登録の国）：関税 " + (o.ok ? o.t[0] : "要確認（この品目の率は、まだ公的な頁で確かめていない。数は書かない）") +
+    return "- " + nm + "（販売先国には未登録" + (o.ok ? "・税率は確かめ済み" : "") + "）：関税 " + (o.ok ? o.t[0] : "要確認（この品目の率は、まだ公的な頁で確かめていない。数は書かない）") +
       (o.x ? "（出どころ：" + o.p[0] + " " + o.u + "・確かめた日 " + o.at + "）" : o.u ? "（出どころ：" + (o.src || "") + " " + o.u + "）" : "") +
       "／付加価値税など " + (o.eu ? "国ごとに違う" : v ? (v.n ? v.n + "%" : "なし") : "要確認") + (o.x && o.x.x && T.xt(o.k, o.x.x) ? "／" + T.xt(o.k, o.x.x)[0] : "") + (o.n ? "／" + o.n[0] : "");
   }
@@ -163,12 +163,12 @@
         Object.keys(reg).forEach((c) => { const x = T.of(c, h, d); if (x && x.at && x.at !== T.CHK) a = a.split("\n").map((l) => (l.indexOf("- " + c + "：") === 0 ? l.replace("確かめた日 " + T.CHK, "確かめた日 " + x.at) : l)).join("\n"); });
         const q = chatQ(), oi = q && otherItem(q), seen = {}, L = [];
         const add = (c, eu) => { const k = eu ? "EU" : canon(c); if (!k || k === "日本" || seen[k] || reg[c] || reg[k] || L.length > 7) return; seen[k] = 1; L.push(ruleLine(info(c, eu), h)); };
-        if (q) asked(q).forEach((x) => add(x.c, x.eu || x.c === "EU"));
+        [q].concat(typeof flyQ === "function" ? flyQ() : []).filter((x, i, A) => x && A.indexOf(x) === i).forEach((y) => asked(y).forEach((x) => add(x.c, x.eu || x.c === "EU"))); // 予備の AI に切り替わる時は、頼みの文が作り直される。待っている質問の国も入れる
         targets().forEach((c) => add(c, canon(c) === "EU"));
         if (L.length) cnt("ctx");
         const g = Object.keys(reg).some((c) => { const x = T.of(c, h, d); return x && x.low; }) || L.some((l) => /%→/.test(l));
         return a + (L.length ? "\n" + L.join("\n") : "") + s.slice(i).replace(/\n*$/, "\n") +
-          (L.length ? "- 「この商品には未登録の国」の行も、公的な頁で確かめた率。関税を聞かれたら「要確認」と書かずに、この行の率で答える。書類・手続きは、まだ調べていないと書く\n" : "") +
+          (L.length ? "- 「税率は確かめ済み」の行は、公的な頁で確かめた率。ほかの節に「関税は要確認」とあっても、関税を聞かれたら「要確認」と書かずに、この行の率で答える。書類・手続きは、まだ調べていないと書く\n" : "") +
           (g ? "- 質問の前提にある「関税 〇%」は、EPA を使わない時の率（計算用）。「A%→B%」の国は、A% と B% の両方と、B% になる条件（原産地の証明）を書く\n" : "") +
           (oi ? "- この節の率は、選んでいる商品（HS " + String(d.hs || "") + "）の率。質問がほかの品目の時は、この率を使わない\n" : "");
       } catch (e) { err("rule", e); return s; }
@@ -225,29 +225,191 @@
     } catch (e) { err("pre", e); }
     return x;
   }
-  wrap("v92aiPost", (f) => function () { const r = f.apply(this, arguments); return r && typeof r.then === "function" ? r.then(fixPre) : fixPre(r); });
+  wrap("v92aiPost", (f) => function () { const r = f.apply(this, arguments), z = (x) => bx(fixPre(x)); return r && typeof r.then === "function" ? r.then(z) : z(r); });
+
+  /* ── 相談の質問と、その質問のための AI への頼み ── */
+  const QS = [], NOANS = /^(?:translate|legal|tc|tcdesk|doc85)$/, line1 = (s) => String(s || "").split("\n")[0].trim();
+  function qPush(q0) {
+    try {
+      const q = rawQ(q0).trim(); if (q.length < 2) return; const ks = [q.slice(0, 200)], A = W.V130ANS; let parts = [];
+      try { const h = A && typeof A.hear === "function" ? A.hear(q0) : null, k = h && h.q ? rawQ(h.q).trim().slice(0, 200) : ""; if (k && ks.indexOf(k) < 0) ks.push(k); } catch (e) { /* 読み替えなし */ }
+      try { const P = typeof W.v70mktSplit === "function" ? W.v70mktSplit(q0) : null; if (Array.isArray(P) && P.length > 1) parts = P.map((x) => String(x).trim()); } catch (e) { parts = []; }
+      QS.push({ q, ks, parts, at: Date.now() }); if (QS.length > 10) QS.shift();
+    } catch (e) { err("qpush", e); }
+  }
+  // どの質問のための頼みか：頼みの文の頭（質問の所）で見る。前のやりとりの文には合わせない
+  function qOf(q) {
+    try {
+      const h = rawQ(q), l1 = line1(q), t = Date.now(); let b = null, n = 0;
+      QS.forEach((x) => { if (t - x.at > 300000) return; x.ks.forEach((k) => { if (k.length >= n && h.indexOf(k) >= 0) { b = x; n = k.length; } }); });
+      if (!b && l1.length > 3) QS.forEach((x) => { if (t - x.at <= 300000 && x.parts.indexOf(l1) >= 0) b = x; });
+      return b;
+    } catch (e) { err("qof", e); return null; }
+  }
+  const flyQ = () => { const t = Date.now(); return on("late") ? QS.filter((x) => x.fly > 0 && t - x.at <= 300000).map((x) => x.q) : []; };
+  const SAYH = "【関税の率（公的なページで確かめた物）】";
+  function sayOf(c, q) {
+    const l1 = line1(q), p = c.parts.indexOf(l1) >= 0 ? l1 : c.q; if (!RE_DUTY.test(nk(p)) || otherItem(c.q)) return ""; // 問いごとに頼む時は、関税を聞いている問いだけ
+    const a = asked(p), l = lq(c.q);
+    const L = (a.length ? a : asked(c.q)).map((x) => info(x.c, x.eu || x.c === "EU")).filter((o) => o.ok && o.x).map((o) => "・" + (o.k === "EU" ? "EU（関税は EU 共通）" : o.k) + "：" + o.t[0] + (l ? "［" + CN(o.k, l) + ": " + o.t[l] + "］" : "") + "（" + o.p[0] + "・確かめた日 " + o.at + "）" + (o.n ? "。" + o.n[0] : ""));
+    return L.length ? SAYH + "\n" + L.join("\n") + "\n・関税を聞かれているので、結論の文に、この率をそのまま書く。この率を「要確認」「登録データに無い」と書かない。「A%→B%」は、原産地の証明が無い時は A%、ある時は B%\n・別にかかる税・書類・手続きで、まだ確かめていない物は、その物だけを「要確認」と書く" : "";
+  }
+  U.sayOf = (q) => { const c = qOf(q); return c ? sayOf(c, q) : ""; };
+  wrap("llmAsk", (f) => function (q, mx, opts) {
+    let a = arguments, c = null;
+    try {
+      c = typeof q === "string" && QS.length && !NOANS.test(String((opts && opts.task) || "")) ? qOf(q) : null;
+      if (c) {
+        a = [].slice.call(arguments);
+        if (on("late") && !(opts && opts.__ans)) { a[2] = Object.assign({}, opts, { __ans: 1 }); cnt("late"); }
+        // 質問から始まる頼み（相談の答え）だけに足す。分類などの頼みには足さない
+        const h = rawQ(q).replace(/^【[^】\n]*】[^\n]*\n/, "").trim();
+        c.fly = (c.fly || 0) + 1;
+        if (on("say") && q.indexOf(SAYH) < 0 && (c.ks.some((k) => h.indexOf(k) === 0) || c.parts.indexOf(line1(h)) >= 0)) { const s = sayOf(c, h); if (s) { a[0] = q.replace(/\s+$/, "") + "\n\n" + s; cnt("say"); } }
+      }
+    } catch (e) { err("ask", e); a = arguments; }
+    const r = f.apply(this, a); if (c && r && typeof r.then === "function") { const z = () => { c.fly = Math.max(0, (c.fly || 1) - 1); }; r.then(z, z); } return r;
+  });
 
   /* ── 本物の AI の答え：確かめた率がある国の関税を「要確認」と書いた文は、その率に直す（数のまちがいは前の層が直す） ── */
   (function () {
     const A = W.V130ANS; if (!A || typeof A.dutyFix !== "function" || A.dutyFix.__du26) return;
+    let QX = ""; // いま点検している答えの、頼みの文（質問＋アプリが添えた材料）
+    // 届いた答えは、その頼みの質問で点検する（待つ間に、別の質問をしていることがある）
+    if (typeof A.exit === "function" && !A.exit.__du26) { const x0 = A.exit; A.exit = marks(x0, function (txt, q) { const c = on("late") ? qOf(String(q || "")) : null, k = A.askNow, k0 = QX; QX = String(q || ""); if (c) A.askNow = c.q.slice(0, 600); try { return x0.apply(this, arguments); } finally { QX = k0; if (c) A.askNow = k; } }); }
+    // 決まり文句（英語・スペイン語の「一般的な目安（要確認）」）は、AI への指示の中にも書いてある。前の層の「指示の文が漏れていないか」の点検が、これを漏れと読み違えて、その行（いちばん大事な1行目）をまるごと消していた。点検の間だけ、行の頭にある物を印に替えておく（指示の文そのもの〔引用符の中〕は替えない＝漏れの点検はいままでどおり働く）
+    const GG = "General guidance \\(to be confirmed\\)|Orientaci[oó]n general \\(por confirmar\\)|一般的な目安です（要確認）|一般参考（需确认）", GGA = new RegExp("^(\\s*(?:[-・•]\\s*)?(?:\\*\\*)?(?:(?:結論|Conclusion|Conclusi[oó]n|结论)[:：]\\s*)?)(" + GG + ")", "gim"), GG1 = new RegExp("^\\s*(?:\\*\\*)?(?:" + GG + ")(?:\\*\\*)?\\s*[:：。.]?\\s*(?:\\*\\*(?=\\s))?\\s*", "i");
+    // 前の層の「指示の文が漏れていないか」の点検は、頼みの文の後ろ9,000字を指示の文と見なす。ところが、覚えている頼みの文は直近2回分がつながっていて、その範囲に2回目の分の登録データ（取引条件・価格表など）と、質問に添えた材料まで入る。だから2つ目の質問からは、登録データを引いた正しい文（価格表の行など）まで「漏れ」として消していた。
+    // 点検に渡す時だけ、［決まりの文（全部の回）］［空き］［登録データ・質問］の順に並べ替える（中身は1字も減らさない＝会社名や連絡先の点検は同じ）
+    const SD = "=== 社内データ ===", TOP = "## 安全のルール", RJ = /\n【(?:MOQ・港|根拠の番号|優先順位（全社版）)/, PAD = "\n".repeat(9001);
+    const rules1 = (C) => {
+      try {
+        const r = C && C.raw; if (typeof r !== "string" || r.indexOf(SD) < 0) return C;
+        const S = QX && r.length > QX.length + 1 && r.slice(-QX.length) === QX ? r.slice(0, -QX.length - 1) : r; let R = "", T = "", p = 0, q0 = 0;
+        for (let g = 0; g < 9; g++) { // 決まり → 社内データ → 決まり（1回目の後ろ＋2回目の前）→ 社内データ → 決まり、の順に並んでいる
+          const i = S.indexOf(SD, p); if (i < 0) break;
+          let a = S.lastIndexOf(TOP, i); if (a < p) a = i - p > 6000 ? i - 3000 : p; // 前に別の頼みの文がある時は、社内データのすぐ前だけを決まりと見る
+          const n = S.indexOf(SD, i + 9), e = n < 0 ? S.length : n, z = S.slice(i, e).search(RJ); q0 = z < 0 ? 0 : 1;
+          T += S.slice(p, a) + "\n" + S.slice(i, z < 0 ? e : i + z) + "\n"; R += S.slice(a, i) + "\n"; p = z < 0 ? e : i + z;
+        }
+        if (q0) { R += S.slice(p); p = S.length; }
+        T += S.slice(p) + r.slice(S.length); cnt("rules"); return Object.assign({}, C, { raw: R + PAD + "\n" + SD + "\n" + T });
+      } catch (e) { err("rules", e); return C; }
+    };
+    U.rules1 = (C, q) => { const k = QX; QX = String(q || ""); try { return rules1(C); } finally { QX = k; } };
+    if (typeof A.clean === "function" && !A.clean.__du26) {
+      const c0 = A.clean;
+      A.clean = marks(c0, function (txt, C, o) {
+        if (!on("late") || typeof txt !== "string" || (o && o.data)) return c0.apply(this, arguments);
+        const C1 = rules1(C); if (txt.search(GGA) < 0) return c0.call(this, txt, C1, o);
+        const K = [], t = txt.replace(GGA, (m, h, x) => { K.push(x); return h + "\uE102" + String.fromCharCode(0xE200 + K.length - 1) + "\uE103"; }), z = c0.call(this, t, C1, o);
+        if (z && typeof z.t === "string") z.t = z.t.replace(/\uE102([\uE200-\uF8FF])\uE103/g, (m, x) => K[x.charCodeAt(0) - 0xE200] || ""); cnt("gg"); return z;
+      });
+    }
     const f = A.dutyFix;
-    const UNK = [/(関税(?:率)?)(?:は|が|も|について(?:は)?|：|:)?[^。\n%％]{0,14}?(要確認|確認が必要|未確認|不明|分かりません|わかりません)[^。\n%％]{0,24}(?:。|$)/, /\b((?:import )?dut(?:y|ies)(?: rates?)?|tariffs?(?: rates?)?)\b[^.\n%]{0,30}?(to be confirmed|needs? (?:to be )?confirm\w*|unconfirmed|not confirmed|unknown)[^.\n%]{0,40}(?:\.|$)/i, /(关税(?:率)?)[^。\n%％]{0,12}?(待确认|需(?:要)?确认|未确认|尚不明确)[^。\n%％]{0,24}(?:。|$)/, /\b(arancel(?:es)?)\b[^.\n%]{0,30}?(por confirmar|sin confirmar|no (?:está|se ha) confirmado)[^.\n%]{0,40}(?:\.|$)/i];
-    A.dutyFix = marks(f, function (txt, ask) {
-      let s = f.apply(this, arguments);
+    const TAXW = "酒税|特別消費税|消費税|付加価値税|物品税|VAT|GST|SST|(?:special )?consumption tax(?:es)?|value[- ]added tax(?:es)?|goods and services tax|excise(?: dut(?:y|ies)| tax(?:es)?)?|(?:liquor|alcohol|spirits|sin) (?:tax(?:es)?|dut(?:y|ies))|sales tax|增值税|消费税|酒税|货物税|商品及服务税|IVA|impuestos? (?:especial(?:es)?|al consumo|al valor|sobre el valor|sobre el alcohol|a las bebidas)";
+    const NOT = new RegExp(TAXW + "|書類|手続|手順|通関|日数|期間|費用|運賃|HS ?コード|品目番号|document|procedure|clearance|HS code|单证|文件|手续|documento|tr[aá]mite", "i");
+    const UNK = [
+      /関税(?:率)?(?:は|が|も|について(?:は)?|：|:)?([^。\n%％]{0,40}?)(?:要確認|確認が必要|未確認|不明|分かりません|わかりません|確認でき(?:ません|ていません|ない)|確かめられません|確定できません|断定できません|お答えできません|お伝えできません|未登録|(?:登録|記載|データ)(?:が|は)?(?:ありません|されていません))[^。\n%％]{0,30}(?:。|$)/g,
+      /\b(?:the )?(?:import )?(?:dut(?:y|ies)|tariffs?)(?: rates?)?\b([^.\n%]{0,72}?)(?:to be confirmed|needs? (?:to be )?confirm\w*|unconfirmed|not (?:yet )?(?:been )?confirmed|unknown|not available|not registered)[^.\n%]{0,40}(?:\.(?=[\s*]|$)|$)/gi,
+      /(?:[^。！？：:，,；;|\n%％*]{0,34}的)?关税(?:税)?率?([^。\n%％]{0,24}?)(?:待(?:进一步)?确认|(?:尚|仍|还)?需(?:要)?(?:进一步)?确认|(?:尚|还)?未(?:经)?确认|尚不明确|无法确认|没有登记|未登记)[^。\n%％]{0,24}(?:。|$)/g,
+      /(?:\b(?:el|la|los|las) )?(?:\b(?:tasa|tipo|tarifa|porcentaje)s? (?:del? )?)?\b(?:arancel(?:es|ari[oa]s?)?|derechos? de (?:importaci[oó]n|aduana))\b([^.\n%]{0,80}?)(?:por confirmar|(?:sin|debe|deben|necesita) confirmar(?:se)?|no (?:est[aá]n?|se han?|ha sido|han sido)(?: a[uú]n)? confirmad[oa]s?|desconocid[oa]s?|no disponibles?)[^.\n%]{0,40}(?:\.(?=[\s*]|$)|$)/gi];
+    // 動詞が先の言い方（Cannot determine China’s import duty …）：文ごと率に替える
+    const UNK2 = [null, /(^|[.!?:：]\s+|\n)((?:\*\*)?(?:(?:I|we|the app|it)\s+)?(?:cannot|can['’]t|could not|couldn['’]t|am unable to|unable to|not possible to)\s+(?:determine|confirm|state|provide|give|verify|answer)\b(?:[^.\n%]|\.(?=\d)){0,60}?\b(?:dut(?:y|ies)|tariffs?)\b(?:[^.\n%]|\.(?=\d)){0,140}\.?)(?=\s|$)/i, /(^|[。！？：:]\s*|\n)((?:\*\*)?(?:无法|不能)(?:判断|确定|确认|提供|回答)[^。\n%％]{0,40}关税[^。\n%％]{0,60}。?)/, /(^|[.!?:]\s+|\n)((?:\*\*)?No (?:se )?(?:puede|puedo|es posible) (?:determinar|confirmar|indicar|dar)\b(?:[^.\n%]|\.(?=\d)){0,60}?\barancel(?:es)?\b(?:[^.\n%]|\.(?=\d)){0,140}\.?)(?=\s|$)/i];
+    const BOTH = new RegExp("関税(?:率)?(?:と|・|や|、|および|及び)(?=(?:" + TAXW + ")[^。\\n%％]{0,16}(?:要確認|未確認|不明|確認が必要))"); // 「関税と酒税は要確認」：酒税の方は残す
+    const DUTYW = /関税(?:率)?|税率|(?:import )?dut(?:y|ies)|tariffs?|关税|arancel(?:es)?|RCEP|CPTPP|EPA|FTA|協定|証明|proof|证明|prueba/gi;
+    // もう関税の率を書いているか：関税・協定の言葉のすぐ後ろの率だけを見る（ほかの税の率を、関税の率と取り違えない）
+    const wrote = (s0, t) => {
+      const s = nk(s0).replace(/(\d),(\d{1,2})(?=\s*(?:%|por ciento))/g, "$1.$2"), T0 = nk(t), P = (T0.match(/\d+(?:\.\d+)?(?=\s*%)/g) || []).map(Number); if (s.indexOf(T0.split("(")[0].trim()) >= 0) return true;
+      if (!P.length) return (T0.match(/\d+(?:\.\d+)?/g) || []).filter((n) => n.length > 1).some((n) => new RegExp("(^|[^\\d.])" + n.replace(".", "\\.") + "(?![\\d.])").test(s));
+      let m; DUTYW.lastIndex = 0; const tw = new RegExp(TAXW, "i");
+      while ((m = DUTYW.exec(s))) { const g = s.slice(m.index + m[0].length, m.index + m[0].length + 130).split(/[。\n]|\.\s/)[0], r = /^([^%]{0,118}?)(\d+(?:\.\d+)?)\s*(?:%|パーセント|percent|por ciento)/i.exec(g); if (r && !tw.test(r[1]) && P.some((n) => Math.abs(n - +r[2]) < 0.051)) return true; }
+      return false;
+    };
+    // 率に直した後に残る「登録データに確認済みの税率がない」の文（食い違うので外す）
+    const NV1 = /データ|登録|確認済み|確かめた|registered|\bdata\b|records?|confirmed|登记|数据|已确认|datos|registr|confirmad/i, NV2 = /税率|関税|値|\brates?\b|dut(?:y|ies)|tariff|关税|arancel|\btasas?\b/i, NV3 = /ありません|見当たりません|含まれていません|されていません|確認できません|\bno\b|\bnot\b|n't\b|missing|没有|未登记|未确认|\bsin\b/i;
+    const NVU = /(?:(?:どちら|両方|いずれ)[^。\n%％]{0,12}(?:税)?率[^。\n%％]{0,16}(?:要確認|確認が必要|未確認)|\b(?:neither|nor)\b[^\n%]{0,120}\brates?\b|\b(?:both|either|these|the)\s+rates?\b[^.\n%]{0,30}(?:confirm|verif)|(?:两种|两个|均|都)[^。\n%％]{0,8}税率[^。\n%％]{0,12}(?:确认|核实)|\bambas tasas\b[^.\n%]{0,40}confirm)/i;
+    const noval = (t) => ((NV1.test(t) && NV2.test(t) && NV3.test(t)) || NVU.test(t)) && !NOT.test(t) && !/\d\s*[%％]/.test(t);
+    // 前の層の点検に見せない割合：ほかの税の率（特別消費税率 40%・10% の VAT）、利益や値引きの割合、年明けの関税の率。見せると「関税の率のまちがい」と読み違えて、正しい文を置き換えてしまう
+    const TOK = new RegExp("(関税|輸入税|\\b(?:import |customs )?dut(?:y|ies)\\b|\\btariffs?\\b|关税|關稅|\\barancel(?:es)?\\b)|(" + TAXW + "|個別消費税|売上税|営業税|砂糖税)|(価格|値段|代金|送料|運賃|原価|売価|売値|小売|利益|粗利|マージン|手数料|利率|金利|保険|シェア|市場|需要|成長|割引|値引|支払|前払|前金|残金|頭金|度数|アルコール|含有|精米|price|costs?|margin|profit|share|market|growth|deposit|advance|balance|alcohol|discount|freight|价格|成本|利润|份额|定金|预付|酒精|折扣|运费|precio|margen|cuota|anticipo|descuento|flete)|(\\d+(?:\\.\\d+)?)\\s*(?:[%％]|パーセント|percent\\b|por ciento\\b)", "gi");
+    const AFT = new RegExp("^[\\s*（(]*(?:の|of |de |的)?[\\s*「]*(?:" + TAXW + ")", "i"), NOCL = /^(?:率|額)?\s*(?:込|を(?:含|払|支払|負担|除|足|入れ)|の?ほか|とは?別|に加え|以外|がかか(?:る|り|っ)(?:ため|ので|から|と)|等|など|と(?!し|なる|は|も))/, SUBJ = /^(?:率|額|比率|割合)?[\s*]*(?:は|が|も|:|：|=|\bis\b|\bare\b|为|是|\bes\b|\bson\b|\d)/i, Y27 = /2027|来年|年明け|next year|明年|pr[oó]ximo año/i;
+    const NOPRE = /(?:separate(?:ly)? from|in addition to|besides|apart from|aside from|on top of|other than|excluding|además del?|aparte del?|adem[aá]s de los?|sin contar (?:el|los)|除(?:了)?)\s*(?:the |el |los )?(?:\*\*)?$/i, NOZH = /^(?:税率?)?\s*(?:以外|之外|外[，,、])/;
+    const codeOf = (k) => "\uE100" + String.fromCharCode(0xE200 + k) + "\uE101";
+    function hide(txt, ask) {
+      const K = []; let st = "", nx = null;
+      const next = () => { if (nx) return nx; nx = []; try { asked(rawQ(ask)).slice(0, 3).forEach((c) => { const o = info(c.c, c.eu || c.c === "EU"); if (o.n) nx = nx.concat((o.n[0].match(/\d+(?:\.\d+)?(?=\s*%)/g) || []).map(Number)); }); } catch (e) { nx = []; } return nx; };
+      const s0 = String(txt).replace(/(^|[^\d.,])(\d{1,3}),(\d{1,2})(?=\s*(?:%|por ciento))/g, "$1\uE104$2.$3"); // スペイン語の「30,5%」は、点検の間だけ「30.5%」にして見せる
+      const s = s0.split("\n").map((ln, i) => ln.replace(TOK, (m, d, t, n, v, at) => {
+        const z = ln.slice(at + m.length);
+        if (d) { st = NOCL.test(z) || NOPRE.test(ln.slice(Math.max(0, at - 32), at)) || NOZH.test(z) ? "n" : "d"; return m; } if (t) { st = "o"; return m; } if (n) { if (SUBJ.test(z)) st = "o"; return m; }
+        if (st === "o" || st === "n" || AFT.test(z) || (Y27.test(ln) && next().some((y) => Math.abs(y - +v) < 0.051))) { if (K.length > 200) return m; K.push({ m, i, at }); return codeOf(K.length - 1); } // 読み違える割合
+        return m;
+      })).join("\n");
+      return { s, K, src: s0 };
+    }
+    // 伏せた割合を元に戻す。前の層が文ごと置き換えて、ほかの税の率まで消えた時は、その部分を行の終わりに足す
+    const show = (s0, H) => String(show0(s0, H)).replace(/\uE104(\d{1,3})\.(\d{1,2})/g, "$1,$2").replace(/\uE104/g, "");
+    function show0(s0, H) {
+      if (!H.K.length) return s0; let s = String(s0); const L0 = H.src.split("\n"), add = {};
+      H.K.forEach((k, j) => {
+        const c = codeOf(j); if (s.indexOf(c) >= 0) { s = s.split(c).join(k.m); return; }
+        const ln = L0[k.i] || "", a = Math.max(ln.lastIndexOf("。", k.at), ln.lastIndexOf("\n", k.at)) + 1, e = ln.indexOf("。", k.at), sen = ln.slice(a, e < 0 ? ln.length : e + 1); let p = a;
+        sen.split(/(?<=[、，;；])/).forEach((x) => { const b = p; p += x.length; if (k.at >= b && k.at < p && !/関税|輸入税|dut(?:y|ies)|tariff|关税|arancel/i.test(x)) { const g = (add[k.i] = add[k.i] || []); if (g.indexOf(x) < 0) g.push(x); } });
+      });
+      const ks = Object.keys(add); if (!ks.length) return s; const L = s.split("\n"); if (L.length !== L0.length) return s;
+      ks.forEach((i) => { const x = add[i].join("").replace(/[、，;；]\s*$/, "").trim(); if (x) L[i] = L[i].replace(/\s+$/, "") + (/[。.]$/.test(L[i].trim()) ? "" : "。") + x + (/[。.]$/.test(x) ? "" : "。"); });
+      return L.join("\n");
+    }
+    U.hide = hide; U.show = show;
+    const RTS = (o) => [(o.k === "EU" ? "EU" : o.k) + "の関税は " + o.t[0] + " です（アプリの関税の表・" + o.at + " に確かめた値）。", "Import duty in " + CN(o.k, 1) + ": " + o.t[1] + " (checked table in this app, " + o.at + ").", CN(o.k, 2) + "的关税为 " + o.t[2] + "（应用的关税表・" + o.at + " 核对）。", "Arancel en " + CN(o.k, 3) + ": " + o.t[3] + " (tabla verificada de la app, " + o.at + ")."];
+    A.dutyFix = marks(f, function (txt, ask, web) {
+      let s = txt; if (on("fix") && typeof txt === "string") { try { const H = hide(txt, ask); s = show(f.call(this, H.s, ask, web), H); if (H.K.length) cnt("hide"); } catch (e) { err("hide", e); s = f.call(this, txt, ask, web); } } else s = f.call(this, txt, ask, web);
       try {
         if (!on("fix") || typeof s !== "string") return s; const d = dd(); if (!d) return s;
         // 直した文の「確かめた日」：その行の日
         s = s.replace(/([^\s。：:*]{1,16})の関税は (.{1,80}?) です（アプリの関税の表・2026-12-22 に確かめた値）/g, (m, c, r) => { const x = T.of(c, d.hs, d); return x && x.at && x.at !== "2026-12-22" ? c + "の関税は " + r + " です（アプリの関税の表・" + x.at + " に確かめた値）" : m; });
-        const q = rawQ(ask), cs = asked(q); if (!RE_DUTY.test(q) || cs.length !== 1 || otherItem(q)) return s;
-        const o = info(cs[0].c, cs[0].eu || cs[0].c === "EU"); if (!o.ok || !o.x) return s;
-        const nums = String(o.t[0]).match(/\d+(?:\.\d+)?/g) || [], pl = nk(s); if (nums.some((n) => new RegExp("(^|[^\\d.])" + n.replace(".", "\\.") + "(?![\\d.])").test(pl))) return s; // もう率を書いている
-        let done = 0; const nm = o.eu ? "EU" : o.k;
-        s = s.split("\n").map((ln) => { if (done) return ln; for (let i = 0; i < 4; i++) { const m = UNK[i].exec(ln); if (!m || /消費税|付加価値税|VAT|GST|酒税|物品税/.test(m[0])) continue; done = 1; return ln.slice(0, m.index) + [nm + "の関税は " + o.t[0] + " です（アプリの関税の表・" + o.at + " に確かめた値）。", "Import duty in " + CN(o.k, 1) + ": " + o.t[1] + " (checked table in this app, " + o.at + ").", CN(o.k, 2) + "的关税为 " + o.t[2] + "（应用的关税表・" + o.at + " 核对）。", "Arancel en " + CN(o.k, 3) + ": " + o.t[3] + " (tabla verificada de la app, " + o.at + ")."][i] + ln.slice(m.index + m[0].length); } return ln; }).join("\n");
-        if (done) cnt("fix");
+        const q = rawQ(ask), cs = asked(q), lg = lq(q);
+        if (lg) [/(?:結論：)?([^\s。：:*]{1,16})の関税は (?:.{1,80}?) です（アプリの関税の表・[\d-]{10} に確かめた値）。/g, /Import duty in ([^:\n]{1,24}): (?:[^\n]{1,90}?) \(checked table in this app, [\d-]{10}\)\./g, /([^\s。：:*]{1,16})的关税为 (?:[^\n]{1,90}?)（应用的关税表・[\d-]{10} 核对）。/g, /Arancel en ([^:\n]{1,24}): (?:[^\n]{1,90}?) \(tabla verificada de la app, [\d-]{10}\)\./g].forEach((re) => { s = s.replace(re, (m, c) => { const o = info(c, c === "EU"); return o.ok && o.t && o.x ? RTS(o)[lg] : m; }); }); if (!RE_DUTY.test(nk(q)) || cs.length !== 1 || otherItem(q)) return s;
+        const o = info(cs[0].c, cs[0].eu || cs[0].c === "EU"); if (!o.ok || !o.x || s.trim().length < 8 || /^\s*[[{]/.test(s) || !cs) return s;
+        const head = (t) => (NOT.test(nk(q)) ? t : t.replace(GG1, "")); // 確かめた率の答えに「（要確認）」の見出しは付けない（関税だけを聞かれた時）
+        if (wrote(s, o.t[0]) || wrote(s, o.t[1])) return head(s); // もう率を書いている
+        let done = 0; const nm = o.k === "EU" ? "EU" : o.k;
+        const bal = (z, t) => { if ((z.match(/\*\*/g) || []).length % 2 === 0) return z; const k = Math.max(z.indexOf(t), 0), a = z.lastIndexOf("**", k), i = a >= 0 ? a : z.indexOf("**"); return z.slice(0, i) + z.slice(i + 2); };
+        const RT = RTS(o);
+        if (o.n && s.indexOf("2027") < 0) [["", "。"], [" ", "."], ["", "。"], [" ", "."]].forEach((z, i) => { RT[i] += z[0] + o.n[i] + z[1]; }); // 年明けに変わる率も、1文で
+        s = s.split("\n").map((ln) => {
+          if (done) return ln;
+          for (let i = 1; i < 4; i++) { if (UNK2[i].test(ln) && !NOT.test(UNK2[i].exec(ln)[2])) { done = 1; return ln.replace(UNK2[i], (m, h) => h + RT[i]); } }
+          for (let i = 0; i < 4; i++) {
+            const z = ln.replace(UNK[i], (m, g, at) => {
+              if (done) return m; if (NOT.test(m)) return m;
+              done = 1; const b = ln.slice(0, at), same = i === 0 && b.split(/[。\n]/).pop().indexOf(nm) >= 0; // 同じ文に国名があれば、国名をくり返さない
+              return same ? RT[0].slice(nm.length + 1) : RT[i];
+            });
+            if (done) return bal(z, RT[i]);
+          }
+          if (BOTH.test(ln)) { done = 1; const at = ln.search(BOTH), b = ln.slice(0, at), k = Math.max(b.lastIndexOf("。"), b.lastIndexOf("：")) + 1; return ln.slice(0, k) + RT[0] + ln.slice(k).replace(BOTH, ""); }
+          return ln;
+        }).join("\n");
+        if (done) { cnt("fix"); s = s.replace(/([^\n]*?(?:[。！？]|[.!?](?=\s|$)|$))((?:[ \t]*\[S?\d{1,3}\])*)/gm, (m, t) => (t && noval(t) ? "" : m)).replace(/\n{3,}/g, "\n\n").replace(/^\s+/, "").replace(/^(?:\*\*)?判断できません[。．]?(?:\*\*)?[。．]?\s*(?=\S)/, "結論："); }
+        else { s = s.replace(/\s+$/, "") + "\n\n" + RT[lq(q)]; cnt("add"); } // どこにも率が無い時は、最後に1行
+        s = head(s);
       } catch (e) { err("fix", e); }
       return s;
     });
   })();
+  /* ── 答えの中の国の名前：前の層の一覧（V92AI_CTY）は日本語と英語だけ。スペイン語の答えの「Singapur」が見つからず「質問の国が出てこない」と見なされて、
+     遅れて届いた AI の答えが、登録データの答えに取り替えられていた。中国語・スペイン語の名前でも見分ける ── */
+  const NMX = { "アメリカ": "美国|Estados Unidos|EE\\.? ?UU", "ドイツ": "德国|Alemania", "フランス": "法国|Francia", "イギリス": "英国|Reino Unido", "イタリア": "意大利|Italia", "スペイン": "西班牙|España", "オランダ": "荷兰|Países Bajos|Holanda", "香港": "Hong ?Kong", "台湾": "台灣|Taiw[aá]n", "シンガポール": "新加坡|Singapur",
+    "タイ": "泰国|Tailandia", "ベトナム": "越南|Vietnam|Viet Nam", "マレーシア": "马来西亚|Malasia", "韓国": "韩国|Corea(?! del Norte)", "中国": "China", "インドネシア": "印度尼西亚|印尼|Indonesia", "インド": "印度(?!尼西亚)|India", "フィリピン": "菲律宾|Filipinas", "オーストラリア": "澳大利亚|Australia", "ニュージーランド": "新西兰|Nueva Zelanda|Nueva Zelandia",
+    "カナダ": "加拿大|Canad[aá]", "メキシコ": "墨西哥|M[eé]xico", "ブラジル": "巴西|Brasil", "UAE": "阿联酋|迪拜|Emiratos Árabes|EAU|Dub[aá]i", "サウジアラビア": "沙特|Arabia Saud", "カタール": "卡塔尔|Catar", "トルコ": "土耳其|Turqu[ií]a", "ケニア": "肯尼亚|Kenia", "ナイジェリア": "尼日利亚|Nigeria", "EU": "欧盟|欧洲|Unión Europea|UE" };
+  const EUN = /^(?:ドイツ|フランス|イタリア|スペイン|オランダ)$/, nmc = new Map();
+  U.named = (t, c) => { if (!NMX[c]) return false; let r = nmc.get(c); if (!r) { r = new RegExp("(?:^|[^A-Za-zÀ-ÿ])(?:" + NMX[c].split("|").filter((x) => /[A-Za-z]/.test(x)).join("|") + ")(?![A-Za-zÀ-ÿ])|" + (NMX[c].split("|").filter((x) => !/[A-Za-z]/.test(x)).join("|") || "(?!)")); if (/^(?:サウジアラビア)$/.test(c)) r = /沙特|Arabia Saud/; nmc.set(c, r); } return r.test(String(t || "")) || (EUN.test(c) && U.named(t, "EU")); };
+  wrap("v92aiMentions", (f) => function (t, c) { const r = f.apply(this, arguments); if (r || !on("late")) return r; try { const y = U.named(t, c); if (y) cnt("named"); return y; } catch (e) { err("named", e); return r; } });
+  /* ── 「判断できません」の箱のボタンが、「go('item')catch(e){}…」と崩れて出ないように。
+     用語の印（{ }）に替える T() の前に、ボタンの中の { } を文字の印にする。前の版（v54askBraces）も同じことをするが、その後の「部品として読み直す」処理で { } に戻っていた。だから、いちばん外側（答えを返す直前・遅れた答えを入れる直前）でもう一度かける ── */
+  U.brace = (h) => String(h).replace(/<[a-zA-Z][^<>]*>/g, (t) => /[{}]/.test(t) ? t.replace(/[{}]/g, (c) => c === "{" ? "&#123;" : "&#125;") : t);
+  const bx = (x) => { try { if (on("late") && x && typeof x === "object") ["a", "c"].forEach((k) => { if (typeof x[k] === "string" && x[k].indexOf("{") >= 0) { const b = U.brace(x[k]); if (b !== x[k]) { x[k] = b; cnt("brace"); } } }); } catch (e) { err("brace", e); } return x; };
 
   /* ── AI が使えない時の答え：登録に無い国でも、確かめた率があれば答える ── */
   const lq = (q) => { const s = String(q || ""); return /[ぁ-んァ-ヶ関輸価証対]/.test(s) ? 0 : /[关關输证吗么]|多少/.test(s) ? 2 : /[一-龥]/.test(s) ? (lang() === 2 ? 2 : 0) : /[¿¡ñáéíóú]|\b(?:cu[aá]l|arancel|impuesto|para|en)\b/i.test(s) && /arancel|impuesto/i.test(s) ? 3 : /[A-Za-z]{3}/.test(s) ? 1 : lang(); };
@@ -397,8 +559,17 @@
         on("ui") ? "画面：知らせの一覧の字を読みやすい大きさにそろえ、ボタンの字の位置と、業種ごとの項目の表の右はしの切れを直しました" : "",
       ].filter(Boolean);
       if (!S30_NEWS.some((x) => x && x[1] === vv)) { S30_NEWS.unshift(["2026-12", vv, "登録していない国の関税にも答えます", N]); U.news = vv; } // eslint-disable-line no-undef
+      const v2 = "v22.43", N2 = [
+        "AI の返事に時間がかかった時も、関税の率と答えの点検が、いつもと同じように働きます（スペイン語で、後から届いた AI の答えに入れ替わらないことがあったのも直しました）",
+        "続けて質問した時に、AI の答えから、登録した価格表などを引いた文が消えることがあったのを直しました（英語・スペイン語では、答えの1行目が消えることもありました）",
+        "「判断できません」の答えに付くボタンの文字が、崩れて出ることがあったのを直しました",
+        "「規制を調べる」の送り先の国の欄が、縦に大きく見えることがあったのを直しました",
+        "「AI商社マンに相談」の成長度の「育て方」を押しても、何も開かなかったのを直しました（この商品の育て方の窓が開きます）",
+        "「依頼ページ」の一覧で「そのほか」のメニューが開いたままになり、ほかの行に重なっていたのを直しました（「締め切る」「ゴミ箱へ」は、そのまま押せるボタンになりました）",
+      ];
+      if (!S30_NEWS.some((x) => x && x[1] === v2)) { S30_NEWS.unshift(["2026-12", v2, "AI の答えの点検と、画面の直し", N2]); U.news2 = v2; } // eslint-disable-line no-undef
     }
   } catch (e) { err("news", e); }
   wrap("v92aiOffline", (f) => function (q) { return then(f.apply(this, arguments), (x) => mine(q, x)); });
-  wrap("brain", (f) => function (q, o) { const q0 = String((o && o.raw) || q || ""); return then(f.apply(this, arguments), (x) => mine(q0, x)); });
+  wrap("brain", (f) => function (q, o) { const q0 = String((o && o.raw) || q || ""); qPush(q0); return then(f.apply(this, arguments), (x) => bx(mine(q0, x))); });
 })();
