@@ -8,12 +8,13 @@
 }
 
 /* txt：説明と注意の文は 16px 以上（札・ボタン・表の字は今のまま） */
-html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note) { font-size: 16px !important; }
+/* .v107ai-rem > b＝「AI の今日の残り」の1行（描き直しのたびに作り直されるので、ここで決める。日本語は文・ほかの言葉は句点の無い太字）。.v97ai-dq＝AI への質問の回数の行（中国語だけ、後ろの注記より小さかった） */
+html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note, .v107ai-rem.v107ai-rem > b, .v97ai-dq.v97ai-dq) { font-size: 16px !important; }
 html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) .a25-tx.a25-lh.a25-lh { line-height: 1.6 !important; }
 /* 文字の大きさ「ゆったり」では、もう1段大きく（「コンパクト」を選んだ人には、かけない） */
-html.a25-txt.a25-txt.a25-txt.a25-txt body.dens-comfy:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note) { font-size: 17px !important; }
+html.a25-txt.a25-txt.a25-txt.a25-txt body.dens-comfy:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note, .v107ai-rem.v107ai-rem > b, .v97ai-dq.v97ai-dq) { font-size: 17px !important; }
 @media (max-width: 700px) {
-  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note) { font-size: 17px !important; }
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(.a25-tx.a25-tx.a25-tx, .v33note.v33note.v33note, .v107ai-rem.v107ai-rem > b, .v97ai-dq.v97ai-dq) { font-size: 17px !important; }
 }
 /* 国の画面：AI の要約に付く注意と、点の説明・理由の文。まわりの本文と同じ 16px（「ゆったり」でも本文より大きくしない） */
 html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) :is(#well#well#well, #dw#dw#dw) :is(:is(.v97cty-audit, .v96cty-note), :is(.v97cty-audit, .v96cty-note) :is(b, p, li, small, summary, .v109c-w, .v109c-ck):not(button *), .v109c-aians .a25-tx, .v109c-aians.a25-tx):not(#a25x) { font-size: 16px !important; }
@@ -233,3 +234,34 @@ html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > :is(#s26lock, #s2
 html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #s26lock h2:not(#a25x#a25x),
 html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #s26pk-ov h3:not(#a25x#a25x) { font-size: 18px !important; line-height: 1.5; }
 html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #s26mt:not(#a25x#a25x) { font-size: 16px !important; }
+/* 低い画面（横向きのスマホ）で、AI と話す引き出し：入力欄と注意書きだけで画面がいっぱいになり、字を大きくすると会話の欄・質問の候補・送るボタンが下に隠れたままになる。
+   引き出しと会話の側を上下に送れるようにして、会話の欄はいつも残す。注意書きの行の間は、縦向きのスマホと同じに詰める。戻し方：この塊を消す */
+@media (max-height: 500px) {
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) #dw#dw#dw .dwfoot.dwfoot .a25-tx.a25-tx.a25-tx.a25-tx { line-height: 1.4 !important; }
+  html.a25-txt.a25-txt body:not(.dens-compact) #dw#dw .pn:has(> .dwbody > .chat) { overflow-y: auto !important; }
+  html.a25-txt.a25-txt body:not(.dens-compact) #dw#dw .dwbody:has(> .chat) { overflow-y: auto !important; min-height: 72px !important; }
+  html.a25-txt.a25-txt body:not(.dens-compact) #dw#dw .dwbody > .chat { min-height: 56px !important; }
+  /* 用語の印の説明は横に広げて、上下にはみ出さないようにする */
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) > #k-qtip:not(#a25x#a25x) { max-width: min(560px, calc(100vw - 24px)) !important; line-height: 1.5 !important; }
+}
+/* スマホの幅の「タスクを実行」：打つ欄・添付・注記・送信が1行に並んで、打つ欄がつぶれ、送信ボタンが枠の外へ出ていた（前から）。規制の質問の欄（#regcomp）と同じ2段の並びに。戻し方：この塊を消す */
+html.a25-txt.a25-txt body #dw#dw .dwmob .dwfoot .composer:has(> #tdq) { flex-wrap: wrap !important; padding: 4px 8px 4px 10px !important; }
+html.a25-txt.a25-txt body #dw#dw .dwmob .dwfoot .composer > #tdq { flex: 1 1 100% !important; width: 100% !important; }
+html.a25-txt.a25-txt body #dw#dw .dwmob .dwfoot .composer:has(> #tdq) > .rw:last-child { flex: 1 1 100% !important; min-width: 0; border-top: 1px solid var(--line-2) !important; padding: 4px 0 2px !important; }
+html.a25-txt.a25-txt body #dw#dw .dwmob .dwfoot .composer:has(> #tdq) .rw .nn { white-space: normal !important; overflow: visible !important; min-width: 0; }
+/* 低い画面（横向きのスマホ）の、左下の翻訳のお知らせ：題とボタンを1行に並べて低くする（文と字の大きさは同じ）。戻し方：この塊を消す */
+@media (max-height: 500px) {
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) .v92misc-tr#v92miscTr:not([hidden]) { display: flex !important; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 2px; padding: 6px 12px !important; max-width: min(640px, calc(100vw - var(--v92misc-l, 12px) - 12px)) !important; }
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) .v92misc-tr#v92miscTr > :is(b, p) { line-height: 1.4; }
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) .v92misc-tr#v92miscTr > b { flex: 1 1 240px; min-width: 0; }
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) .v92misc-tr#v92miscTr > .v92misc-trb { order: 1; flex: none; margin: 0; }
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) .v92misc-tr#v92miscTr > p { order: 2; flex: 1 1 100%; margin: 0; }
+}
+/* 右下の丸いボタン（AI に質問）にかぶらない幅にする */
+@media (max-height: 500px) and (min-width: 821px) {
+  html.a25-txt.a25-txt.a25-txt.a25-txt body:not(.dens-compact) .v92misc-tr#v92miscTr:not([hidden]) { max-width: min(560px, calc(100vw - var(--v92misc-l, 12px) - 64px)) !important; }
+}
+/* スマホとタブレットの縦（引き出しが全面になる幅）と、横向きのスマホで引き出しを開いている間は、お知らせが打つ欄と送信ボタンの上に乗ってしまうので、引き出しの下に回す（閉じれば、また見える）。戻し方：この塊を消す */
+@media (max-height: 500px), (max-width: 820px) {
+  html.a25-txt.a25-txt.a25-txt.a25-txt body #dw[data-open="true"] ~ .v92misc-tr#v92miscTr:not([hidden]) { z-index: 59 !important; }
+}

@@ -1,9 +1,9 @@
-/* 22.41.1 */
+/* 22.43.1 */
 (function () {
   "use strict";
   const W = window, D = document, H = D.documentElement;
   if (W.A25UI === false) return;
-  const V = (W.A25UI = Object.assign({ v: "22.41.1 ui", sw: true }, W.A25UI && typeof W.A25UI === "object" ? W.A25UI : {}));
+  const V = (W.A25UI = Object.assign({ v: "22.43.1 ui", sw: true }, W.A25UI && typeof W.A25UI === "object" ? W.A25UI : {}));
   if (V.__on) return;
   V.__on = 1; V.err = null; V.errs = []; V.n = {};
   V.opt = Object.assign({ ask: true, txt: true, live: true }, V.opt || {});
@@ -56,7 +56,7 @@
   const paper = (e) => { let b = e, i = 0; while (i++ < 4 && b.parentElement && /^inline/.test(getComputedStyle(b).display)) b = b.parentElement; const t = one(b.textContent); return t.length <= 900 && (SEN0(t) || (lang() !== "ja" && SEN0(src([b])))) && getComputedStyle(e).whiteSpace !== "nowrap"; };
   const skip = (e) => { const s = e.closest(SKIP); return !!s && !(s.matches(PAPER) && paper(e)) && !(s.getAttribute("role") === "button" && e.closest(CARD)) && !(s.tagName === "TD" && s.colSpan > 1 && s.parentElement.children.length === 1 && !s.querySelector("div,p,ul,ol,table")); }; // 表の横いっぱいの1つのマス（「まだありません。〜から登録してください。」など）は、表の字ではなく説明
   // 文の形でなくても、文と同じ並びにある行（販売先国の「点数の内訳」・書類の紙面の値・ホームの「取引が始まると出ます」・分析の置き換えた所・総合点の順位・メールの署名の見本・足りないものの一覧・出荷の書類の一覧・「まだありません」の1行）と、AI の文の下の用語の説明・メモの書き方の案内
-  const ALSO = "#well h3>span.nn,.v99cty-ttl>b,.v96cty-ax>b,.v96cty-axv,.v96cty-ax li>span,.v96cty-mv,.v96cty-f,.v113d-bv.none,.w17-aiz,.v110c-box li,.k-ctyrank,.v79pre,.v73nm>b,[data-md]~span,.v85doc-rm>b,.v85doc-en,.v85doc-rw,.v85doc-ri,.v85doc-trip,.v103v1-none,.v100f-ch,.v107s-t>small,.v97td-tx,.v84a-biz>span,.v84a-see small,.k-h>.k-hs,.rd-ch>.rd-chs,.rd-ckl li,.newsteps>span";
+  const ALSO = "#well h3>span.nn,.v99cty-ttl>b,.v96cty-ax>b,.v96cty-axv,.v96cty-ax li>span,.v96cty-mv,.v96cty-f,.v113d-bv.none,.w17-aiz,.v110c-box li,.k-ctyrank,.v79pre,.v73nm>b,[data-md]~span,.v85doc-rm>b,.v85doc-en,.v85doc-rw,.v85doc-ri,.v85doc-trip,.v103v1-none,.v100f-ch,.v107s-t>small,.v97td-tx,.v84a-biz>span,.v84a-see small,.k-h>.k-hs,.rd-ch>.rd-chs,.rd-ckl li,.newsteps>span,.v113pi-lt>b,.v113pi-now,.v113pi-how,.v113d-abbr,.k-prept>small,.k-ais,.k-r9b-swipe,.v120rule-pi,.v107o-case>b,.v107o-case>b+span,.v33dg>ul>li,.v84today>span,.v83pxdl dd,.v85doc-epa li,#staffbox br+span,#staffbox span>b:not(:only-child)"; // .v113pi-*＝「発行の前に直す手順」の1行ずつ（句点の無い短い文になる支払条件がある）・.v113d-abbr＝「CS＝STANDAGE のお客様担当」・.k-prept>small と .k-ais＝準備の「残り：…」と「次のアクション」の2行目（日本語では 16px になるのに、訳すと短くなって小さいまま残っていた）・.k-r9b-swipe＝「← 表は横に動かせます →」・.v120rule-pi＝「この PI：…」・.v107o-case＝受注の案件の行・.v33dg＝今日のまとめの1行ずつ・.v84today＝「AI の案の確認 …件」・.v83pxdl dd＝価格の条件の値と補足・.v85doc-epa li＝「EPA を見る」の窓の協定の行・#staffbox＝拠点の担当者の紹介（得意分野・言葉・経験。名前が紹介より小さくならないように、名前もそろえる）（どれも、言語や、となりの行の中身によって大きさが変わっていた）
   const NAME = ".k-xsplans li"; // サービスのメニューの品名の一覧（長い名前だけ大きくなって、ほかの一覧と違って見えないように）
   const NO = new WeakMap(); // 見終わった字（同じ字・同じ幅・同じ言葉のあいだは読み直さない）
   // roots：見る所（1つか配列）。quick：見終わった字は飛ばす。last：切れる物を「元の大きさのまま」に決める回（開く動きの途中で切れて見えるだけの物は、次の回でもう一度試す）
