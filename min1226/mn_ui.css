@@ -1195,7 +1195,7 @@ html.mn.mn-in[data-mn="item"] #well#well>.rd-p2{margin-top:8px!important}
   html.mn.mn-calm[data-mn="v129"] #well#well#well .v129-start>.v129-bs{margin-top:4px!important}
 }
 html.mn.mn-ja[data-mn="v129"] #well#well>.rd-hero{flex-wrap:wrap!important}
-html.mn.mn-ja[data-mn="v129"] #well#well>.rd-hero::after{content:"質問に答えると、戦略の提案・規制の調査・営業資料がそろいます。";order:9;flex:1 0 100%;font-size:16px;line-height:1.6;color:var(--mn-sub)}
+html.mn.mn-ja[data-mn="v129"] #well#well>.rd-hero::after{content:"質問に答えるだけで、上の 2〜4（売る国・規制・商品紹介資料）が進みます。";order:9;flex:1 0 100%;font-size:16px;line-height:1.6;color:var(--mn-sub)}
 html.mn.mn-calm #v1811ov#v1811ov#v1811ov .v1811o>.top{display:none!important}
 html.mn.mn-calm #v1811ov#v1811ov#v1811ov .v1811c{max-width:1000px!important}
 html.mn.mn-calm #v1811ov#v1811ov#v1811ov .v1811g{gap:14px!important;margin-top:24px!important}
@@ -1356,7 +1356,8 @@ html.mn.mn-calm #well#well#well>.v107o-one:not([data-v120zh]) .v107o-one-s{font-
 @media (min-width:760px) and (max-width:820.98px),(min-width:960px){
   html.mn.mn-ty.mn-ja[data-mn="db"] #well#well#well .v71form:has(#v71obC)::after{content:"★＝決めた国・希望の国";grid-row:1;grid-column:3;align-self:end;padding:0 0 11px 2px;font-size:14px;line-height:1.5;color:var(--mn-sub)}
 }
-html.mn.mn-ja :is(#well#well,dialog,#v1811ov) p:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) h1:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) h2:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) h3:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) h4:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) dd:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .nn:not(_),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .k-ts:not(_),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .k-step b{word-break:auto-phrase}
+html.mn.mn-ja :is(#well#well,dialog,#v1811ov) p:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) h1:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) h2:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) h3:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) h4:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) dd:not(._),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .nn:not(_),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .k-ts:not(_),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .k-step b,html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .rd-chs:not(_),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .stt:not(_),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .v119zw-tm:not(_),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) td.v92mnw,html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .v116zu-warn:not(_),html.mn.mn-ja :is(#well#well,dialog,#v1811ov) .v127p-w:not(_){word-break:auto-phrase}
+html.mn.mn-ja .w16-tp p{word-break:auto-phrase}
 html.mn.mn-ja #v1811ov{word-break:auto-phrase}
 @media (min-width:760px) and (max-width:820.98px),(min-width:960px){
   html.mn.mn-calm #well#well#well .v107o-sec:has(> .v107o-form)>.v107o-dl,html.mn.mn-calm #well#well#well .v107o-sec:has(> .v107o-form)>.v107o-form{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 14px!important}
@@ -2068,6 +2069,32 @@ html.mn.mn.mn-calm:is([data-mn="rqp"],[data-mn="frq"]) #well#well#well .v33li>bu
 @media (max-width:759.98px){
   html.mn.mn.mn-calm.mn-calm:not(.mn-ja)[data-mn="msg"] #well#well#well .rw>.rw{flex-wrap:wrap!important;overflow:visible!important;gap:6px!important}
   html.mn.mn.mn-calm.mn-calm:not(.mn-ja) #well#well#well .k-pcnm>small{white-space:normal!important;overflow:visible!important;line-height:1.4!important}
+}
+html.mn #rdjny#rdjny#rdjny#rdjny .v118jb-go>.v126p-od{color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700!important}
+html.mn-wd #well#well .zs-docmap{grid-template-columns:1fr auto 1.3fr auto 1fr!important}
+html.mn-wd #well#well .zs-docmap>.zs-dn:first-child{display:none!important}
+html.mn-wd #well#well .zs-docmap>.zs-dn:first-child+.zs-da{display:none!important}
+html.mn-wd #well#well .zs-docmap>.zs-dn:nth-child(3)>span[data-zt]::before{content:"見積書（PI）"!important}
+html.mn-wd #well#well .zs-docmap>.zs-dn:nth-child(3)>small{display:none!important}
+@media (max-width:759.98px){
+  html.mn-wd #well#well .zs-docmap{grid-template-columns:1fr!important}
+}
+html.mn-wd:lang(ja) body:not(.dens-compact) #v57demobar#v57demobar#v57demobar:not(.edit):not(.k-dmin)>.v59note::after{content:"見積依頼は見本の会社に3日残ります"!important}
+@media (max-width:560px){
+  html.mn-wd:lang(ja) body:not(.dens-compact) #v57demobar#v57demobar#v57demobar:not(.edit):not(.k-dmin):not(:has(> .v100fdemobar))>b::after{content:"見本：変更はログアウトで消えます（商品は次も開きます）"!important}
+}
+#well#well#well .mn-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0 14px}
+#well#well#well .mn-flow>p{flex:0 1 auto;margin:0!important;font-size:17px!important;line-height:1.6!important;font-weight:600;color:var(--mn-ink,#1B2B45)!important}
+#well#well#well .mn-flow>.btn{flex:0 1 auto;margin:0!important;min-height:48px!important;height:auto!important;padding:10px 20px!important;border-radius:12px!important;font-size:17px!important;font-weight:700!important;line-height:1.4!important;white-space:normal!important;text-align:center}
+#well#well#well .mn-flow.c{margin:0 0 16px;padding:14px 20px;border:1px solid #CBD5E3;border-radius:14px;background:#fff}
+@media (max-width:759.98px){
+  #well#well#well .mn-flow>.btn{flex:1 1 100%}
+  #well#well#well .mn-flow>p{flex:1 1 100%}
+}
+html.mn.mn.mn.mn-ja #well#well#well#well .a25-tx[data-mn-t]{font-size:0!important}
+@media (max-width:759.98px){
+  html.mn.mn-in #rdjny#rdjny#rdjny#rdjny>.v118jb .v118jb-go{min-width:0!important}
+  html.mn.mn-in #rdjny#rdjny#rdjny#rdjny>.v118jb .v118jb-go .v118jb-gt{min-width:0!important;white-space:normal!important;word-break:normal!important;word-break:auto-phrase!important;overflow-wrap:anywhere!important;line-height:1.25!important;text-align:left!important}
 }
 }
 @media print{.mn-own{display:none!important}}
