@@ -7,7 +7,7 @@ if (window.MN26 !== false) (window.MN26 = window.MN26 || {}).gD = () => (typeof 
   if (V.__mn26) return;
   V.__mn26 = 1; V.err = null; V.n = V.n || {};
   if (V.sw == null) { let off = false; try { off = /(?:^|[?&])mn=0(?:&|$)/.test(location.search); } catch (e) { } V.sw = !off; }
-  V.opt = Object.assign({ frame: true, row: true, type: true, calm: true, home: true, one: true, emoji: true, phone: true, say: true, zero: true, floor: true, own: true, words: true, days: true, flow: true }, V.opt || {});
+  V.opt = Object.assign({ frame: true, row: true, type: true, calm: true, home: true, one: true, emoji: true, phone: true, say: true, zero: true, floor: true, own: true, words: true, days: true, flow: true, src: true }, V.opt || {});
   const safe = (n, f) => { try { return f(); } catch (e) { V.err = n + "：" + String((e && e.message) || e).slice(0, 160); } };
   const R = () => W.RDX;
   const key = () => safe("key", () => (R() && R().curKey ? R().curKey() : "")) || "";
@@ -462,6 +462,30 @@ if (window.MN26 !== false) (window.MN26 = window.MN26 || {}).gD = () => (typeof 
       if (at === w) { const h = w.querySelector(":scope > .v110m-bar") || w.querySelector(":scope > .rd-hero"); if (h) h.after(e); else w.prepend(e); } else { const n = at.querySelector(":scope > .v129-s"); if (n) n.before(e); else at.appendChild(e); }
     }
   }
+  const own88 = () => { const k = W.v88Prof(), b = (W.v88KB() || {}).bench || {}, c = (b.cat || {})[k === "car" ? "other" : k]; return !c || c.small || (c.projects | 0) < 10 ? {} : { ok: 1, ct: !!c.countries, fm: !!c.m_first_meet && c.m_first_meet.med != null, bd: c.buyers_before_deal != null }; };
+  const ALL = "（全部の商材）", SRC = {
+    v88Basis(h, o) {
+      if (o.ok && !o.fm) h = h.replace(/(：初めての商談まで中央値 [\d.]+か月)(?=・)/, "$1" + ALL);
+      if (o.ok && !o.bd) h = h.replace(/(・最初の取引までに会ったバイヤー 中央値 [\d.]+社)(?!（)/, "$1" + ALL);
+      return o.ct ? h : h.replace("（同じ商材・取引の記録が多い国だけ）", "（全部の商材・取引の記録が多い国だけ）").replace("これまでに支援した同じ商材の案件の記録", "これまでに支援した全部の商材の案件の記録").replace("(only those with enough deals)", "(all product types, only those with enough deals)").replace("past projects in the same category", "past projects across all product types").replace("（同类商品・仅限", "（全部商品・仅限").replace("(mismo producto, solo", "(todos los productos, solo");
+    },
+    v88PropHtml(h, o, a) {
+      if (!o.fm && a[0] && a[0].stage === 5) h = h.replace(/(目安は \d+日（)[^（）<]+?の( ?STANDAGE の記録から）)/, "$1全部の商材の$2");
+      if (o.fm && o.bd) return h;
+      return h.replace(/(STANDAGE の記録では、)([^<]+?は)(契約から初めての商談まで中央値 [\d.]+か月)(、最初の取引までに会うバイヤーは中央値 \d+社)(でした)/, (m, s, c, x, y, z) => (!o.fm && !o.bd ? s + "全部の商材を合わせて、" + x + y + z : s + c + x + (o.fm ? "" : ALL) + y + (o.bd ? "" : ALL) + z))
+        .replace(/(STANDAGE records \()([^<]*?)(\): first meeting after [\d.]+ months \(median)(\); first deal after about \d+ buyers)/, (m, s, c, x, y) => (!o.fm && !o.bd ? s + "all product types" + x + y : s + c + x + (o.fm ? "" : ", all product types") + y + (o.bd ? "" : " (all product types)")));
+    },
+    v88Brief(h, o) {
+      if (!o.ok) return h; const N = "（全部の商材を合わせた数。この商材だけの記録ではない）";
+      if (!o.fm) h = h.replace(/(契約から初めての商談まで中央値 [\d.]+か月)(?=／)/, "$1" + N); if (!o.bd) h = h.replace(/(最初の取引までに会ったバイヤー 中央値 [\d.]+社)(?=／)/, "$1" + N);
+      return o.ct ? h : h.replace("／取引の国の例 ", "／取引の国の例" + N + " ");
+    },
+  };
+  Object.keys(SRC).forEach((n) => safe("src", () => {
+    const f0 = W[n]; if (typeof f0 !== "function" || f0.__mn26 || typeof W.v88Prof !== "function" || typeof W.v88KB !== "function") return;
+    const f = function () { const r = f0.apply(this, arguments), a = arguments; return V.sw === false || !V.opt.src || typeof r !== "string" || !r ? r : safe("src", () => SRC[n](r, own88(), a)) || r; };
+    Object.keys(f0).forEach((k) => { f[k] = f0[k]; }); f.__mn26 = 1; W[n] = f;
+  }));
   let t2 = 0, t3 = 0, t4 = 0, w0 = 0, w0k = "";
   safe("wrap", () => {
     const X = R(); if (!X || typeof X.after !== "function" || X.after.__mn26) return;
