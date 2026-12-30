@@ -30,12 +30,12 @@
     return Object.assign({}, r, { items: L });
   };
   try { const S = W.__SEC92; if (S) { S.kbVoc = () => Promise.resolve(true); S.kbPass = V.pass; } } catch (e) { err("sec92", e); }
-  const box = new Map(), qk = (q) => String(q || "").slice(0, 80);
-  const keep = (q, L) => { const k = qk(q), a = box.get(k) || []; a.push(L); box.set(k, a); if (box.size > 40) box.delete(box.keys().next().value); };
+  const BX = [], qk = (q) => String(q || "").slice(0, 80); let bxNow = null;
+  const boxOf = (b) => { if (bxNow) return bxNow; const k = qk(b && b.q), A = BX.filter((x) => x.k === k); return A.length === 1 ? A[0] : null; };
   const merge = (A) => { const out = [], seen = {}; for (let i = 0; i < 12 && out.length < 8; i++) A.forEach((L) => { const c = L[i]; if (c && !seen[c.x] && out.length < 8) { seen[c.x] = 1; out.push(c); } }); return out; };
   wrap("v66kbSearch", (o) => async function (q) {
-    box.delete(qk(q)); const S = await o.apply(this, arguments); if (!S || !Array.isArray(S.items)) return S;
-    const A = box.get(qk(q)); return Object.assign({}, S, { items: A && A.length ? merge(A) : S.items.filter(isAgg) });
+    const b = { k: qk(q), L: [] }, p0 = bxNow; BX.push(b); let r;
+    try { bxNow = b; try { r = o.apply(this, arguments); } finally { bxNow = p0; } const S = await r; if (!S || !Array.isArray(S.items)) return S; return Object.assign({}, S, { items: merge(b.L.length ? b.L : [S.items.filter(isAgg)]) }); } finally { BX.splice(BX.indexOf(b), 1); }
   });
   try { const A = W.V130ANS; if (A) { const o = A.oneCard; A.oneCard = (S, chat) => (S && Array.isArray(S.items) && S.items.every(isAgg) ? S : o(S, chat)); } } catch (e) { err("one", e); }
   try { const L = W.V127LRN; if (L) { const b = L.kbBodies; if (typeof b === "function") L.kbBodies = (t) => b(t).filter((x) => String(x).indexOf(KBS) < 0); } if (L && L.kbSafeQ) L.kbSafeQ = (q) => q; } catch (e) { err("lrn", e); }
@@ -162,8 +162,8 @@
   };
   const bare = (s) => sub(String(s).replace(/https?:\S+/g, ""), RXM, (v) => (isRole(mailN(v)) ? "" : null)).replace(/[\s,、;；\/／()（）:：\-・]/g, "");
   const NOMEMO = "（社内メモは Web 検索の AI に渡しません）", NOMSG = "（やりとりの写しは Web 検索の AI に渡しません。中身のことを聞く時は「やりとり」「メール」と書いてください）", NOEXT = "（外から届いた文の中身は、Web 検索を使う AI には渡しません。中身のことは「書類の」「見積の」のように聞いてください）", hz = (s) => /[぀-ヿ㐀-鿿가-힣]/.test(s);
-  const cutMemo = (s, K) => {
-    if (!K.gr.size) return s; const u = FW(s).replace(/\s/g, " "), q0 = FW(ask).replace(/\s/g, " "); let r = "", p = 0;
+  const cutMemo = (s, K, aq) => {
+    if (!K.gr.size) return s; const u = FW(s).replace(/\s/g, " "), q0 = FW(aq).replace(/\s/g, " "); let r = "", p = 0;
     for (let i = 0; i + 6 <= u.length;) {
       let a = 0, b = 0; (K.gr.get(u.substr(i, 6)) || []).forEach(([l, q]) => { let x = 0, y = 6; while (i - x > p && q - x > 0 && u[i - x - 1] === l[q - x - 1]) x++; while (q + y < l.length && u[i + y] === l[q + y]) y++; if (x + y > b - a) { a = i - x; b = i + y; } });
       if (b - a < 10) { i++; continue; } let w = u.slice(a, b).trim(); const lim = hz(w) ? 10 : 24; if (w.length >= lim && q0.indexOf(w) < 0) { K.pl.forEach((x) => { if (w.indexOf(x) >= 0) w = w.split(x).join(""); }); if (w.trim().length >= lim) { r += s.slice(p, a) + NOMEMO; p = i = b; cnt("memo"); continue; } } i = Math.max(i + 1, b - 5);
@@ -184,10 +184,10 @@
     return p ? r + t.slice(p) : t;
   };
   V.mask = (s, C) => {
-    const K = known(), msgQ = extQ(), tok = (k, v) => { const id = k + "\u0001" + v; if (!C.i[id]) { C.c[k] = (C.c[k] || 0) + 1; C.i[id] = "〔" + k + C.c[k] + "〕"; C.r[C.i[id]] = v; cnt("mask"); } return C.i[id]; };
+    const K = known(), aq = C.q == null ? pick(s) : C.q, msgQ = extQ(aq), tok = (k, v) => { const id = k + "\u0001" + v; if (!C.i[id]) { C.c[k] = (C.c[k] || 0) + 1; C.i[id] = "〔" + k + C.c[k] + "〕"; C.r[C.i[id]] = v; cnt("mask"); } return C.i[id]; };
     let t = String(s).replace(ZW, "").replace(/(<<<外の文（データ）#(\w{8})：([^\n>]{0,40})>>>\n)([\s\S]*?)(\n<<<外の文ここまで #\2>>>)/g, (v, a, id, h, c, z) => (/会議メモ|議事録/.test(h) ? a + NOMEMO + z : msgQ ? v : /^(?:やりとり|メールの要点)/.test(h) ? a + NOMSG + z : !msgQ && /^(?:添付・受け取った書類|受注|お客様が見せた案件)/.test(h) ? a + NOEXT + z : /^バイヤーとのやりとり/.test(h) ? a + c.replace(/(｜最終 [^\n｜]{0,24}(?:相手|自社))：「[^\n]*/g, "$1") + z : v));
     if (!msgQ) t = t.replace(/([=＝]{3} メールから取り込んだ要点（[^\n]*\n)(?:・[^\n]*(?:\n|$))+/g, (v, h) => h + NOMSG + "\n");
-    t = cutMemo(cutFld(t.replace(RXFM, (v, a, x) => a + NOMEMO + (/\s$/.test(x) ? " " : "")), K), K).replace(/((?:^|[／\n])[ 　]*振込先[:：])[^／\n]+/g, (v, a) => a + "（渡しません）");
+    t = cutMemo(cutFld(t.replace(RXFM, (v, a, x) => a + NOMEMO + (/\s$/.test(x) ? " " : "")), K), K, aq).replace(/((?:^|[／\n])[ 　]*振込先[:：])[^／\n]+/g, (v, a) => a + "（渡しません）");
     t = t.replace(/((?:^|[／\n])[ 　]*(?:(?:先方|相手|当社|自社)(?:の)?)?(?:連絡先|担当者?(?:・連絡先)?)(?:名|の名前)?[ 　]*[:：=][ 　]*)(?!なし|不明|〔)([^\n／]{2,200})/g, (v, a, x) => { const y = x.trim(); return bare(y) ? a + tok("連絡先", y) + x.slice(x.trimEnd().length) : v; }).replace(/(（期限[^\n（）]{0,60}・担当)([^\n・（）]{1,20})(?=[・）])/g, (v, a, x) => (/^(?:-|CS|FS|海外拠点|お客様)$/.test(x) || COW.test(x) ? v : a + tok("担当", x)));
     K.con.forEach((c) => { if (c.length > 6 && t.indexOf(c) >= 0) t = t.split(c).join(tok("連絡先", c)); }); t = hide(t, K, tok);
     if (/外の文（データ）#\w+：商品の事実/.test(t)) t = t.replace(/(外の文（データ）#\w+：商品の事実>>>\n)([\s\S]*?)(\n<<<外の文ここまで)/g, (v, a, b, c) => a + b.split("\n").filter((l) => !COST.test(l)).join("\n") + c);
@@ -211,8 +211,8 @@
   V.gate = (prov, body, will) => {
     if (!body || typeof body !== "object") return null; let b = body, web = hasWeb(prov, b) || !!will;
     if (web && (webOff() || hasFile(b))) { b = noWeb(prov, b); return { body: b, back: (x) => x }; }
-    if (!web) return null; if ((!will && extQ()) || (prov === "perplexity" && !will && (memoQ() || (b.messages || []).some((m) => m && RXTH.test(typeof m.content === "string" ? m.content : JSON.stringify(m.content || "")))))) return { body: noWeb(prov, b), back: (x) => x };
-    const C = { i: {}, r: {}, c: {} }; b = walk(b, (s) => V.mask(s, C)); cnt("webGate");
+    if (!web) return null; const aq = pick(b); if ((!will && extQ(aq)) || (prov === "perplexity" && !will && (memoQ(aq) || (b.messages || []).some((m) => m && RXTH.test(typeof m.content === "string" ? m.content : JSON.stringify(m.content || "")))))) return { body: noWeb(prov, b), back: (x) => x };
+    const C = { i: {}, r: {}, c: {}, q: aq }; b = walk(b, (s) => V.mask(s, C)); cnt("webGate");
     if (Object.keys(C.r).length) { const note = "（注：〔担当1〕〔メール1〕のような印は、伏せた名前と連絡先です。検索の言葉に使わず、答えに要る時は印のまま書いてください）\n"; const L = b.messages || b.contents || (Array.isArray(b.input) ? b.input : null); let u = null; (L || []).forEach((m) => { if (m && (!m.role || m.role === "user")) u = m; }); if (u) { if (typeof u.content === "string") u.content = note + u.content; else { const p = (u.content || u.parts || []).find((x) => x && typeof x.text === "string"); if (p) p.text = note + p.text; } } else if (typeof b.input === "string") b.input = note + b.input; }
     const K = known(), ok = { m: K.m, t: K.t };
     return { body: b, back: (x) => { let j; try { j = JSON.parse(x); } catch (e) { return V.unmask(V.out(x, ok), C); } let all = "", pre = "", tl = ""; walk(j, (s, k) => { if (k !== "cited_text") all += s; return s; }, ""); const J = isJson(all);
@@ -233,9 +233,14 @@
     const r = await o.call(this, u, Object.assign({}, init, { body: JSON.stringify(g.body) })); if (!r || !r.ok) return r;
     return new Response(g.back(await r.text()), { status: r.status, headers: { "Content-Type": "application/json" } });
   });
-  const memoQ = () => /メモ|社内の?記録|議事録|\bmemos?\b|\bminutes\b|会议记录|會議記錄|备忘|備忘/i.test(ask) || (/決定事項|宿題|定例会|コメント|商談の記録/.test(ask) && !/調べ|検索|最新|ニュース|Web|ネット/i.test(ask));
-  const extQ = () => /やり?とり|メール|LINE|WhatsApp|返信|返事|連絡|書類|添付|発注書|受注|見積|商社デスク|mail|message|reply|invoice|quotation|邮件|回复|附件|报价|correo|mensaje|adjunto|cotizaci/i.test(ask) && !/調べ|検索|最新|ニュース|Web|ネット|search|latest|news|look ?up|搜索|新闻|busca|noticias/i.test(ask);
-  let ask = ""; wrap("brain", (o) => async function (q, x) { const p = ask; ask = String((x && x.raw) || q || "").slice(0, 4000); try { return await o.apply(this, arguments); } finally { ask = p; } });
+  const memoQ = (ask) => /メモ|社内の?記録|議事録|\bmemos?\b|\bminutes\b|会议记录|會議記錄|备忘|備忘/i.test(ask) || (/決定事項|宿題|定例会|コメント|商談の記録/.test(ask) && !/調べ|検索|最新|ニュース|Web|ネット/i.test(ask));
+  const extQ = (ask) => /やり?とり|メール|LINE|WhatsApp|返信|返事|連絡|書類|添付|発注書|受注|見積|商社デスク|mail|message|reply|invoice|quotation|邮件|回复|附件|报价|correo|mensaje|adjunto|cotizaci/i.test(ask) && !/調べ|検索|最新|ニュース|Web|ネット|search|latest|news|look ?up|搜索|新闻|busca|noticias/i.test(ask);
+  const ACT = [], NQ = (s) => FW(String(s || "")).replace(/\s+/g, "");
+  const pick = (t) => {
+    if (ACT.length < 2) return ACT.length ? ACT[0].q : ""; let n = ""; if (typeof t === "string") n = NQ(t); else walk(t, (s) => { n += NQ(s) + "\n"; return s; }, "");
+    const A = ACT.filter((x) => x.h && n.indexOf(x.h) >= 0); return (A.length ? A : ACT)[(A.length || ACT.length) - 1].q;
+  };
+  wrap("brain", (o) => async function (q, x) { const s = String((x && x.raw) || q || "").slice(0, 4000), t = { q: s, h: NQ(s).slice(0, 200) }; ACT.push(t); try { return await o.apply(this, arguments); } finally { ACT.splice(ACT.indexOf(t), 1); } });
   const isP = (x) => FW(x).search(RXP) >= 0 || FW(x).search(RXQ) >= 0, cleanC = (s) => { const t = String(s || ""), f = FW(t.replace(ZW, "")), u = t.match(/https?:\/\/[^\s"'<>]+/i), m = (f.match(RXM) || []).map(mailN); if (!m.some((x) => !isRole(x)) && f.search(RXT) < 0 && !isP(t)) return t; return m.filter(isRole)[0] || (u && !isP(u[0]) ? u[0] : "") || ""; };
   V.leads = () => { let n = 0; tens().forEach((T) => { ((T.v71ob && T.v71ob.runs) || []).forEach((r) => ((r && r.leads) || []).forEach((l) => { if (!l) return; if (typeof l.v79c0 === "string" && l.v79c0) { const c = cleanC(l.v79c0); if (c !== l.v79c0) { l.v79c0 = c; n++; } } if (l.v79f && typeof l.v79f.url === "string" && l.v79f.url) { const c = cleanC(l.v79f.url); if (c !== l.v79f.url) { l.v79f.url = c; n++; } } })); }); if (n) cnt("lead", n); return n; };
   wrap("v79obCheck", (o) => async function () { try { return await o.apply(this, arguments); } finally { try { if (V.leads()) save(); } catch (e) { err("leads", e); } } });
@@ -270,7 +275,7 @@
         if ((RXTH.test(q) && !/^=== 対象 ===/.test(q)) || (opts && opts.task === "rp")) {
           const fw = opts && opts.forceWeb && !webOff(); a[2] = Object.assign({}, a[2] || {}, { noWeb: 1 }); delete a[2].forceWeb; cnt("rpNoWeb");
           if (fw) { try { add = await regAsk(q); } catch (e) { err("reg", e); } const note = add ? "\n=== 公的な情報の確かめ ===\n" + F("検索の結果", add.txt) + "\n" : ""; a[0] = a[0].replace(/^[^\n]*Web ?(?:検索)?で確(?:認し|かめ)[^\n]*$/m, "・規制・関税などの一般的な事実は「公的な情報の確かめ」に書いてある分だけを使う（無いことは「確かめます」と書き、推測で書かない）"); const i = a[0].search(/(?:^|\n)=== 相手/); a[0] = i >= 0 ? a[0].slice(0, i) + note + a[0].slice(i) : note + a[0]; }
-        } else if (!(opts && (opts.forceWeb || opts.noWeb)) && webOnUi() && (memoQ() || extQ())) { a[2] = Object.assign({}, a[2] || {}, { noWeb: 1 }); cnt("memoNoWeb"); }
+        } else if (!(opts && (opts.forceWeb || opts.noWeb)) && webOnUi() && ((x) => memoQ(x) || extQ(x))(pick(q))) { a[2] = Object.assign({}, a[2] || {}, { noWeb: 1 }); cnt("memoNoWeb"); }
       }
     } catch (e) { err("ask", e); }
     const r = await o.apply(this, a);
@@ -343,7 +348,7 @@
   };
   wrap("syncCall", (o) => function (op, body, opt) {
     const self = this, a = [].slice.call(arguments);
-    if (op === "kb_search") { const p = o.apply(self, a); return Promise.resolve(p).then((r) => { const x = V.pass(r); if (x && x.ok && Array.isArray(x.items)) keep(body && body.q, x.items); return x; }); }
+    if (op === "kb_search") { const bx = boxOf(body), p = o.apply(self, a); return Promise.resolve(p).then((r) => { const x = V.pass(r); if (bx && x && x.ok && Array.isArray(x.items)) bx.L.push(x.items); return x; }); }
     if (op === "ai_relay" && body && body.body) { let g; try { g = V.gate(body.prov, body.body); } catch (e) { err("gate", e); return Promise.resolve({ ok: false, status: 400, reason: "s26", msg: M(["AI に渡す文を確かめられなかったため、送っていません。もう一度お試しください", "Not sent: the request could not be checked. Please try again", "无法核对请求内容，未发送，请重试", "No enviado: no se pudo comprobar. Inténtelo de nuevo"]) }); } if (g) { a[1] = Object.assign({}, body, { body: g.body }); return Promise.resolve(o.apply(self, a)).then((r) => (r && r.ok && typeof r.body === "string" ? Object.assign({}, r, { body: g.back(r.body) }) : r)); } }
     if (op === "mail_send" && body && !(W.V127MAILX && W.V127MAILX.replay && !W.V127MAILX.replay.used) && hitOf(body)) return V.preSend(body).catch((e) => { err("pre", e); return { ok: false, reason: "s26seal", msg: NG("seal") }; }).then((x) => x || o.apply(self, a));
     return o.apply(self, a);

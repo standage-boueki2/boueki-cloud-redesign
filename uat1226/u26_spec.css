@@ -1,0 +1,24 @@
+
+.u26-spec{position:fixed;z-index:70;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:#fff;color:#14223A;border:1px solid #C9D5E4;border-radius:14px;box-shadow:0 18px 48px rgba(16,36,68,.24);padding:14px 18px 16px;font-size:15px;line-height:1.6;text-align:left}
+.u26-spec.u26-specsp{left:8px;right:8px;bottom:8px;top:auto;max-height:78vh;font-size:16px}
+.u26-specsp .u26-specl{grid-template-columns:92px minmax(0,1fr)}
+.u26-specsp .u26-specr{flex-wrap:wrap;gap:0}
+.u26-specsp .u26-specr + .u26-specr{margin-top:7px}
+.u26-specsp :is(.u26-speck,.u26-specv){flex:1 1 100%}
+.u26-spech{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:sticky;top:-14px;margin:-14px -18px 0;padding:14px 18px 10px;background:#fff;border-bottom:1px solid #E3EAF3;z-index:1}
+.u26-specn{min-width:0;display:flex;flex-direction:column;gap:2px}
+.u26-specn b{font-size:17px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.u26-specn span{font-size:15px;color:#4A5A72}
+.u26-specx{flex:0 0 auto;min-height:36px;padding:0 14px;border:1px solid #B9C7DA;border-radius:9px;background:#fff;color:#14223A;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.u26-specl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0;margin:0}
+.u26-specl > dt{padding:9px 10px 9px 0;font-size:15px;font-weight:700;color:#4A5A72;border-bottom:1px solid #EDF1F6}
+.u26-specl > dd{margin:0;padding:9px 0;border-bottom:1px solid #EDF1F6;font-size:16px;min-width:0}
+.u26-specr{display:flex;gap:12px;align-items:baseline}
+.u26-specr + .u26-specr{margin-top:3px}
+.u26-speck{flex:0 0 150px;color:#4A5A72;font-size:15px;overflow-wrap:anywhere}
+.u26-specv{min-width:0;flex:1 1 0;font-weight:600;overflow-wrap:anywhere}
+.u26-specm{margin:11px 0 0;font-size:16px;color:#8A3D00;line-height:1.6}
+.u26-specg{display:block;width:100%;margin-top:13px;min-height:42px;border:1px solid #B9C7DA;border-radius:10px;background:#F4F8FD;color:#12406F;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.u26-spec :is(.u26-specx,.u26-specg):hover{background:#EAF1FA}
+.u26-spec :is(.u26-specx,.u26-specg):focus-visible{outline:3px solid #1a6fd4;outline-offset:1px}
+@media print{.u26-spec{display:none!important}}
