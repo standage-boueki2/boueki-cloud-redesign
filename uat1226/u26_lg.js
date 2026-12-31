@@ -5,6 +5,7 @@
 
 
 
+
 (function () {
   "use strict";
   const W = window, D = document, H = D.documentElement, KEY = "u26_lgm";
@@ -13,7 +14,7 @@
   if (V.__on) return;
   V.__on = 1; V.err = null; V.n = {};
   if (V.sw == null) V.sw = true;
-  V.opt = Object.assign({ note: true, last: true, url: true, pick: true, auto: true }, V.opt || {});
+  V.opt = Object.assign({ note: true, last: true, url: true, pick: true, auto: true, top: true }, V.opt || {});
   const on = (k) => V.sw !== false && V.opt[k] !== false;
   const err = (k, e) => { V.err = k + "：" + String((e && e.message) || e).slice(0, 200); };
   const cnt = (k) => { V.n[k] = (V.n[k] || 0) + 1; };
@@ -44,10 +45,27 @@
     let m = ""; try { m = localStorage.getItem(KEY) || ""; } catch (e) { m = ""; }
     if ((on("url") && /[?&]login=code(&|$)/.test(location.search)) || (on("last") && m === "code")) { W.LG29.go("code"); cnt("code"); }
   }
+  let tch = 0, seen = null, end = 0;
+  const pc = () => { try { return !W.matchMedia("(pointer:coarse)").matches && W.innerWidth > 860; } catch (e) { return true; } };
+  function top() {
+    const v = D.getElementById("lgv"); if (!v || tch || !on("top") || !locked() || pc()) return;
+    const t = performance.now(); if (seen !== v) { seen = v; end = 0; }
+    if (!end && D.readyState === "complete") end = t + 2500;
+    if (end && t > end) return;
+    let y = 0;
+    if (W.innerHeight < 560) {
+      const see = (s) => { const e = v.querySelector(s); return e && e.getClientRects().length ? e.getBoundingClientRect() : null; }, f = see("#v65a-mail") || see("#lg-code"), h = see(".lg29-h");
+      if (f && h && f.bottom + v.scrollTop > W.innerHeight) y = Math.max(0, Math.min(h.top + v.scrollTop - 12, v.scrollHeight - v.clientHeight));
+    }
+    if (Math.abs(v.scrollTop - y) > 1) { v.scrollTop = y; cnt("top"); }
+  }
+  ["pointerdown", "touchstart", "wheel", "keydown"].forEach((k) => W.addEventListener(k, (e) => { const t = e.target; if (!tch && e.isTrusted && ((k === "keydown" && end) || (t && t.closest && t.closest("#lgv")))) tch = 1; }, { capture: true, passive: true }));
+  D.addEventListener("scroll", (e) => { if (e.target && e.target.id === "lgv") { try { top(); } catch (x) { err("top", x); } } }, true);
   function tick() {
     try {
       if (!D.body) return;
-      if (locked()) { if (D.getElementById("lgv")) { note(); first(); } return; }
+      if (locked()) { if (D.getElementById("lgv")) { note(); first(); top(); } return; }
+      tch = 0; seen = null;
       if (pend) { try { localStorage.setItem(KEY, pend); } catch (e) {  } pend = ""; }
       if (H.classList.contains("rd-ready") && D.readyState === "complete" && !D.getElementById("lgv")) { clearInterval(iv); iv = 0; }
     } catch (e) { err("tick", e); }

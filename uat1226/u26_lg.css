@@ -1,4 +1,6 @@
 
 #lgv .u26-lgn[hidden],#lgv:has(#v95pubNote) .u26-lgn{display:none!important}
-#lgv .u26-lgn{margin:7px 2px 2px!important;font-size:16px!important;line-height:1.6;color:#3B4A60;font-weight:500;text-align:left}
-@media (max-width:700px){#lgv .u26-lgn{font-size:17px!important}}
+#lgv .u26-lgn{margin:7px 0 2px!important;font-size:16px!important;line-height:1.6;color:#3B4A60;font-weight:500;text-align:left}
+
+@media (max-width:700px){#lgv .u26-lgn,html body #lgv#lgv#lgv #r9bLgHint{font-size:16px!important;text-wrap:balance}
+  html:lang(ja) body #lgv#lgv#lgv #r9bLgHint{word-break:auto-phrase;letter-spacing:-.015em!important}}
