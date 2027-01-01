@@ -459,3 +459,5 @@ html.rd:is([lang="en"], [lang="es"]) #well .k-items .k-ig { grid-template-column
 @media (max-width: 759.98px) { html.rd:is([lang="en"], [lang="es"]) #well .k-items .k-ig { grid-template-columns: 108px minmax(0, 1fr); } html.rd:is([lang="en"], [lang="es"]) #well .k-items .k-igh { padding-left: 2px; padding-right: 2px; font-size: 14px; } }
 html.rd:is([lang="en"], [lang="es"]) #rdjny#rdjny#rdjny#rdjny .k-jny-st .k-jny-pc[data-u24z] > b { margin-right: .28em !important; }
 html.rd:is([lang="en"], [lang="es"]) #well .fl25-reg-ct table th::first-letter { text-transform: uppercase; }
+.v103d-note.v103d-note.v103d-note { font-size: 16px !important; }
+@media (max-width: 760px) { .v103d-note.v103d-note.v103d-note { font-size: 17px !important; } }
