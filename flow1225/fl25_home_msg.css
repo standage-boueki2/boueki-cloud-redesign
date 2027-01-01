@@ -1,0 +1,16 @@
+html.rd #pn .fl25m{border:1px solid #BCD0E8;border-radius:12px;padding:12px 16px;margin:12px 0;background:#F4F8FD;color:var(--ink)}
+.fl25m p,.fl25m-o p{margin:0;font-size:16px;line-height:1.7;overflow-wrap:anywhere;color:var(--ink)}
+.fl25m p+p{margin-top:4px}
+.fl25m .b+p{margin-top:14px}
+.fl25m p.w{font-weight:700;color:#A3341C;-webkit-text-fill-color:currentColor}
+.fl25m .b,.fl25m-o .b{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.fl25m .b:first-child{margin-top:0}
+html.rd #pn .fl25m .btn,html.rd #pn .fl25m-o .btn{min-height:46px;font-size:16px!important;padding:10px 18px!important;white-space:normal;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+html.rd #pn .fl25m .fl25-q{margin:0}
+html.rd #dw#dw#dw #pn .fl25m-one ~ .v72rp #v72ok,html.rd #dw#dw#dw #pn .v72rp #v106bRe,html.rd #dw#dw#dw #pn .fl25m-one ~ #bmAI #bmAdvNext,html.rd #dw#dw#dw #pn .fl25m-one ~ .composer #dmRgo:not(.fl25-home-go),html.rd #dw#dw#dw #pn .fl25m-off ~ .composer #dmRgo:not(.fl25-home-go){background:#fff!important;color:#1F2A44!important;-webkit-text-fill-color:#1F2A44!important;border:1px solid #CBD5E1!important;box-shadow:none!important;text-shadow:none!important}
+html.rd #dw#dw#dw #pn .v72rp #v72ok[data-v125aiq="tpl"][disabled]{background:#EEF1F5!important;color:#5B6B82!important;-webkit-text-fill-color:#5B6B82!important;border:1px solid #CBD5E1!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important}
+html.rd #dw#dw#dw #pn .v72rp #v72ok[data-v125aiq="tpl"][disabled] + #v72ins{background:#FD9400!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #FD9400!important;font-weight:700}
+html.rd #dw#dw#dw#dw #pn .fl25m-one ~ .v72rp #v72ok[data-v125aiq="tpl"][disabled] + #v72ins{background:#fff!important;color:#1F2A44!important;-webkit-text-fill-color:#1F2A44!important;border:1px solid #CBD5E1!important}
+html.rd #pn #v75tc:empty{display:none}
+#well .k-cd section.fl25m-cd .k-cddraft,#well .k-cd section.fl25m-cd .k-cdmore,#well .k-cd section.fl25m-cd .k-cdunk,#well .k-cd section.fl25m-cd .k-h .k-tag.or{display:none}
+@media (max-width:820px){.fl25m p,.fl25m-o p,html.rd #pn .fl25m .btn,html.rd #pn .fl25m-o .btn{font-size:17px!important}.fl25m .b .btn,.fl25m-o .b .btn{flex:1 1 100%}}

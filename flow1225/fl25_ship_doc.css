@@ -1,0 +1,24 @@
+#well#well #fl25docOk{margin:14px 0 6px;padding:14px 16px;border:1px solid #f3cf9b;border-radius:14px;background:#fff9f0;display:grid;gap:12px}
+#well#well #fl25docOk .fl25doc-r{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+#well#well #fl25docOk .fl25doc-r>p{margin:0;flex:1 1 100%;font-size:16px!important;line-height:1.6;color:#22304a}
+#well#well #fl25docOk .fl25doc-r>p.fl25doc-ok1{flex:0 1 auto;font-weight:700;color:#14733b}
+#well#well #fl25docOk .btn{min-height:44px;font-size:16px!important}
+#well#well#well .fl25doc-hide{display:none!important}
+#pn .v85doc-chkl.fl25doc-hide0{display:none!important}
+#pn .fl25doc-ed .fl25doc-hide0{display:none!important}
+#pn .fl25doc-ed .fl25doc-g{gap:12px 14px!important}
+#pn .fl25doc-ed .fl25doc-g>label,#pn .fl25doc-ed .fl25doc-l,#pn .fl25doc-ed .fl25doc-w label,#pn .fl25doc-ed #poGrid th{font-size:15px!important;line-height:1.5;color:#3d4a63!important;font-weight:600;-webkit-text-fill-color:currentColor!important}
+#pn .fl25doc-ed .fl25doc-g>label>span{display:block;margin-bottom:4px}
+#pn .fl25doc-ed p.lbl{font-size:18px!important;margin:18px 0 8px!important}
+#pn .fl25doc-ed input.sel{font-size:16px!important;min-height:44px}
+#pn .fl25doc-ed #poEx .rw{display:flex;align-items:center;gap:10px!important;flex-wrap:wrap}
+#pn .fl25doc-ed .fl25doc-l{flex:0 0 250px}
+#pn .fl25doc-ed .fl25doc-w{display:flex;flex-wrap:wrap;gap:8px 18px;flex:1 1 300px}
+#pn .fl25doc-ed .fl25doc-w input{width:120px;margin:0 6px 0 8px}
+#pn .fl25doc-ed .fl25doc-sv{position:sticky;bottom:-16px;z-index:3;background:#fff;border-top:1px solid #dfe6f1;margin:16px -18px -16px!important;padding:12px 18px}
+#fl25docW{margin:10px 0;padding:10px 14px;border-radius:12px;background:#fdecec;color:#9b1c1c;font-size:16px;line-height:1.6}
+@media (max-width:820px){#pn .fl25doc-ed .fl25doc-g{grid-template-columns:minmax(0,1fr)!important}#pn .fl25doc-ed .fl25doc-l{flex:1 1 100%}#pn .fl25doc-ed .fl25doc-g>label,#pn .fl25doc-ed .fl25doc-l,#pn .fl25doc-ed .fl25doc-w label,#pn .fl25doc-ed input.sel{font-size:17px!important}#well#well #fl25docOk .fl25doc-r>p,#fl25docW{font-size:17px!important}#well#well #fl25docOk .btn{flex:1 1 100%}}
+#pn#pn#pn#pn .v85doc-docw .v85doc-paper :is(.v85doc-dl, .v85doc-f, .v85doc-sig, .v85doc-sig *) { font-size: 15px !important; }
+#pn#pn#pn#pn .v85doc-docw .v85doc-paper td, #pn#pn#pn#pn .v85doc-docw .v85doc-paper td * { font-size: 15px !important; }
+#pn#pn#pn#pn .v85doc-docw .v85doc-paper th, #pn#pn#pn#pn .v85doc-docw .v85doc-paper th * { font-size: 14px !important; }
+#well .v68trneedbox .v68trneed > li > small { display: block !important; }

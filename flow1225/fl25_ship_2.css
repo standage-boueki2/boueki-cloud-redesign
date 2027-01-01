@@ -1,0 +1,106 @@
+#well#well#well#well .btn.fl25-ship-sel{background:#e8f1ff!important;color:#003a73!important;border:2px solid #0064bf!important;box-shadow:none!important;text-shadow:none!important;font-weight:800!important;-webkit-text-fill-color:currentColor!important}
+#v110piCard .fl25-ship-nb{display:contents}
+#v110piCard .fl25-ship-nb .btn{min-height:52px!important;font-size:18px!important;font-weight:800!important;padding:11px 24px!important}
+#v110piCard .v110pi-ch{line-height:1.45!important}
+#well#well #v110piCard .btn [data-v121wh="s-see"]{display:inline!important}
+.fl25-ship-left{margin:0!important;padding:14px 16px 14px 34px!important;border-radius:12px;background:#fff7ec;border:1px solid #f1cf9d;color:var(--ink)}
+.fl25-ship-left li{font-size:17px!important;line-height:1.55!important}
+.fl25-ship-left li+li{margin-top:8px}
+.fl25-ship-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0;padding:12px 16px;border-radius:12px;background:#fff7ec;border:1px solid #f1cf9d;color:var(--ink)}
+.fl25-ship-note>span{flex:1 1 320px;font-size:16px;line-height:1.55}
+#well#well .fl25-ship-note .btn{min-height:44px!important;font-size:16px!important}
+#well#well .fl25-ship-send{margin:18px 0 6px;padding:18px;border-radius:14px;background:#f6faff;border:1px solid #bcd6f2;color:var(--ink)}
+#well#well .fl25-ship-h4{margin:0 0 12px!important;font-size:20px!important;line-height:1.4;color:#003a73}
+#well#well .fl25-ship-row{padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+#well#well .fl25-ship-row+.fl25-ship-row{margin-top:12px}
+#well#well .fl25-ship-nx{margin:0 0 14px;padding:14px 16px;border-radius:12px;background:#fff8ee;border:1px solid #f3cf97}
+#well#well .fl25-ship-dt{flex:1 1 100%;margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#fdecea;color:#a11b12;font-size:16px;line-height:1.6;font-weight:700}
+#well#well .fl25-ship-nx p{margin:0 0 10px;font-size:16px;line-height:1.6;font-weight:700;color:#1b2a4a}
+#well#well .fl25-ship-who{margin:0!important;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:17px!important;line-height:1.5}
+#well#well .fl25-ship-who span{font-size:16px!important;overflow-wrap:anywhere}
+#well#well .fl25-ship-docs{margin:4px 0 0!important;font-size:16px!important;line-height:1.55;color:var(--ink-2)}
+#well#well .fl25-ship-sb{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+#well#well .fl25-ship-row .fl25-ship-ok{margin:8px 0 0!important;font-size:16px!important}
+#well#well .fl25-ship-ol{margin:10px 0 0!important;padding-left:26px!important}
+#well#well .fl25-ship-ol li{margin:8px 0!important;font-size:16px!important;line-height:1.6}
+#well#well .fl25-ship-ol .btn{display:inline-flex!important;align-items:center;margin:4px 0 4px 6px;text-decoration:none!important;vertical-align:middle}
+#well#well .fl25-ship-send .btn{min-height:46px!important;font-size:16px!important;padding:9px 18px!important}
+#well#well .fl25-ship-ol .btn{white-space:nowrap!important;justify-content:center;max-width:none!important}
+#well#well .fl25-ship-need{margin:0 0 12px!important;padding:12px 14px;border-radius:12px;background:#fff7ec;border:1px solid #f1cf9d;font-size:16px!important;line-height:1.6;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#well#well .fl25-ship-org{margin:10px 0 0!important;padding:10px 14px;border-radius:10px;background:#fff7ec;border:1px solid #f1cf9d;font-size:16px!important;line-height:1.6;color:var(--ink)}
+#well#well#well #dO .doc .dl{grid-template-columns:fit-content(130px) minmax(0,1fr)!important}
+#well#well#well #dO .doc .dl>span{font-size:15px!important;line-height:1.55!important;overflow-wrap:break-word;min-width:0}
+#well#well#well #dO .doc .dl>span *{font-size:inherit!important}
+#well#well #dO,#well#well #dO .doc{min-width:0;max-width:100%}
+#well#well #dO .doc{overflow-x:auto}
+#well#well#well #dO .doc th{white-space:normal!important;font-size:14px!important;line-height:1.4!important}
+#well#well#well #dO .doc th,#well#well#well #dO .doc td{padding:8px 6px!important}
+#well#well#well #dO .doc td{font-size:15px!important;line-height:1.5!important;overflow-wrap:break-word}
+@media (min-width:1200px){
+  #well#well .g2.fl25-ship-g2{display:block!important}
+  #well#well .g2.fl25-ship-g2>*{margin-bottom:18px}
+  #well#well #sec-2.fl25-ship-s2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(430px,500px);column-gap:24px;grid-template-rows:repeat(30,min-content) 1fr;align-items:start}
+  #well#well #sec-2.fl25-ship-s2>*{grid-column:1;min-width:0}
+  #well#well #sec-2.fl25-ship-s2>#dO{grid-column:2;grid-row:1/-1;align-self:start}
+  #well#well #sec-2.fl25-ship-s2>#dO.fl25-ship-stick{position:sticky;top:76px}
+}
+@media (min-width:1000px){
+  #well#well #v85doc.fl25-ship-list .v85doc-row{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  #well#well #v85doc.fl25-ship-list .v85doc-rm{display:contents!important}
+  #well#well #v85doc.fl25-ship-list .v85doc-rm>b{flex:1 1 250px;min-width:0}
+}
+#pn#pn .v101d-win .fl25-ship-lead{font-size:16px!important}
+#pn#pn .fl25-ship-chip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#e3effb;color:#003a73;font-size:14px;font-weight:800;line-height:1.5;white-space:nowrap}
+#pn#pn [data-v101-deal-win="route"] .v101d-rl{display:flex!important;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:16px 18px!important;max-width:900px}
+#pn#pn [data-v101-deal-win="route"] .v101d-rln{flex:1 1 100%;min-width:0;max-width:none!important}
+#pn#pn [data-v101-deal-win="route"] .v101d-rln *{font-size:16px!important;line-height:1.5!important}
+#pn#pn [data-v101-deal-win="route"] .v101d-rln b{font-size:18px!important}
+#pn#pn [data-v101-deal-win="route"] .v101d-rr{display:flex!important;flex-wrap:wrap;gap:10px}
+#pn#pn [data-v101-deal-win="route"] .v101d-rr label{display:inline-flex!important;align-items:center;gap:8px;min-height:48px;padding:6px 16px!important;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:17px!important;line-height:1.4;cursor:pointer}
+#pn#pn [data-v101-deal-win="route"] .v101d-rr label *{font-size:17px!important}
+#pn#pn [data-v101-deal-win="route"] .v101d-rr input{width:20px;height:20px;margin:0}
+#pn#pn [data-v101-deal-win="route"] .v101d-rr label.fl25-ship-reco{border:2px solid #0064bf!important}
+#pn#pn [data-v101-deal-win="route"] .fl25-ship-chip{margin-left:2px;font-size:15px!important}
+#pn#pn [data-v101-deal-win="route"] .btn{min-height:48px!important;font-size:16px!important}
+#pn#pn .fl25-ship-why{flex:1 1 100%;margin:0!important;font-size:16px!important;line-height:1.55;color:var(--ink)}
+#pn#pn .fl25-ship-q .v101d-f label>span,#pn#pn .fl25-ship-q .v101d-f>span,#pn#pn .fl25-ship-q label>span{font-size:16px!important;line-height:1.45!important}
+#pn#pn .fl25-ship-q .btn{min-height:46px!important;font-size:16px!important}
+#pn#pn#pn#pn [data-v101-deal-win="quote"] :is(p,li,summary,textarea,input,select,.v127b-ask):not([data-fl25u]),#pn#pn#pn#pn [data-v101-deal-win="quote"] :is(p,li,summary,.v127b-ask):not([data-fl25u]) :not(.btn):not([data-fl25u]){font-size:16px!important;line-height:1.55}
+html[data-fl25scr] #well#well :is(.btn,.z7u-winbtn,button.q){min-height:44px}
+html[data-fl25scr] #well#well#well :is(input.sel,select.sel){min-height:44px!important}
+html[data-fl25scr] #well#well #v85doc summary{padding-top:9px;padding-bottom:9px}
+html[data-fl25fs] #well#well .v113pi-sn.v113pi-sn,html[data-fl25fs] #well#well .v113pi-sp.v113pi-sp,html[data-fl25fs] #well#well .v113pi-li.v113pi-li,html[data-fl25fs] #well#well .v113pi-ok.v113pi-ok,html[data-fl25fs] #well#well .v113pi-cl.v113pi-cl,html[data-fl25fs] #well#well .v56docdiff .k-qline,html[data-fl25fs] #well#well .v56docdiff .k-qline *{font-size:14.5px!important}
+#well#well#well #fl25sPlanBox input{min-height:46px!important}
+#well#well#well#well #v107o :is(.v107o-pays,.v107o-paid,.v107o-tot,.v107o-sub),#well#well#well#well #v107o :is(.v107o-pays,.v107o-paid,.v107o-tot,.v107o-sub) :not(option){font-size:16px!important;line-height:1.5!important}
+#well#well#well#well #v107o :is(#corpSetBtn,.v107o-pays .btn,.v107o-paid .btn){min-height:44px!important;height:auto!important;font-size:16px!important;padding:8px 14px!important}
+#well#well#well#well #v107o .v107o-pays input{min-height:44px!important}
+#well#well#well#well .btn:is(.fl25-ship-w,.fl25-ship-m),#pn#pn#pn#pn .btn:is(.fl25-ship-w,.fl25-ship-m),#v33sheet#v33sheet .btn:is(.fl25-ship-w,.fl25-ship-m){transition:none!important}
+html.mn.mn.mn.mn-calm #well#well#well#well#well .btn.fl25-ship-w[data-mn1][data-mn1]{background:#fff!important;border:1px solid var(--mn-sel-line,#A9C3EA)!important;text-shadow:none!important;color:var(--mn-link,#174F9E)!important;-webkit-text-fill-color:currentColor!important;font-weight:500!important}
+html.mn.mn.mn.mn-calm #well#well#well#well#well .btn.fl25-ship-w[data-mn1][data-mn1] *{color:inherit!important;text-shadow:none!important;font-weight:500!important}
+html.mn.mn.mn.mn-calm #well#well#well#well#well #v110piCard .fl25-ship-nb .btn:not(.g,.fl25-ship-w){background:var(--mn-fill,#FD9400)!important;border:1px solid var(--mn-fill,#FD9400)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:var(--mn-ts)!important;font-weight:700!important}
+html.mn.mn.mn.mn-calm #well#well#well#well#well #v110piCard .fl25-ship-nb .btn:not(.g,.fl25-ship-w) *{color:inherit!important;font-weight:700!important}
+@media (max-width:760px){
+  html[data-fl25fs] #well#well#well#well#well>:is(.c,.g2,section) :is(a,abbr,b,button,dd,div,dt,h4,input,label,li,p,select,small,span,summary,textarea,time):not(:is(h1 *,h2 *,h3 *,.k-q,.v107o-n,.fl25-ship-nb *,.fl25-ship-send *,.v114o,.k-termhint,.k-termhint *,#dO .doc table *,#dO .doc .dl,#dO .doc .dl *)),html[data-fl25fs] #well#well#well#well#well :is(h2,h3) :is(small,small *),html[data-fl25fs] #well#well#well#well#well>.v108zud-st,html[data-fl25fs] #well#well#well#well#well>:is(.z7u-winbar,.v33note) :is(.z7u-winbtn,.btn),html[data-fl25fs] #well#well#well#well#well>.v108zud-st *{font-size:max(17px,1em)!important}
+  html[data-fl25fs] #well#well#well#well#well .v107o-n{font-size:15px!important}
+  html[data-fl25fs] #well#well#well #sec-2 #dO{width:calc(100% + 28px)!important;max-width:none!important;margin-left:-14px!important;margin-right:-14px!important}
+  html[data-fl25fs] #well#well#well #dO .doc{padding-left:8px!important;padding-right:8px!important}
+  html[data-fl25fs] #well#well#well #dO .doc table :is(th,td){padding-left:3px!important;padding-right:3px!important}
+  html[data-fl25fs] #well#well#well :is(.c,.g2,section) .btn{white-space:normal;max-width:100%}
+  .fl25-ship-left li,#well#well .fl25-ship-nx p,#well#well .fl25-ship-dt,.fl25-ship-note>span,#well#well .fl25-ship-who,#well#well .fl25-ship-who span,#well#well .fl25-ship-docs,#well#well .fl25-ship-ol li,#well#well .fl25-ship-need,#well#well .fl25-ship-org,#well#well .fl25-ship-row .fl25-ship-ok,#well#well .fl25-ship-send .btn,#well#well .fl25-ship-note .btn{font-size:17px!important}
+  #well#well .fl25-ship-send{padding:14px}
+  #well#well .fl25-ship-sb .btn,#well#well .fl25-ship-ol .btn,#well#well .fl25-ship-need .btn,#well#well .fl25-ship-note .btn{width:100%;margin-left:0}
+  #v110piCard .fl25-ship-nb .btn{width:100%}
+  #pn#pn#pn#pn [data-v101-deal-win="quote"] :is(p,li,summary,textarea,input,select,.v127b-ask):not([data-fl25u]),#pn#pn#pn#pn [data-v101-deal-win="quote"] :is(p,li,summary,.v127b-ask):not([data-fl25u]) :not(.btn):not([data-fl25u]){font-size:17px!important}
+  #well#well#well#well #v107o :is(.v107o-pays,.v107o-paid,.v107o-tot,.v107o-sub),#well#well#well#well #v107o :is(.v107o-pays,.v107o-paid,.v107o-tot,.v107o-sub) :not(option),#well#well#well#well #v107o :is(#corpSetBtn,.v107o-pays .btn,.v107o-paid .btn){font-size:17px!important}
+  #pn#pn .v101d-win .fl25-ship-lead,#pn#pn .fl25-ship-why,#pn#pn .fl25-ship-q .v101d-f label>span,#pn#pn .fl25-ship-q label>span,#pn#pn .fl25-ship-q .btn{font-size:17px!important}
+}
+.fl25-ship-note > .fl25inco-b { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width:600px){
+  html.rd #well#well#well .fl25-ship-tr{flex-wrap:nowrap!important;max-width:100%!important;gap:4px!important}
+  html.rd #well#well#well .fl25-ship-tr>[data-shiptab]{flex:0 1 auto!important;min-width:0!important;white-space:normal!important;text-align:left!important}
+  html.rd #well#well#well .fl25-ship-tr>:not([data-shiptab]){flex:none!important}
+  html.mn.mn-ja #well#well#well#well .btn[data-mn-t]{--mn-tf:17px}
+}
+html.mn.mn-row #well#well#well>.v107o-one.fl25-ship-up{order:-4}
+#well#well#well#well .v107o-one-b.fl25-ship-m:not(#_):not(._){background:var(--mn-fill,#fd9400)!important;border-radius:12px!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:800!important;transition:none!important}
+html #v85doc.fl25-wish #v92r5a-etd { display: none !important; }

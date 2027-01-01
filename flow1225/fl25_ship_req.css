@@ -1,0 +1,23 @@
+#pn #fl25req { margin: 0 0 16px; padding: 16px 18px; border: 1px solid #cfe0f5; border-radius: 14px; background: #f5f9ff; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; color: var(--ink); }
+#pn #fl25req > p { flex: 1 1 100%; margin: 0; font-size: 16px; line-height: 1.6; }
+#pn #fl25req .fl25req-f { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px; margin: 0; padding: 0; border: 0; min-width: 0; font-size: 16px; }
+#pn #fl25req .fl25req-f > legend, #pn #fl25req .fl25req-l > span { padding: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
+#pn #fl25req .fl25req-l { display: grid; gap: 4px; }
+#pn #fl25req .fl25req-l .sel { min-height: 44px; width: 210px; font-size: 16px; }
+#pn #fl25req .fl25req-ra { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; line-height: 1.5; cursor: pointer; }
+#pn #fl25req fieldset .fl25req-ra { flex: 1 1 100%; }
+#pn #fl25req fieldset.fl25req-in .fl25req-ra { flex: 0 1 auto; }
+#pn #fl25req fieldset.fl25req-in > legend { flex: 1 1 100%; }
+#pn #fl25req .fl25req-ra input { flex: none; width: 20px; height: 20px; margin: 0; }
+#pn #fl25req .fl25req-m { flex: 1 1 100%; margin: 4px 0 0; font-size: 16px; color: #b42318; font-weight: 700; }
+#pn #fl25req a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
+#pn #fl25req .btn { min-height: 44px; font-size: 16px; }
+#well#well .fl25req-soo > span:last-child { overflow-wrap: anywhere; }
+#well#well .fl25req-lic :is([data-v107-lic], [data-v108zudok]) { display: none !important; }
+@media (min-width: 1000px) { #well#well #v85doc.fl25-ship-list .fl25req-lt { flex: 0 1 300px; min-width: 0; } }
+#well#well #v85doc .fl25req-how { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
+@media (max-width: 600px) {
+  #pn #fl25req > p, #pn #fl25req .fl25req-f, #pn #fl25req .fl25req-f > legend, #pn #fl25req .fl25req-l > span, #pn #fl25req .fl25req-l .sel, #pn #fl25req .fl25req-ra, #pn #fl25req .fl25req-m, #pn #fl25req a, #pn #fl25req .btn { font-size: 17px !important; }
+  #well#well #v85doc .fl25req-how { font-size: 17px; }
+  #pn #fl25req .btn, #pn #fl25req .fl25req-l, #pn #fl25req .fl25req-l .sel { width: 100%; }
+}

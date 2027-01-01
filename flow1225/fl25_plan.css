@@ -1,0 +1,14 @@
+html.rd.fl25n .v129 .v129-tw table { min-width: 0; }
+html.rd.fl25n .v129 .v129-tw :is(th, td) { min-width: 0; overflow-wrap: break-word; line-height: 1.55; }
+html.rd.fl25n .v129 .v129-tw tr > :first-child { min-width: 5.5em; }
+html.rd.fl25n .v129 .v129-tw tr > :first-child:nth-last-child(n+5),
+html.rd.fl25n .v129 .v129-tw tr > :first-child:nth-last-child(n+5) ~ * { min-width: 130px; }
+html.rd.fl25n.fl25n #well#well .v129 .v129-tw :is(th, td, td *, th *) { font-size: 16px !important; }
+html.rd.fl25n.fl25n #well#well .v129 .v129-ix :is(i, span) { font-size: 16px !important; }
+@media (max-width: 600px) {
+  html.rd.fl25n .v129 .v129-tw :is(th, td) { padding: 9px 8px; }
+  html.rd.fl25n .v129 .v129-tw tr > :first-child:nth-last-child(n+4),
+  html.rd.fl25n .v129 .v129-tw tr > :first-child:nth-last-child(n+4) ~ * { min-width: 120px; }
+  html.rd.fl25n.fl25n #well#well .v129 .v129-tw :is(th, td, td *, th *) { font-size: 17px !important; }
+  html.rd.fl25n.fl25n #well#well .v129 :is(.v129-ul li, .v129-ul a, .v129-ul b, .v129-s, .v129-lead, .v129-op span, .v129-l, .v129-ix i, .v129-ix span, .v129-item > span, .v129-fs legend, .v129-ng) { font-size: 17px !important; }
+}

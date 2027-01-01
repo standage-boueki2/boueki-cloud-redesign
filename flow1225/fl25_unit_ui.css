@@ -1,0 +1,33 @@
+.fl25u { font-size: 16px; line-height: 1.6; color: #1F2937; overflow-wrap: anywhere; }
+.fl25u[data-fl25u] { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0; padding: 12px 16px; border-radius: 12px; border: 1px solid #D5E0EC; background: #F5F9FD; }
+.v101d-f > .fl25u[data-fl25u] { grid-column: 1 / -1; margin: 2px 0; }
+.fl25u.fl25u-sum { font-size: 17px; font-variant-numeric: tabular-nums; }
+.fl25u.fl25u-sum:not(.fl25u-ask) { gap: 4px 8px; }
+.fl25u.fl25u-ask[data-fl25u] { border-color: #F2C27A; background: #FFF9EF; }
+.fl25u.fl25u-warn[data-fl25u], p.v107o-warn.fl25u-warn { border-color: #F2C27A; background: #FFF9EF; }
+.fl25u > span:first-child { flex: 1 1 320px; min-width: 0; }
+.fl25u.fl25u-sum > span:first-child { flex: 0 1 auto; }
+.fl25u.fl25u-sum > span.fl25u-l { flex: 1 1 100%; }
+.fl25u-b { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fl25u button.btn, p.v107o-warn.fl25u button.btn, .fl25u-mini.btn, .v101d-win button.btn { min-height: 44px !important; padding: 8px 16px; }
+.fl25u button.btn, p.v107o-warn.fl25u button.btn, .fl25u-mini.btn { font-size: 16px !important; }
+.fl25u input.sel { width: 110px; min-height: 44px; font-size: 16px; text-align: right; }
+p.v107o-warn.fl25u { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; border-radius: 12px; }
+@media (max-width: 720px) {
+  .fl25u, .fl25u input.sel { font-size: 17px; }
+  .fl25u button.btn, p.v107o-warn.fl25u button.btn, .fl25u-mini.btn { font-size: 17px !important; }
+  .fl25u[data-fl25u] { padding: 12px; }
+  .fl25u > span:first-child { flex-basis: 100%; }
+  .fl25u-b { width: 100%; }
+  .fl25u-b > button.btn { flex: 1 1 140px; }
+}
+.v101d-win .v101d-f label, .v101d-win .v101d-f legend { font-size: 16px; }
+.v101d-win button.btn, .v101d-win .v101d-item, .v101d-win .v101d-sum, .v101d-win .v101d-miss, .v101d-win .v101d-src, .v101d-win .v101d-ok, .v101d-win .v101d-ok b { font-size: 16px !important; }
+.v101d-win .v101d-f input:not([type=radio]):not([type=checkbox]), .v101d-win .v101d-f select, .v101d-win .v101d-f textarea { font-size: 16px; min-height: 44px; }
+@media (max-width: 720px) { .v101d-win button.btn, .v101d-win .v101d-item, .v101d-win .v101d-sum, .v101d-win .v101d-miss, .v101d-win .v101d-src, .v101d-win .v101d-ok, .v101d-win .v101d-ok b, .v101d-win .v101d-f label, .v101d-win .v101d-f legend, .v101d-win .v101d-f input:not([type=radio]):not([type=checkbox]), .v101d-win .v101d-f select, .v101d-win .v101d-f textarea { font-size: 17px !important; } }
+:is(#pn#pn, #well#well) .v56docdiff, :is(#pn#pn, #well#well) .v56docdiff :is(b, span, p, li, label, .nn) { font-size: 16px !important; line-height: 1.6; }
+@media (max-width: 819px) { :is(#pn#pn, #well#well) .v56docdiff, :is(#pn#pn, #well#well) .v56docdiff :is(b, span, p, li, label, .nn) { font-size: 17px !important; } }
+.fl25px-same { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0; padding: 12px 16px; border: 1px solid #D5E0EC; border-radius: 12px; background: #F5F9FD; }
+#pn .fl25px-same > p { flex: 1 1 300px; min-width: 0; margin: 0; font-size: 16px; line-height: 1.6; color: #1F2937; }
+#pn .fl25px-same > .btn { min-height: 44px; font-size: 16px; }
+.fl25px-same.ok { border-color: #BFE3CD; background: #F2FAF5; }

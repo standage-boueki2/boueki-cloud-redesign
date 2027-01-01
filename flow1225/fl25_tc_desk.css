@@ -1,0 +1,28 @@
+html.rd.fl25tk #well#well#well#well#well > .z6-one{display:none !important}
+html.rd.fl25tk #well#well .v75desk{grid-template-columns:300px minmax(0,1fr);gap:16px}
+html.rd.fl25tk #well#well .v75desk > *{min-width:0}
+html.rd.fl25tk #well#well .v75desk .v75det{overflow-wrap:anywhere}
+html.rd.fl25tk #well#well .v75desk :is(p,span,li,td,th,pre,b,summary,textarea,input,select,button){font-size:16px !important}
+html.rd.fl25tk #well#well .v75desk :is(.v75sub,.v75st,.p.on){font-size:15px !important}
+html.rd.fl25tk #well#well .v75desk .v75row{gap:4px;padding:12px;line-height:1.5}
+html.rd.fl25tk #well#well .v75desk .th-seg{display:flex;width:100%}
+html.rd.fl25tk #well#well .v75desk .th-seg button{flex:1 1 auto;min-height:44px;padding:4px 8px;white-space:nowrap;border-radius:999px}
+html.rd.fl25tk #well#well .v75desk .btn,html.rd.fl25tk #well#well .v75desk .v75sug .q,html.rd.fl25tk #well#well .v75desk select,html.rd.fl25tk #well#well .v75desk input{min-height:44px}
+html.rd.fl25tk #well#well .v75desk .v75asg{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+html.rd.fl25tk #well#well .v75desk .v75asg select{flex:0 1 190px;min-width:0}
+html.rd.fl25tk #well#well .v75desk .v75sec{padding:14px 0}
+html.rd.fl25tk #well#well .v75desk .v75sec > summary{font-size:18px !important;margin-bottom:8px}
+html.rd.fl25tk #well#well .v75desk .fl25tk-talk{border:1px solid var(--v110-stg-line,#bfe5cd);background:var(--v110-stg-soft,#e9f7ef);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+html.rd.fl25tk #well#well .v75desk .fl25tk-talk .v75b{background:#fff}
+html.rd.fl25tk #well#well .v75desk .fl25tk-talk .v75ask{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+html.rd.fl25tk #well#well .v75desk .fl25tk-talk .v75ask textarea{flex:1 1 100%;min-height:92px;line-height:1.6}
+html.rd.fl25tk #well#well .v75desk .v75kv th{width:32%}
+html.rd #rdside .fl25tk-side .fl25tk-n{margin-left:auto;min-width:26px;padding:1px 8px;border-radius:999px;background:var(--rd-crit,#c62828);color:#fff;font-size:15px;text-align:center}
+@media (max-width:900px){
+  html.rd.fl25tk #well#well .v75desk{grid-template-columns:minmax(0,1fr)}
+  html.rd.fl25tk #well#well .v75desk :is(p,span,li,td,th,pre,b,summary,textarea,input,select,button){font-size:17px !important}
+  html.rd.fl25tk #well#well .v75desk :is(.v75sub,.v75st,.p.on){font-size:15px !important}
+}
+#v1811ov .fl25tk-reg{margin:16px 0 0}
+#v1811ov .fl25tk-reg .btn{min-height:52px;padding:10px 26px;font-size:18px}
+@media (max-width:900px){#v1811ov .fl25tk-reg .btn{width:100%}}

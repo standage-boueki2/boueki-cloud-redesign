@@ -1,0 +1,11 @@
+.fl25fin-p{margin:0!important;font-size:17px!important;line-height:1.7!important;color:var(--ink)}
+.fl25fin-l{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:10px}
+.fl25fin-l li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.fl25fin-l li.ok{background:#f1faf4;border-color:#bfe3cb}
+.fl25fin-l .t{flex:1 1 220px;min-width:0}
+.fl25fin-l .t b{display:block;font-size:17px;line-height:1.5}
+.fl25fin-l .t small{display:block;margin-top:2px;font-size:16px!important;line-height:1.5;color:#4a5876}
+.fl25fin-l li.ok .t b{color:#146c3a}
+html[data-fl25fs] #well#well#well#well #v107s li.now small,html[data-fl25fs] #well#well#well#well #v107s li.now small :not(button,button *){font-size:16px!important;line-height:1.55!important}
+#well#well .fl25-ship-dt.fl25fin-i{background:#eaf3ff;color:#123e75}
+@media (max-width:820px){.fl25fin-l .t small{font-size:17px!important}.fl25fin-l .btn{flex:1 1 100%}}

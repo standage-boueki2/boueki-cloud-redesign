@@ -1,0 +1,5 @@
+#v33sheet#v33sheet #fl25thxT { min-height: min(410px, 53vh) !important; line-height: 1.6; resize: vertical; white-space: pre-wrap; }
+#v33sheet#v33sheet #fl25thxF > .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-decoration: none; }
+@media (max-width: 819px) {
+  #v33sheet#v33sheet #fl25thxF > .btn { flex: 1 1 100%; }
+}
