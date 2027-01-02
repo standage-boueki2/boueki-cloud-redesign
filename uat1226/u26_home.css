@@ -326,7 +326,7 @@ html.rd.mn.mn-in:is(:lang(en),:lang(es)) #rdjny#rdjny#rdjny#rdjny > .v118jb .v11
 
 html.rd.u26-ui #rdjny .k-jny-pc.v90u{white-space:pre}
 html.rd.u26-ui:lang(es) #rdjny .k-jny-pc.v90u{white-space:normal!important}
-html.rd.u26-ui:lang(es) #rdjny .k-jny-pc.v90u > b:first-child{margin-right:.3em}
+html.rd.u26-ui:is(:lang(es),:lang(en)) #rdjny .k-jny-pc > b:first-child{margin-right:.3em}
 
 html.u26-low.u26-low.u26-low.u26-low.u26-low:is(:lang(en),:lang(es)):not(.v127g-scr.u26-w12) #rdjny#rdjny .k-jny-li{min-width:min-content!important}
 html.u26-low.u26-low.u26-low.u26-low.u26-low:is(:lang(en),:lang(es)):not(.v127g-scr.u26-w12) #rdjny#rdjny .k-jny-st{padding-left:2px!important;padding-right:2px!important}
@@ -375,3 +375,16 @@ html.rd.dz.u26-h:lang(ja) #dznext#dznext :is(h2,h3,p,small){word-break:auto-phra
 @media (min-width:760px) and (max-width:1439.98px){
   html.rd.u26-h.mn.mn-calm.mn-ship.mn-ja.mn-wd:not(.mn-f) #v57demobar#v57demobar#v57demobar>b::after{content:"見本：変更はこの PC だけ。ログアウトで消えます"!important}
 }
+
+html.u26-run5 #rdjny#rdjny#rdjny#rdjny#rdjny .k-jny-st.k-jny-st[data-jnys="4"] > :is(.k-jny-pc,.v110b-mk,.k-jny-gapb){display:none!important}
+html.u26-run5 #rdjny .k-jny-det.u26-d5 .k-jny-dp,html.u26-run5 #rdjny .k-jny-det.u26-d5 .k-jny-ok > svg{display:none!important}
+
+html.mn.u26-run5:is(.mn-in,.mn-home) #rdjny#rdjny#rdjny#rdjny .k-jny-li.u26-past::after{background:#A9DBC0!important}
+
+html.v114h-ja :is(#well,#rdjny) .v114o[style*="font-size"]:not(.v112n-jall .v114o){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+
+html.rd.dz.v126f-busy #dznext .dz-next-in > *,html.rd.dz.v126f-busy #dznext .dz-next-h span{visibility:hidden!important}
+html.rd.dz.v126f-busy #dznext .dz-next-in::after{content:"読み込んでいます";position:absolute;left:24px;top:24px;color:#55637A;font-size:17px;line-height:1.6}
+html.rd.dz.v126f-busy:lang(en) #dznext .dz-next-in::after{content:"Loading"}
+html.rd.dz.v126f-busy:lang(zh) #dznext .dz-next-in::after{content:"正在加载"}
+html.rd.dz.v126f-busy:lang(es) #dznext .dz-next-in::after{content:"Cargando"}

@@ -44,7 +44,7 @@
   if (V.__u26) return;
   V.__u26 = 1; V.ver = "u26 way"; V.err = null; V.n = {};
   if (V.sw == null) V.sw = true;
-  V.opt = Object.assign({ top: true, fit1: true, pi: true, row: true, task: true, step: true, must: true, stepwin: true, band: true, ctyx: true, hear: true, mine: true, mix: true, note: true, chat: true, pin: true, cfh: true, head: true, land: true, pack: true }, V.opt || {});
+  V.opt = Object.assign({ top: true, fit1: true, pi: true, row: true, task: true, step: true, must: true, stepwin: true, band: true, ctyx: true, hear: true, mine: true, mix: true, note: true, chat: true, pin: true, cfh: true, head: true, land: true, pack: true, once: true, real: true, card: true }, V.opt || {});
   const on = (k) => V.sw !== false && (!k || V.opt[k] !== false);
   const err = (w, e) => { V.err = w + "：" + String((e && e.message) || e).slice(0, 200); };
   const cnt = (k) => { V.n[k] = (V.n[k] || 0) + 1; };
@@ -1006,4 +1006,77 @@
   wrap("d30AddFile", (o) => function (f) { const a = on() && f && typeof f === "object" ? FK.get(f) : null; return a && !K.shown(a.k) && Z.kept(a.k) ? during(a, () => o.apply(this, arguments)) : o.apply(this, arguments); });
 
   wrap("aiAttSet", (o) => function (L) { const a = on() ? ask() : null, f = L && L[0], p = o.apply(this, arguments); return a && f && is(p) ? p.then((r) => { if (!K.shown(a.k) && AIATT && AIATT.name === f.name) { W.aiAttClear(); Z.say("gone", "todayRunIngest", a.k); } return r; }) : p; });
+})();
+
+
+
+(function () {
+  "use strict";
+  const W = window, V = W.U26WAY, la = W.llmAsk;
+  if (!V || V.__card || typeof la !== "function" || typeof AIT === "undefined") return;
+  V.__card = 1;
+  const RUN = [], busy = () => !!((typeof AI18N !== "undefined" && AI18N && AI18N.busy) || (typeof MSG18 !== "undefined" && MSG18 && MSG18.busy)), err = (e) => { V.err = "card：" + String((e && e.message) || e).slice(0, 200); };
+  W.llmAsk = V.copyKeys(la, function (q, m, o) {
+    const b = V.sw !== false && V.opt.card !== false && !(o && (o.bg || o.task === "translate")) && busy(), n = AIT.n, p = la.apply(this, arguments);
+    if (b && AIT.n === n && p && typeof p.then === "function" && [W.aiThinkLabel, W.aiThinkStart, W.aiThinkEnd].every((f) => typeof f === "function")) try {
+      const r = { l: String(W.aiThinkLabel(q, o)), id: null, off: 0 }, end = (ok) => { const i = RUN.indexOf(r); if (i >= 0) RUN.splice(i, 1); if (!r.off) W.aiThinkEnd(r.id, ok); };
+      r.id = W.aiThinkStart(r.l, ""); RUN.push(r); V.n.card = (V.n.card || 0) + 1; p.then(() => end(true), () => end(false));
+    } catch (e) { err(e); }
+    return p;
+  });
+
+  const s0 = W.aiThinkStart;
+  if (typeof s0 === "function") W.aiThinkStart = V.copyKeys(s0, function (l) {
+    const id = s0.apply(this, arguments);
+    try { const r = RUN.find((x) => !x.off && x.id != null && x.l === String(l)); if (r && typeof id !== "string") { r.off = 1; AIT.items = AIT.items.filter((x) => x.id !== r.id); if (typeof W.aiThinkPaint === "function") W.aiThinkPaint(); } } catch (e) { err(e); }
+    return id;
+  });
+})();
+
+
+
+(function () {
+  "use strict";
+  const W = window, V = W.U26WAY, la = W.llmAsk;
+  if (!V || !V.k || V.__once || typeof la !== "function") return;
+  V.__once = 1;
+  const RUN = new Map(), M = V.k.M; let clk = 0;
+  W.addEventListener("click", () => { clk = 1; setTimeout(() => { clk = 0; }, 0); }, true);
+  W.addEventListener("click", () => { clk = 0; });
+  function key(q, m, o) {
+    if (typeof q !== "string") return ""; const r = {}, a = (o && o.att) || null; if (a && typeof a.b64 !== "string") return "";
+    for (const n of Object.keys(o || {}).sort()) { const v = o[n]; if (n === "att") continue; if (typeof v === "function" || (v && typeof v === "object")) return ""; r[n] = v; }
+    let c = ""; try { c = [(TEN && TEN.item) || "", (D && D.item) || "", typeof I18N === "undefined" ? "" : I18N.lang, typeof WEBON === "undefined" ? "" : WEBON].join("|"); } catch (e) { return ""; }
+    return [c, m, JSON.stringify(r), a ? [a.mime, a.b64.length, a.b64.slice(-80)].join() : "", q].join("\u0001").replace(/(<<<外の文(?:（データ）|ここまで) ?#)\w{8}/g, "$1");
+  }
+  W.llmAsk = V.copyKeys(la, function (q, m, o) {
+    let k = ""; try { if (clk && V.sw !== false && V.opt.once !== false) k = key(q, m, o); } catch (e) { V.err = "once：" + String((e && e.message) || e).slice(0, 200); }
+    const h = k && RUN.get(k);
+    if (h) {
+      V.n.once = (V.n.once || 0) + 1;
+      if (Date.now() - h.at > 700 && typeof W.toast === "function") W.toast(M("いま、AIが作っています。終わるまで、このままお待ちください", "The AI is already working on this. Please wait", "AI正在处理，请稍候", "La IA ya está trabajando en ello. Espere un momento"));
+      return h.p.then((x) => (x && typeof x === "object" ? Object.assign({}, x) : x));
+    }
+    const p = la.apply(this, arguments); if (!k || !p || typeof p.then !== "function") return p;
+    const r = { p, at: Date.now() }, off = () => { if (RUN.get(k) === r) RUN.delete(k); }; RUN.set(k, r); p.then(off, off); return p;
+  });
+})();
+
+
+
+
+(function () {
+  "use strict";
+  const V = window.U26WAY, Q = window.V119AIQ;
+  if (!V || V.__real || !Q || !Q.opt || typeof V92AI_FAILC === "undefined") return;
+  V.__real = 1;
+  const F = V92AI_FAILC, OWN = /貴社の登録データをもとに回答|based on your registered data/gi, ALT = /登録データ|内蔵エンジン|上限のため|該当する情報が見つかりませんでした|操作ガイド|ガイドから|registered data|built-in/i, d0 = Object.getOwnPropertyDescriptor(Q.opt, "reg");
+  if (d0 && !d0.configurable) return;
+  let reg = Q.opt.reg, now = 0;
+  F.test = function (c) {
+    const r = RegExp.prototype.test.call(this, c);
+    if (!r) { const s = String(c == null ? "" : c), t = s.replace(OWN, ""); if (t !== s && /AI/.test(t) && !ALT.test(t)) { now = 1; Promise.resolve().then(() => { now = 0; }); } }
+    return r;
+  };
+  Object.defineProperty(Q.opt, "reg", { configurable: true, enumerable: true, get: () => { if (!now || V.sw === false || V.opt.real === false) return reg; V.n.real = (V.n.real || 0) + 1; return false; }, set: (v) => { reg = v; } });
 })();

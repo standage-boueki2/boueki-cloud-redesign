@@ -152,6 +152,7 @@
 
 
   let LAST = null, FROM = null;
+  const tname = (s) => { try { if (LI() && W.U26TR && typeof W.U26TR.put === "function") { const x = W.U26TR.put(s); if (x && x !== s) return String(x).replace(/\s*[（(][^（）()]*[）)]\s*$/, "").trim(); } } catch (e) {  } return short(s); };
   const short = (s) => { const a = String(s).replace(/[（(][^（）()]*[）)]/g, "").trim(); if (a.length <= 16) return a; const w = a.split(/[\s　]+/); let r = ""; for (const x of w) { if (r && (r + " " + x).length > 16) break; r = r ? r + " " + x : x; } return r.slice(0, 18); };
   const note = () => { if (sp() || W.innerWidth <= 600) return; const k = key(); if (!k) return; LAST = { k, item: item(), y: Math.round(W.scrollY), nm: txt(Dc.querySelector("#well h1")), li: LI() }; };
   let st = 0, nt = 0;
@@ -164,7 +165,7 @@
   function back(m) {
     const S = MOB(); if (!FROM || !S || !S.st || S.st.det || FROM.item !== item() || m.querySelector(".u26-spback")) return;
     const box = mk("div", "u26-spback"), b = mk("button", ""), s = mk("span", ""); b.appendChild(mk("i", "", "←"));
-    s.appendChild(mk("b", "", M("さっきの画面に戻る", "Back to where you were", "返回刚才的页面", "Volver a donde estaba"))); s.appendChild(mk("small", "", [FROM.li === LI() ? FROM.nm : "", short(FROM.item)].filter(Boolean).join("／")));
+    s.appendChild(mk("b", "", M("さっきの画面に戻る", "Back to where you were", "返回刚才的页面", "Volver a donde estaba"))); s.appendChild(mk("small", "", [FROM.li === LI() ? FROM.nm : "", tname(FROM.item)].filter(Boolean).join("／")));
     const k = FROM.k; b.appendChild(s); b.addEventListener("click", () => { cnt("backgo"); try { S.toPC(false); if (k && k !== key()) W.RDX.goKey(k); } catch (e) { err("back", e); } });
     box.appendChild(b); m.prepend(box);
   }

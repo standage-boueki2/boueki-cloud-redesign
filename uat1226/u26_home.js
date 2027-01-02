@@ -14,6 +14,8 @@
 
 
 
+
+
 (function () {
   "use strict";
   const W = window, D = document, H = D.documentElement;
@@ -22,7 +24,7 @@
   if (V.__on) return;
   V.__on = 1;
   if (V.sw == null) V.sw = true;
-  V.opt = Object.assign({ low: true, band: true, list: true, sku: true, one: true, why: true, num: true, sc: true, kind: true, more: true, loop: true, txt: true, biz: true, td: true }, V.opt || {});
+  V.opt = Object.assign({ low: true, band: true, list: true, sku: true, one: true, why: true, num: true, sc: true, kind: true, more: true, loop: true, txt: true, biz: true, td: true, run5: true, cty: true }, V.opt || {});
   V.err = null; V.n = {};
   const err = (k, e) => { V.err = k + "：" + String((e && e.message) || e).slice(0, 200); };
   const cnt = (k) => { V.n[k] = (V.n[k] || 0) + 1; };
@@ -101,6 +103,30 @@
   const STEPS = [["商品", "Product", "商品", "Producto"], ["展開国", "Target countries", "目标国家", "Países"], ["規制", "Regulations", "法规", "Normativa"], ["商品紹介資料", "Sales materials", "商品介绍资料", "Material de venta"], ["販路開拓", "Finding buyers", "开拓买家", "Compradores"], ["見積・契約", "Quote & contract", "报价・合同", "Cotización y contrato"], ["書類・出荷・入金", "Documents, shipping & payment", "单证・出货・收款", "Documentos, envío y cobro"]];
   V.steps = STEPS;
   V.step = (i) => { const s = STEPS[i]; if (LI() && s) return M.apply(null, s); try { return String((W.RDX._jny.S[i] || {}).nm || "") || (s ? s[0] : ""); } catch (e) { return s ? s[0] : ""; } };
+
+  const S5 = '#rdjny .k-jny-st[data-jnys="4"]';
+  const IC5 = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.6A8 8 0 1 1 21 12z"></path><path d="M8 12h.01M12 12h.01M16 12h.01"></path></svg>';
+  V.going = () => M("続けて進めます", "ongoing", "持续进行", "en curso");
+  function run5() {
+    const go = on("run5"); tog(H, "u26-run5", go); const b = $(S5); if (!b || !go) { if (b && b.__u26tp) ownTip(b, ""); return; }
+    const R = W.RDX && W.RDX._jny, now = R && typeof R.now === "number" ? R.now : -1, ic = $(".k-jny-ic", b);
+    if (b.classList.contains("done")) { if (ic && !ic.__u26) { ic.__u26 = 1; ic.innerHTML = IC5; } cnt("run5"); }
+    ["done", "gap", "v119-pc100"].forEach((c) => tog(b, c, false)); tog(b.parentElement, "u26-past", now > 4);
+    ownTip(b, M("STEP 05 販路開拓（バイヤーを探して連絡し、商談を記録する）。押すと、この工程の画面へ移ります", "STEP 05 Finding buyers (find and contact buyers, record talks). Opens this step", "STEP 05 开拓买家（寻找并联系买家、记录商谈）。点击打开此步骤", "PASO 05 Compradores (buscar y contactar compradores, registrar negociaciones). Abre este paso"));
+    const d = $("#rdjny .k-jny-det"), o = d && $('#rdjny .k-jny-st[aria-expanded="true"]') === b; if (!d) return; tog(d, "u26-d5", o);
+    const k = o && $(".k-jny-ok", d), t = k && Array.from(k.childNodes).find((x) => x.nodeType === 3 && x.data.trim()); if (t && !k.__u26) { k.__u26 = 1; t.data = " " + M("新しいバイヤーを、続けて探せます", "You can keep looking for new buyers", "可以继续寻找新买家", "Puede seguir buscando compradores"); k.setAttribute("data-noi18n", "1"); }
+  }
+
+  function wrap5() {
+    const J = W.V119JNY, J8 = W.V118JNY; if (!J || J.__u26run5) return; J.__u26run5 = 1;
+    const on5 = () => on("run5"), s5 = (x) => (x && x.no === 5 && x.st === "done" ? Object.assign({}, x, { word: V.going(), mark: "" }) : x);
+    const l5 = (L) => (Array.isArray(L) ? L.map((x) => (x && x.no === 5 && x.st === "done" ? Object.assign(s5(x), { text: "STEP 05 " + x.name + "：" + V.going() }) : x)) : L);
+    const w = (O, n, f) => { const o = O && O[n]; if (typeof o !== "function") return; const g = function () { const r = o.apply(this, arguments); try { return on5() ? f(r) : r; } catch (e) { err("run5", e); return r; } }; Object.keys(o).forEach((k) => { g[k] = o[k]; }); O[n] = g; };
+    w(J, "judge", (L) => (Array.isArray(L) && L[4] && /^(done|gap)$/.test(L[4].st) ? L.map((x, i) => (i === 4 ? Object.assign({}, x, { st: "run" }) : x)) : L));
+    const fs = (S) => { if (S && Array.isArray(S.steps)) { S.steps = S.steps.map(s5); if (S.lines) S.lines = l5(S.lines); } return S; };
+    w(J, "state", fs); w(J8, "state", fs); w(J, "lines", l5);
+  }
+
   function names() {
     $$("#rdjny .k-jny-st[data-jnys]").forEach((b) => {
       const e = $(".k-jny-nl", b), i = +b.getAttribute("data-jnys"); if (!e || !STEPS[i]) return;
@@ -147,7 +173,7 @@
     BM = new MutationObserver(() => {
       try { const J = W.V118JNY, o = $(".k-jny-ol", j); if (on("band") && o && o !== BS) { BS = o; if (J && typeof J.pass === "function" && !$(":scope > .v118jb", j)) { J.pass(); cnt("bandNow"); } } } catch (e) { err("bar0", e); }
       try { const J = W.V119JNY; if (on("band") && J && typeof J.fix === "function" && $(":scope > .v118jb:not([data-v119n1]) .v118jb-one", j)) J.fix(); } catch (e) { err("bar1", e); }
-      try { names(); chips(); band(); sku(); } catch (e) { err("bar", e); } BM.takeRecords();
+      try { run5(); names(); chips(); band(); sku(); } catch (e) { err("bar", e); } BM.takeRecords();
     });
     BM.observe(j, { childList: true, subtree: true });
   }
@@ -242,7 +268,7 @@
     const B = BALL(); if (!B || typeof B.now !== "function") return null;
     let n = null; try { n = B.now(); } catch (e) { err("now", e); }
     const c = n && n.cust; if (!c || !c.label) return null;
-    const r = { kind: c.kind, days: c.days == null ? null : +c.days, wait: c.wait, step: c.step, side: c.side, due: c.due || "", pri: c.pri || "", key: c.key, n: n.nCust, who: "", cty: "" };
+    const r = { kind: c.kind, days: c.days == null ? null : +c.days, wait: c.wait, step: c.step, side: c.side, due: c.due || "", pri: c.pri || "", key: c.key, label: c.label, n: n.nCust, who: "", cty: "" };
     try {
       if (c.kind === "task") { const t = (B.tasksNow() || []).find((x) => x && x.n === c.key); r.who = String((t && (t.who || t.owner)) || "").trim(); r.has = !!t; if (c.key && c.key !== c.label) r.par = String(c.key); }
       if (c.kind === "reply") { const no = String(c.key || "").split("|")[1]; const k = (B.casesNow() || []).find((x) => x && (x.no === no || x.id === no)); r.cty = String((k && (k.cty || k.country)) || ""); }
@@ -268,11 +294,21 @@
   }
   function whoT(r) {
     if (!r) return "";
+    const dp = r.kind === "task" && /^社内\s*[／/]\s*([^／/]*[部課室]|[^／/]*(?:チーム|担当))$/.exec(r.who);
+    if (dp) return LI() ? F(M("", "Check progress with the owner: {w}", "请向负责方确认进度：{w}", "Consulte el avance con el responsable: {w}"), { w: trD(r.who) || r.who }) : F("{w}に、進み具合を確かめましょう", { w: dp[1] });
     if (r.kind === "task") return r.who ? M("担当：", "Owner: ", "负责：", "Responsable: ") + (trD(r.who) || r.who) : M("担当：まだ決まっていません", "Owner: not set", "负责：未定", "Responsable: sin asignar");
     if (r.kind === "reply" && r.cty) return M("国：", "Country: ", "国家：", "País: ") + (trD(r.cty) || r.cty);
     if (r.side === "ai") return M("AIが下調べをして、決めるのはあなたです", "AI does the research; you decide", "AI 负责调查，由您决定", "La IA investiga; usted decide");
     return "";
   }
+
+  const ctyT = (r) => {
+    try {
+      const A = W.U26ANS; if (!on("cty") || !r || r.kind !== "task" || !A || typeof A.ctys !== "function") return "";
+      const c = A.ctys(String(r.label || r.key || "")), p = A.prem(); if (!c.length || !p || c.indexOf(p) >= 0) return "";
+      return F(M("{c}向けの仕事です（いまの前提は{p}）", "This task is for {c} (current basis: {p})", "这是面向{c}的任务（当前前提国：{p}）", "Tarea para {c} (país base actual: {p})"), { c: c.slice(0, 2).map((x) => trD(x) || x).join(M("・", ", ", "、", ", ")), p: trD(p) || p });
+    } catch (e) { err("cty", e); return ""; }
+  };
   const parT = (r) => (r && r.par ? F(M("「{p}」の中の小さなタスク", "Part of “{p}”", "属于「{p}」", "Parte de «{p}»"), { p: r.par }) : "");
 
   function putWhy(p, L) {
@@ -306,7 +342,7 @@
     const tt = $(".u26-tt", el), tv = trD(t), k = t + "|" + LI(); if (tt.__u26k !== k) { tt.__u26k = k; tt.textContent = tv || t; if (tv || !LI()) setA(tt, "data-noi18n", "1"); else tt.removeAttribute("data-noi18n"); }
     const wy = why(r);
     setT($(".u26-mt", el), wy ? "" : g); $(".u26-mt", el).hidden = !!wy;
-    putWhy($(".u26-why", el), [wy, whoT(r), parT(r)]);
+    putWhy($(".u26-why", el), [wy, ctyT(r), whoT(r), parT(r)]);
     setT($(".u26-go", el), (goT(r) || M("開く", "Open", "打开", "Abrir")) + " →");
     if (el.parentNode !== stage || el.nextElementSibling !== well) stage.insertBefore(el, well);
     el.hidden = false;
@@ -321,7 +357,7 @@
     let p = inn && $(".u26-why", inn);
     if (!inn) { tog(H, "u26h-why", false); return; }
     if (!on("why") || !dz()) { if (p) p.remove(); tog(H, "u26h-why", false); return; }
-    const r = top(); const L = [why(r), whoT(r), parT(r)];
+    const r = top(); const L = [why(r), ctyT(r), whoT(r), parT(r)];
     if (!L.some(Boolean)) { if (p) p.remove(); tog(H, "u26h-why", false); return; }
     if (!p) { p = mk("p", "u26-why", NOTR); const a = $(".dz-ss", inn) || $(".dz-tt", inn); if (a) a.after(p); else inn.prepend(p); cnt("why"); }
     putWhy(p, L); tog(H, "u26h-why", !!L[0]);
@@ -330,17 +366,17 @@
 
   function dzLang() {
     const nx = D.getElementById("dznext"), hp = D.getElementById("dzhelp"); if (!nx && !hp) return;
-    const nx1 = M("次にやること", "Next to do", "下一步", "Siguiente"), ai = M("AI商社マンに質問する", "Ask AI Trade Partner", "向AI商社员提问", "Preguntar al agente IA");
+    const nx1 = M("次にやること", "Next to do", "下一步", "Siguiente"), ai = M("AI商社マンに質問する", "Ask AI Trade Agent", "向AI商社专员提问", "Preguntar al agente IA");
     if (nx) {
       const h = $(".dz-next-h", nx), sp = h && h.querySelector("span"), n = parseInt(txt(sp).replace(/\D+$/, "").replace(/^.*?(\d+)$/, "$1"), 10);
       setA(nx, "aria-label", nx1); if (h) setT(h.querySelector("b"), nx1);
       const one = M("今日の1手", "Today's step", "今日一步", "Paso de hoy"); let c = txt($("#well .v110b-cnt.cust b")).replace(/\D/g, ""); if (!c && n > 0) c = String(n);
       setT(sp, c ? F(M("（{o} ・ あなたの番 {n}件）", "({o} ・ Your turn {n})", "（{o} ・ 轮到您 {n}件）", "({o} ・ Su turno {n})"), { o: one, n: c }) : F(M("（{o}）", "({o})", "（{o}）", "({o})"), { o: one }));
-      setT($(".dz-pri", nx), M("最優先", "Top priority", "最优先", "Prioridad")); setT($(".dz-ask", nx), ai);
+      setT($(".dz-pri", nx), M("最優先", "Top priority", "最优先", "Prioridad")); setT($(".dz-ask", nx), (window.U26ONE && U26ONE.sw !== false && U26ONE.opt.ctx !== false && U26ONE.consultLabel && U26ONE.consultLabel()) || ai);
     }
     if (hp) {
       const b = hp.querySelectorAll(".dz-bub > div:not(.dz-chips)");
-      setT(b[0], M("わからないことは、いつでも AI商社マンに聞いてください。", "Ask AI Trade Partner anytime if anything is unclear.", "有不明白的地方，随时可以问AI商社员。", "Pregunte al agente IA cuando algo no esté claro."));
+      setT(b[0], M("わからないことは、いつでも AI商社マンに聞いてください。", "Ask AI Trade Agent anytime if anything is unclear.", "有不明白的地方，随时可以问AI商社专员。", "Pregunte al agente IA cuando algo no esté claro."));
       setT(b[1], M("用語の意味や、次に何をすればよいかもお答えします。", "It can explain terms and what to do next.", "也会解释用语，并告诉您下一步该做什么。", "También explica términos y qué hacer después."));
     }
   }
@@ -490,7 +526,7 @@
     try {
       tog(H, "u26-h", on()); tog(H, "u26-loop", on("loop"));
       low(); bar();
-      ["names", "chips", "band", "gl", "one", "whyDz", "num", "sc", "kind", "more", "pcards", "txts"].forEach((k) => { try { ({ names, chips, band, gl, one, whyDz, num, sc, kind, more, pcards, txts })[k](); } catch (e) { err(k, e); } });
+      ["run5", "names", "chips", "band", "gl", "one", "whyDz", "num", "sc", "kind", "more", "pcards", "txts"].forEach((k) => { try { ({ run5, names, chips, band, gl, one, whyDz, num, sc, kind, more, pcards, txts })[k](); } catch (e) { err(k, e); } });
       if (W.U26TR && typeof W.U26TR.sel === "function") W.U26TR.sel();
     } finally { busy = false; }
   }
@@ -505,7 +541,7 @@
     try { Object.keys(o).forEach((k) => { f[k] = o[k]; }); } catch (e) {  }
     f.__u26home = 1; R.after = f; return true;
   }
-  let tries = 0; (function wait() { try { wrapOrders(); wrapTd(BALL()); wrapTd(W.V110BALL_LOGIC); } catch (e) { err("wrapOrders", e); } if (hook()) { later(); return; } if (tries++ < 200) setTimeout(wait, 150); })();
+  let tries = 0; (function wait() { try { wrap5(); wrapOrders(); wrapTd(BALL()); wrapTd(W.V110BALL_LOGIC); } catch (e) { err("wrapOrders", e); } if (hook()) { later(); return; } if (tries++ < 200) setTimeout(wait, 150); })();
   let rz = 0; W.addEventListener("resize", () => { low(); clearTimeout(rz); rz = setTimeout(() => { try { run(); sku(); later(); } catch (e) { err("resize", e); } }, 200); });
 
   try {

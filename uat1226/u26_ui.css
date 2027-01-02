@@ -148,6 +148,49 @@ html.u26-ui #well#well#well#well .k-tiles .k-v92tags.u26-tag1{display:flex!impor
 }
 
 
+html.u26-thk #aiThink.k-mini:not(#u26x#u26x#u26x){padding:0!important} 
+html.u26-thk #aiThink :is(.att,.ats,.atm):not(#u26x#u26x#u26x){word-break:auto-phrase!important;line-break:strict!important}
+html.u26-thk #aiThink .u26-tl{display:inline-block}
+html.u26-thk #aiThink .u26-tsp:not(:last-child){margin-right:.35em} 
+html.u26-thk #aiThink .u26-te,html.u26-thk #aiThink:not(.k-mini) .u26-tn,html.u26-thk #aiThink .u26-ts{display:none} 
+html.u26-thk #aiThink.done .atbar:not(#u26x#u26x#u26x){display:none!important} 
+
+html.u26-thk .v97td>.spin:not(#u26x){flex:none!important}
+
+@media (max-height:869px) and (min-width:761px){
+  html.rd.u26-dock:not(.v110sp) #v125u1-dock#v125u1-dock:not(:empty){max-height:calc(100vh - 210px)!important}
+}
+
+html.u26-thk #ai18nst#ai18nst#ai18nst#ai18nst{font-size:14px!important}
+@media (min-width:761px){
+  html.rd.u26-thk:not(.v110sp) body:not(.locked) #ai18nst#ai18nst{left:calc(var(--u26side,264px) + 16px)!important;bottom:calc(14px + var(--u26stepb,0px))!important}
+}
+@media (max-height:869px) and (min-width:761px){
+  html.rd.u26-dock.u26-thk:not(.v110sp) body:not(.locked):has(#v125u1-dock > :is(#tst:not([style*="opacity: 0"]),#v112navNote.on,.v112spd-tail,#aiThink.on)) #ai18nst#ai18nst{left:calc(var(--u26side,264px) + 28px + min(510px,46vw))!important}
+}
+
+html.u26-ui #well .v56d-who>span:not(#u26x){font-size:14px!important}
+
+html.u26-ui #v57demobar#v57demobar #v57demoM:not(#u26x){font-size:14px!important;flex:none!important}
+html.u26-ui:not(.v110sp) #v57demobar#v57demobar#v57demobar#v57demobar#v57demobar:not(.k-dmin):has(>#v57demoM:not([hidden])){padding-right:124px!important}
+
+html.u26-thk #well:has(.v97td.run) p.nn:has(> .spin:first-child):not(#u26x){display:none!important}
+@media (min-height:870px) and (min-width:761px){
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink .atc:not(#u26x#u26x){padding:8px 10px!important}
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink .atav:not(#u26x#u26x){display:none!important}
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink .u26-te{display:inline}
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink :is(.u26-tw,.u26-to){display:none}
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink .u26-ts{display:inline-block}
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink :is(.att,.ats,.atm):not(#u26x#u26x#u26x){line-height:1.35!important}
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink .att:not(#u26x#u26x){padding:0 16px 0 0!important;min-height:0!important}
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink :is(.ats,.atm):not(#u26x#u26x){margin-top:2px!important}
+  
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock:has(> #tst:not([style*="opacity: 0"])) > #aiThink:not(.done):has(.u26-tc) :is(.ats,.atm > .u26-tl:not(.u26-tc)):not(#u26x#u26x#u26x){display:none!important}
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink .atbar:not(#u26x#u26x){margin-top:6px!important}
+  html.rd.u26-dock.u26-thk:not(.v110sp) #v125u1-dock > #aiThink .atx:not(#u26x#u26x){text-align:right!important;padding:0 8px 0 0!important}
+}
+
+
 html.dz #v57demobar { z-index: 39; }
 
 
@@ -537,3 +580,46 @@ html.rd.u26-ui #well .rd-flow > .rd-fs .rd-fl > svg{flex:none}
 @media (min-width:1040px) and (max-width:1239.98px){html.rd.u26-ui #well .rd-flow > .rd-fs .rd-fl{flex-direction:column;gap:2px}}
 
 html.rd.u26-ui #well#well .k-card.k-v92cty:not(:has(> p:not([data-z7ud],[data-z7ue]))){display:none!important}
+
+:where(.spin){display:inline-block;flex:none;vertical-align:-1px}
+:where(.nn,.agt-st,.v97td)>:where(.spin:first-child){margin-right:.35em}
+
+html.rd #well .nn.k-qhide:has(> .spin:first-child){display:block!important}
+
+html.rd.u26-flg #well #dk14 .dk14-tabs .ux32flag[data-u26fl]::after{content:" " attr(data-u26fl);font-size:15px}
+html.rd.u26-flg.u26-nofl #well #dk14 .dk14-tabs .ux32flag[data-u26fl]{font-size:0!important}
+html.rd.u26-flg.u26-nofl #well #dk14 .dk14-tabs .ux32flag[data-u26fl]::after{content:attr(data-u26fl)}
+html.rd.u26-flg #well #dk14 .dk14-tabs button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-top:4px;padding-bottom:4px}
+html.rd.u26-flg #well #dk14 .dk14-tabs button>:is(.ux32flag,.ct){display:inline-flex;align-items:center;line-height:1.3}
+html.rd.u26-flg #well #dk14 .dk14-tabs button:not(.on)>:is(.ux32flag,.ct){font-weight:400!important}
+html.rd.u26-flg #well #dk14 .dk14-tabs button:not(.on)>.ct>span{font-weight:400!important}
+html.rd.u26-flg #well#well#well .dk3-langs{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+html.rd.u26-flg #well .dk3-langs>.smp>br{display:none}
+html.rd.u26-flg.u26-nofl #well .dk3-langs>.smp.u26-fl1>b{display:none}
+html.rd.u26-flg.u26-nofl #well .dk3-langs>.smp.u26-fl1>.nn{font-size:15px!important;color:#1f2937}
+
+html.u26-net body>#v217bar#v217bar{display:none!important}
+#u26net{display:flex;align-items:center;gap:8px 16px;flex:none;box-sizing:border-box;padding:9px 12px 9px 16px;margin:10px 0 2px;background:#fff7e8;border:1px solid #f0c27b;border-radius:12px;color:#1f2937;text-align:left}
+#u26net[hidden]{display:none}
+#u26net .u26-ntx{flex:1 1 auto;min-width:0;line-height:1.5;word-break:auto-phrase;text-wrap:pretty}
+#u26net#u26net .u26-ntx>b{display:block;font-size:16px;font-weight:700;color:#8a4b00}
+#u26net#u26net .u26-ntx>span{display:block;font-size:16px;font-weight:400}
+#u26net#u26net>.btn{flex:none;min-height:44px;min-width:9em;padding:6px 14px;font-size:15px;justify-content:center;text-align:center}
+#u26net>.btn[aria-disabled=true]{opacity:.75;cursor:default}
+html.v110sp #u26net{margin:0;padding:10px 14px;border-width:0 0 1px;border-radius:0}
+html.v110sp #u26net{gap:8px 10px}
+html.v110sp #u26net#u26net .u26-ntx>:is(b,span){font-size:16px!important}
+html.v110sp #u26net#u26net>.btn{min-width:7.4em;padding:6px 6px}
+@media print{#u26net{display:none!important}}
+
+@media (max-height:760px) and (min-width:761px){
+  html.u26-ui #rdside>nav .rd-allh:not(#u26x#u26x){padding-top:3px!important;padding-bottom:3px!important}
+  html.u26-ui #rdside>nav>.rd-all:not(#u26x#u26x){padding-top:4px!important}
+  html.u26-ui #rdside>nav>.rd-mains:not(#u26x#u26x){margin-bottom:5px!important}
+}
+
+#well .btn.u26-tdrun.u26-tdrun,#well .btn.u26-tdrun.u26-tdrun:hover{background:#f1f5f9!important;color:#334155!important;border:1px solid #cbd5e1!important;box-shadow:none!important;text-shadow:none!important;cursor:default}
+
+html.u26-ui #well .v83b-impl > li > .v83b-due{white-space:normal!important}
+
+@media (max-width:1800px){html.rd #well#well#well#well .tw.v83b-listonly tr>td:nth-child(n+6):nth-last-child(-n+2){padding-left:3px!important;padding-right:3px!important}}

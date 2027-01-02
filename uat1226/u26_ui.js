@@ -34,6 +34,9 @@
 
 
 
+
+
+
 (function (dat) {
   "use strict";
   const W = window, D = document, H = D.documentElement;
@@ -42,7 +45,7 @@
   if (V.__u26) return;
   V.__u26 = 1; V.ver = "u26 ui"; V.err = null; V.n = {};
   if (V.sw == null) V.sw = true;
-  V.opt = Object.assign({ loop: true, stepw: true, step: true, fob: true, inc: true, pal: true, aa: true, gloss: true, pi: true, txt: true, exp: true, dock: true, team: true, form: true, dm: true, ink: true, flat: true, coall: true, dim: true, pay: true, allh: true, sort: true, ji: true, nmb: true, navz: true, say: true, tpl: true, twm: true, pw: true, seat: true, dec: true, prods: true, tok: true, qmk: true }, V.opt || {});
+  V.opt = Object.assign({ loop: true, stepw: true, step: true, fob: true, inc: true, pal: true, aa: true, gloss: true, pi: true, txt: true, exp: true, dock: true, team: true, form: true, dm: true, ink: true, flat: true, coall: true, dim: true, pay: true, allh: true, sort: true, ji: true, nmb: true, navz: true, say: true, tpl: true, twm: true, thk: true, job: true, prog: true, net: true, flg: true, pw: true, seat: true, dec: true, prods: true, tok: true, qmk: true }, V.opt || {});
   const on = (k) => V.sw !== false && (!k || V.opt[k] !== false);
   const err = (w, e) => { V.err = w + "：" + String((e && e.message) || e).slice(0, 200); };
   const cnt = (k) => { V.n[k] = (V.n[k] || 0) + 1; };
@@ -164,6 +167,12 @@
 
 
   function sayWrap() {
+    const G = typeof V63A_MSG !== "undefined" && V63A_MSG;
+    if (on("say") && G && !G.__u26) {
+      G.__u26 = 1;
+      G.on = { ja: "STANDAGE の AI につながりました", en: "Connected to STANDAGE AI", zh: "已连接 STANDAGE 的 AI", es: "Conectado a la IA de STANDAGE" };
+      G.off = { ja: "いま、STANDAGE の AI が止まっています。登録データから答えます", en: "STANDAGE AI is off for now. Answers come from your registered data", zh: "STANDAGE 的 AI 目前已停用。将根据登录数据回答", es: "La IA de STANDAGE está desactivada por ahora. Respondemos con sus datos registrados" };
+    }
     const N = W.V124NUM, O = W.V107ORD, put = (B, k, g) => { if (!B || typeof B[k] !== "function" || B[k].__u26say) return; const o = B[k], f = g(o); copyKeys(o, f); f.__u26say = 1; B[k] = f; };
     put(N, "dealLine", (o) => function (x) {
       const r = o.apply(this, arguments);
@@ -185,11 +194,193 @@
     Object.defineProperty(e, "textContent", { configurable: true, get: () => raw, set: (v) => { raw = String(v); d.set.call(e, f(raw)); } }); if (f(raw) !== raw) d.set.call(e, f(raw));
   }
   const NOC = (s) => (LI() ? s : s.replace(/^送る前/, "未連絡"));
+
+
+  const TLN = /^([^（(]+?)\s*[（(](?:(.+?)(?:・|, ))?((?:目安|usually|预计|normalmente) [^）)]+)[）)]\s*(?:[・·]\s*(.+))?$/,
+    TGO = /^(?:ほかの画面に移っても|continues on other screens|切换到其他|continúa en otras pantallas|You can move to other screens|Puede ir a otras pantallas)/;
+  function thkCut(raw) {
+    const z = LI() === 0 || LI() === 2, out = [], add = (t, c) => out.push(["u26-tl" + (z ? "" : " u26-tsp") + (c ? " " + c : ""), t]); let late = "", q = null;
+    raw.split(z ? "／" : " / ").forEach((s, n) => {
+      s = s.trim(); if (!s) return;
+      const m = n ? null : TLN.exec(s);
+      if (m) {
+        late = /長くかかって|longer than usual|时间长|más de lo normal/.test(m[4] || "") ? "u26-to" : "";
+        const J = jobNow(); if (m[2]) add((J ? J[5 + LI()] : m[2]).replace(/^./u, (c) => c.toUpperCase()) + (z ? "：" : ": "), "u26-tn"); add(m[1].replace(/ (?:elapsed|transcurridos)(?= · )/, "").replace(/まもなく終わる見込み|should finish soon|预计即将完成|debería terminar pronto/, () => M("あと少し", "almost done", "即将完成", "casi listo")), "u26-tc");
+        const par = (t) => (z ? "（" + t + "）" : "(" + t + ")").replace("(normalmente ", "(normal: "), sh = m[3].split(/・|, /)[0]; if (sh === m[3]) add(par(sh), late); else { add(par(m[3]), "u26-to"); if (!late) add(par(sh), "u26-ts"); }
+        if (late) { add(M("いつもより長めですが、", "Taking longer than usual,", "比平时慢一些，", "Tarda más de lo normal,")); add(M("止まっていません。", "but still running.", "但仍在进行。", "pero sigue en marcha.")); } else if (m[4]) add(m[4]);
+      }
+      else if (TGO.test(s)) { add(M("画面を移っても続きます。", "You can switch screens.", "切换画面也会继续。", "Puede ir a otra pantalla."), late); add(M("終わったらお知らせします", "We'll tell you when done", "完成后会通知您", "Avisaremos al terminar")); }
+      else if (NOWR.test(s) && nowCut(s) === nowCut((($("#aiThink .ats") || {}).textContent) || "")) return;
+      else if ((q = /^(.+?(?:の作成：|deck: |制作：|Presentación: ))(.+)$/.exec(s))) { add(q[1], "u26-to"); add(q[2]); }
+      else if ((q = /^(.+?)\s*([（(](?:資料の画面と同じ目安|same as on the deck screen|与资料画面相同|igual que en la pantalla del documento)[）)])$/.exec(s))) { add(q[1]); add(q[2], "u26-to"); }
+      else add(s);
+    });
+    return out;
+  }
+  function thkTit(raw) {
+    const q = /^([✅⚠]\uFE0F? [^：:]+[：:]) ?(.+)$/su.exec(raw); if (q) return [["u26-tl" + (LI() % 2 ? " u26-tsp" : ""), q[1] + " "], ["u26-tl", on("job") && JD ? q[2].replace(/^.*?(?=\s?[（(][^（(]*[）)]$|$)/su, () => JD[5 + LI()]) : q[2]]];
+    const m = /^🤖\s*(.+)$/su.exec(raw); if (!m) return null; let t = m[1];
+    if (LI() && typeof W.i18nStr === "function") try { const y = W.i18nStr(raw, I18N.dict[I18N.lang]); if (y) t = y.replace(/^🤖\s*/u, ""); } catch (e) { err("thkTr", e); }
+    const p = /^(AI )((?:\S+ )?Agent )(is .+)$/.exec(t) || /^(El Agente )(IA )(.*?está )(.+)$/.exec(t);
+    return [["u26-te", "🤖 "]].concat(!p ? [["", t]] : p.length === 4 ? [["", p[1]], ["u26-tw", p[2]], ["", p[3]]] : [["u26-tw", p[1]], ["", p[2]], ["u26-tw", p[3]], ["", p[4]]]);
+  }
+  function thkPut(e, f) {
+    if (!e || e.__u26rl) return; e.__u26rl = 1; const own = Object.getOwnPropertyDescriptor(e, "textContent"), d = own && own.set ? own : dTx; let raw = d.get.call(e), shown = null;
+    const put = () => {
+      const L = on("thk") ? f(raw) : null, K = Array.from(e.childNodes); if (!L || !L.length) { shown = null; d.set.call(e, raw); return; }
+      if (K.length === L.length && K.every((k, i) => k.__u26c === L[i][0])) L.forEach((x, i) => { if (K[i].__u26t !== x[1]) { K[i].__u26t = x[1]; dTx.set.call(K[i], x[1]); } });
+      else { d.set.call(e, ""); L.forEach((x) => { const s = mk("span", x[0], x[1]); s.__u26c = x[0]; s.__u26t = x[1]; e.append(s); }); }
+      shown = d.get.call(e);
+    };
+    Object.defineProperty(e, "textContent", { configurable: true, get: () => { const now = d.get.call(e); return shown != null && now === shown ? raw : now; }, set: (v) => { raw = String(v == null ? "" : v); put(); } }); put();
+  }
+
+  const TLB = [[/^翻訳しています/, "", "Translating", "正在翻译", "Traduciendo"], [/^(?:.+? で)?件名と本文を作成しています/, "", "Writing the subject and message", "正在撰写主题和正文", "Redactando asunto y mensaje"], [/^返信案とアドバイスを作成しています/, "", "Drafting a reply with advice", "正在拟写回复和建议", "Preparando respuesta y consejos"],
+    [/^交渉ステータスを判定しています/, "", "Checking the negotiation status", "正在判断谈判状态", "Evaluando la negociación"], [/^今日やることを調査しています/, "", "Researching today's tasks", "正在调查今天的任务", "Investigando las tareas de hoy"], [/^商品の強みを提案しています/, "", "Suggesting product strengths", "正在整理商品优势", "Proponiendo puntos fuertes"],
+    [/^営業資料を作成しています/, "", "Making the sales deck", "正在制作营销资料", "Creando la presentación"], [/^体験用の模擬返信を作成しています/, "", "Writing a practice reply", "正在生成体验用回复", "Escribiendo una respuesta de prueba"], [/^文面を推敲しています/, "", "Polishing the text", "正在润色文字", "Puliendo el texto"], [/^レート表を読み取っています/, "", "Reading the rate table", "正在读取费率表", "Leyendo la tabla de tarifas"],
+    [/^相手先の実在と情報を確認しています/, "相手の会社を確かめています", "Checking the company", "正在核实对方公司", "Verificando la empresa"], [/^添付資料を読んで回答を考えています/, "", "Reading the file to answer", "正在阅读附件并思考回答", "Leyendo el archivo para responder"], [/^Web検索を含めて回答を考えています/, "", "Thinking with web search", "正在结合网络搜索思考", "Pensando con búsqueda web"],
+    [/^登録データを読んで回答を考えています/, "", "Reading your data to answer", "正在读取登记数据并思考", "Leyendo sus datos para responder"], [/^公式サイト・Web検索の証拠から会社情報を整理しています/, "公式サイトなどから会社の情報をまとめています", "Collecting company facts from the web", "正在从官网等整理公司信息", "Reuniendo datos de la empresa"], [/^国別の詳細レポートを調べています/, "", "Researching the country report", "正在调查国家详细报告", "Investigando el informe del país"],
+    [/^タスクの次の一歩を考えています/, "", "Thinking of the next step", "正在思考任务的下一步", "Pensando el siguiente paso"], [/^HSコードを判別しています/, "", "Finding the HS code", "正在判定 HS 编码", "Buscando el código SA"], [/^議事録から商談の記録を作っています/, "", "Making a record from the minutes", "正在根据会议纪要制作记录", "Creando el registro desde el acta"],
+    [/^ヒアリングの答えを読んで、次の質問を考えています/, "答えを読んで、次の質問を考えています", "Reading answers for the next question", "正在阅读回答并思考下一问", "Leyendo respuestas para la próxima pregunta"], [/^(?:ヒアリングの答えを読み直して|Re-reading your answers|正在重读回答|Releyendo sus respuestas).*/, "答えを読み直して、確かめる点を探しています", "Re-reading answers for points to check", "正在重读回答，找出要确认的点", "Releyendo respuestas para verificar"],
+    [/^(?:AI が答えを確認しています|The AI is checking your answer|AI 正在确认回答|La IA está verificando su respuesta)/, "", "Checking your answer", "正在确认您的回答", "Verificando su respuesta"], [/^(?:売る|販売先)国の候補を4つの観点で比べ、推奨3か国を選んでいます/, "売る国の候補を比べ、3か国を選んでいます", "Comparing countries to pick 3", "正在比较候选国并选出3个", "Comparando países para elegir 3"],
+    [/^営業資料に使う商品写真を確かめています（資料はまだ作りません）/, "資料に使う写真を確かめています（資料はまだ作りません）", "Checking photos (the deck is not made yet)", "正在确认照片（尚未制作资料）", "Revisando fotos (aún sin crear la presentación)"], [/^(?:ご質問の答えを準備しています|Preparing the answer to your question)/, "", "Preparing your answer", "正在准备回答", "Preparando su respuesta"]];
+
+  const NOWR = /^(いま：|Now: |当前：|Ahora: )\s*(.+)$/su, nowCut = (t) => { const m = NOWR.exec(String(t || "").trim()); return m ? m[1] + m[2].split(/\s*[（(]|・AI |・同时|・正在| · /)[0].trim() : ""; };
+  const thkLab = (raw) => {
+    const nc = nowCut(raw); if (nc) return nc === raw ? null : [["", nc]];
+    const i = LI(), r = TLB.find((x) => x[0].test(raw)), jb = r ? null : JB.concat([JC]).find((x) => raw.indexOf(x[1]) === 0); if (i === 3) setTimeout(() => { const b = $("#aiThink .v107ai-go"); if (b) b.textContent = "Volver a esa pantalla"; }, 0);
+    if (!r && !(jb && i) && !/（\d+件を処理中）$/.test(raw)) return null; let t = jb && i ? raw.replace(jb[1], () => jb[1 + i]) : r && r[i + 1] ? raw.replace(r[0], r[i + 1]) : raw;
+    t = t.replace(/（(\d+)件を処理中）$/, (x, n) => M("・ほか" + (n - 1) + "件", " (+" + (n - 1) + " more)", "（另" + (n - 1) + "项）", " (+" + (n - 1) + " más)")); return t === raw ? null : [["", t]];
+  };
+  function thkWrap() {
+    const o = W.aiThinkEl; if (typeof o !== "function" || o.__u26thk) return; const go = (d) => { if (on("thk") && d && d.querySelector) { thkPut($(".att", d), thkTit); thkPut($(".ats", d), thkLab); thkPut($(".atm", d), thkCut); } };
+    const f = function () { const d = o.apply(this, arguments); try { go(d); } catch (e) { err("thk", e); } return d; }; copyKeys(o, f); f.__u26thk = 1; W.aiThinkEl = f; go(D.getElementById("aiThink"));
+  }
+
+
+
+  const JC = [/^\u0000$/, "ご質問の答えを考えています", "Working on your answer", "正在思考您的问题", "Preparando su respuesta", "相談の答え", "chat answer", "咨询回答", "respuesta"], JB = [
+    [/「海外向け価格設定」と「競合調査」/, "価格設定と競合を分析しています", "Analyzing prices and rivals", "正在分析定价与竞争", "Analizando precios y rivales", "価格設定・競合の分析", "price analysis", "定价与竞争分析", "análisis de precios"],
+    [/¦次の議事録を整理し/, "議事録をまとめて、宿題を抜き出しています", "Summarizing minutes and to-dos", "正在整理会议纪要和待办", "Resumiendo el acta y las tareas", "議事録のまとめ", "minutes summary", "会议纪要整理", "resumen del acta"],
+    [/^reg127c?¦/, "公的なページで規制を調べています", "Checking official pages", "正在查询官方网页", "Consultando páginas oficiales", "公的なページの確認", "official page check", "官方网页查询", "consulta oficial"],
+    [/を輸出する際の最新の輸入規制/, "最新の規制を調べています", "Checking the latest rules", "正在查询最新法规", "Buscando las normas vigentes", "最新の規制の調べ", "rules check", "最新法规查询", "consulta de normas"],
+    [/を日本から輸出する際の輸入規制/, "規制の質問の答えを考えています", "Answering about the rules", "正在思考法规问题", "Respondiendo sobre las normas", "規制の質問の答え", "answer on rules", "法规问题回答", "respuesta sobre normas"],
+    [/輸入側で必要な書類・証明を最新情報で/, "必要な書類を調べています", "Checking the required documents", "正在查询所需单证", "Buscando los documentos necesarios", "必要な書類の調べ", "document check", "所需单证查询", "consulta de documentos"],
+    [/^doc85¦/, "書類の漏れを確かめています", "Checking for missing documents", "正在检查单证遗漏", "Revisando si faltan documentos", "書類の漏れの確認", "document check", "单证遗漏检查", "revisión de documentos"],
+    [/の輸出市況について、\d{4}/, "市況と相場を調べています", "Checking market prices", "正在查询市场行情", "Consultando precios de mercado", "市況の調べ", "market check", "行情查询", "consulta de mercado"],
+    [/の推奨FOB Japan Price/, "おすすめのFOB価格を考えています", "Working out a FOB price", "正在计算建议 FOB 价格", "Calculando un precio FOB", "FOB価格の提案", "FOB price", "FOB 价格建议", "precio FOB"],
+    [/上記の(?:統計・自社データ・提案|試算前提)だけを根拠に/, "価格の質問の答えを考えています", "Answering about the price", "正在思考价格问题", "Respondiendo sobre el precio", "価格の質問の答え", "price answer", "价格问题回答", "respuesta sobre el precio"],
+    [/国際輸送運賃の概算水準|向けの平均的な運賃水準/, "運賃の相場を調べています", "Checking freight rates", "正在查询运费行情", "Consultando tarifas de flete", "運賃の相場の調べ", "freight check", "运费行情查询", "consulta de fletes"],
+    [/Buyer候補情報をJSONで抽出|海外Buyer（取引先候補）の情報をJSONで/, "会社の情報を読み取っています", "Reading the company details", "正在读取公司信息", "Leyendo datos de la empresa", "会社の情報の読み取り", "company details", "公司信息读取", "datos de la empresa"],
+    [/¦=== 集計範囲 ===/, "集計を分析しています", "Analyzing your numbers", "正在分析统计", "Analizando sus cifras", "集計の分析", "analysis", "统计分析", "análisis"],
+    [/商談記録が1件追加されました/, "次の一手を考えています", "Thinking of the next move", "正在思考下一步", "Pensando el próximo paso", "次の一手", "next move", "下一步建议", "próximo paso"],
+    [/¦次の商談ログ/, "商談の記録にまとめています", "Making the meeting record", "正在整理洽谈记录", "Creando el registro de la reunión", "商談の記録", "meeting record", "洽谈记录", "registro de la reunión"],
+    [/との商談の(?:録音|議事録・メモです)/, "録音やメモを書き起こしています", "Transcribing the recording", "正在转写录音和笔记", "Transcribiendo la grabación", "書き起こし", "transcript", "转写", "transcripción"],
+    [/¦次は(?:輸出企業と海外バイヤー|貿易案件の記録)/, "これまでの経緯をまとめています", "Summarizing the history", "正在整理往来经过", "Resumiendo el historial", "経緯のまとめ", "history summary", "往来摘要", "resumen del historial"],
+    [/¦次の週報の下書き/, "週報の文を整えています", "Polishing the weekly report", "正在润色周报", "Puliendo el informe semanal", "週報の文", "weekly report", "周报", "informe semanal"],
+    [/契約書（またはドラフト）を法務チェック/, "契約書を確かめています", "Reviewing the contract", "正在审阅合同", "Revisando el contrato", "契約書の確認", "contract review", "合同审阅", "revisión del contrato"],
+    [/^legal¦(?=[\s\S]*自社\(Seller\)概要)/, "契約書の案を作っています", "Drafting the contract", "正在起草合同", "Redactando el contrato", "契約書の案", "contract draft", "合同草案", "borrador del contrato"],
+    [/¦あなたはAI商社マン（法務担当）/, "契約の質問の答えを考えています", "Answering about the contract", "正在思考合同问题", "Respondiendo sobre el contrato", "契約の質問の答え", "contract answer", "合同问题回答", "respuesta sobre el contrato"],
+    [/^ob¦[^¦]*¦## 条件/, "買い手の候補を探しています", "Finding possible buyers", "正在寻找买家候选", "Buscando posibles compradores", "買い手の候補", "buyer list", "买家候选", "posibles compradores"],
+    [/^ob¦/, "はじめの連絡の文を考えています", "Preparing the first contact", "正在准备首次联系", "Preparando el primer contacto", "はじめの連絡の文", "first contact", "首次联系", "primer contacto"],
+    [/^gp¦/, "AI商社マンの育て方を考えています", "Planning what the AI learns next", "正在思考 AI 的培养方法", "Planeando qué aprenderá la IA", "育て方の案", "learning plan", "培养方案", "plan de aprendizaje"],
+    [/次の「メールの文」から、貿易の取引の要点/, "メールの要点を抜き出しています", "Picking out the key points", "正在提取邮件要点", "Extrayendo los puntos clave", "メールの要点", "key points", "邮件要点", "puntos clave"],
+    [/営業メールの要点を日本語にする/, "メールの要点を日本語にしています", "Summarizing the messages", "正在整理邮件要点", "Resumiendo los mensajes", "メールの要点", "key points", "邮件要点", "puntos clave"],
+    [/海外の相手1社に送るメールを作る/, "送るメールの文を作っています", "Writing the message", "正在撰写邮件", "Redactando el mensaje", "メールの文", "message", "邮件", "mensaje"],
+    [/海外の会社の公開の窓口を調べる/, "相手の会社の窓口を調べています", "Finding the company's contact", "正在查询对方公司窗口", "Buscando el contacto de la empresa", "窓口の調べ", "contact check", "窗口查询", "consulta de contacto"],
+    [/あなたは文章から数字を読み取る係/, "目標を読み取っています", "Reading your goal", "正在读取目标", "Leyendo su objetivo", "目標の読み取り", "goal", "目标读取", "objetivo"],
+    [/「道筋（ロードマップ）」を/, "目標までの道筋を考えています", "Building your roadmap", "正在制定路线图", "Preparando su hoja de ruta", "目標までの道筋", "roadmap", "路线图", "hoja de ruta"],
+    [/「自分から」出す提案/, "次の提案を考えています", "Preparing a suggestion", "正在准备建议", "Preparando una sugerencia", "次の提案", "suggestion", "建议", "sugerencia"],
+    [/^v110must¦/, "商品の種類を見分けています", "Identifying the product type", "正在判断商品种类", "Identificando el tipo de producto", "商品の種類の判定", "product type", "商品种类判断", "tipo de producto"],
+    [/見積交渉を、以下の事実だけで/, "見積の交渉を進めています", "Negotiating the quotes", "正在协商报价", "Negociando las cotizaciones", "見積の交渉", "quote talks", "报价协商", "negociación"],
+    [/物流レート表の読み取り専門家/, "レート表を読み取っています", "Reading the rate table", "正在读取费率表", "Leyendo la tabla de tarifas", "レート表の読み取り", "rate table", "费率表读取", "tabla de tarifas"],
+    [/直近1〜2か月の物流情勢/, "物流の状況を調べています", "Checking shipping conditions", "正在查询物流情况", "Consultando la situación logística", "物流の状況", "shipping conditions", "物流情况", "situación logística"],
+    [/誤って登録された値の一覧/, "登録の直し方を考えています", "Working out corrections", "正在思考登记的更正", "Pensando las correcciones", "登録の直し方", "corrections", "登记更正", "correcciones"],
+    [/英語表記を1つだけ返して|正式な英語の商品名を1つ提案/, "英語の名前を考えています", "Suggesting the English name", "正在拟定英文名称", "Proponiendo el nombre en inglés", "英語の名前", "English name", "英文名称", "nombre en inglés"],
+    [/¦接続テストです/, "AIのつながりを確かめています", "Testing the AI connection", "正在测试 AI 连接", "Probando la conexión con la IA", "つながりの確認", "connection test", "连接测试", "prueba de conexión"],
+    [/発注書（Purchase Order/, "注文書を読み取っています", "Reading the purchase order", "正在读取订单", "Leyendo la orden de compra", "注文書の読み取り", "purchase order", "订单读取", "orden de compra"],
+    [/添付資料の(?:内容|本文)を|商社の資料読み取り専門家/, "資料の中身を読み取っています", "Reading your file", "正在读取资料内容", "Leyendo su archivo", "資料の読み取り", "file reading", "资料读取", "lectura del archivo"],
+    [/^card¦/, "名刺を読み取っています", "Reading the business card", "正在读取名片", "Leyendo la tarjeta", "名刺の読み取り", "business card", "名片读取", "tarjeta"],
+    [/^extract¦|¦この書類に書いてある文字を/, "書類を読み取っています", "Reading the document", "正在读取文件", "Leyendo el documento", "書類の読み取り", "document reading", "文件读取", "lectura del documento"],
+    [/¦=== 目的 ===\s*「[\s\S]{0,220}?の販売先国を/, "売る国の候補を分析しています", "Comparing candidate countries", "正在分析候选国家", "Comparando países candidatos", "売る国の分析", "country analysis", "候选国家分析", "análisis de países"],
+    [/^heavy¦[\s\S]*?(?:一流のB2B営業資料ライターです|営業資料の見出しと強みの文を書いてください)/, "営業資料の文章を書いています", "Writing the sales deck", "正在撰写营销资料", "Escribiendo la presentación", "営業資料の作成", "sales deck", "营销资料制作", "presentación"],
+    [/¦あなたは厳格なファクトチェッカーです/, "営業資料の事実を確かめています", "Checking the deck's facts", "正在核对营销资料", "Comprobando la presentación", "営業資料の作成", "sales deck", "营销资料制作", "presentación"],
+    [/¦次のJSONの値のうち日本語の部分だけを/, "営業資料の文を訳しています", "Translating the sales deck", "正在翻译营销资料", "Traduciendo la presentación", "営業資料の作成", "sales deck", "营销资料制作", "presentación"],
+    [/=== (?:この案件の情報（回答の前提にすること）|お客様の質問|質問の内訳|案件（荷主から共有）|出力の上限で途中で切れた)|の社内AI「AI物流マン」|荷主の担当者からの物流見積についての相談に/, JC[1], JC[2], JC[3], JC[4], JC[5], JC[6], JC[7], JC[8]],
+
+    [/¦あなたは海外バイヤー向け商品訴求のプロ/, "商品の強みを提案しています", "Suggesting product strengths", "正在整理商品优势", "Proponiendo puntos fuertes", "商品の強みの提案", "product strengths", "商品优势", "puntos fuertes"],
+    [/¦海外バイヤーへの新規開拓メールを/, "件名と本文を作成しています", "Writing the subject and message", "正在撰写主题和正文", "Redactando asunto y mensaje", "メールの文", "message", "邮件", "mensaje"],
+    [/¦次の海外バイヤー向け営業メールを、同じ言語のまま/, "文面を推敲しています", "Polishing the text", "正在润色文字", "Puliendo el texto", "文面の手直し", "text polishing", "文字润色", "revisión del texto"],
+    [/^rp¦|¦海外バイヤーとの下記やり取りに対する、次の返信案|¦あなたはAI商社マン（総合商社20年の輸出営業のプロ）/, "返信案とアドバイスを作成しています", "Drafting a reply with advice", "正在拟写回复和建议", "Preparando respuesta y consejos", "返信案", "reply draft", "回复草稿", "borrador de respuesta"],
+    [/¦あなたはAI商社マン。日本のサプライヤー（自社）と海外バイヤーのやり取りを読み、現在の交渉ステータス/, "交渉ステータスを判定しています", "Checking the negotiation status", "正在判断谈判状态", "Evaluando la negociación", "交渉の状況", "negotiation status", "谈判状态", "estado de la negociación"],
+    [/のバイヤー担当者です。日本のサプライヤーからの下記メールに/, "体験用の模擬返信を作成しています", "Writing a practice reply", "正在生成体验用回复", "Escribiendo una respuesta de prueba", "体験用の返信", "practice reply", "体验用回复", "respuesta de prueba"],
+    [/¦ユーザーが手動登録した海外Buyer情報を検証/, "相手の会社を確かめています", "Checking the company", "正在核实对方公司", "Verificando la empresa", "相手の会社の確認", "company check", "对方公司核实", "verificación de la empresa"],
+    [/¦=== 実行中のタスク ===/, "タスクの次の一歩を考えています", "Thinking of the next step", "正在思考任务的下一步", "Pensando el siguiente paso", "タスクの次の一歩", "next step", "下一步", "siguiente paso"],
+    [/海外バイヤーの商談が失注になりました/, "失注の記録の下書きを作っています", "Drafting the lost-deal record", "正在起草失单记录", "Preparando el registro de la pérdida", "失注の記録の下書き", "lost-deal draft", "失单记录草稿", "borrador del registro"],
+    [/営業資料用の素材をJSONのみで抽出|¦次の公式サイトの本文だけを根拠に/, "公式サイトの中身を読み取っています", "Reading the website", "正在读取官网内容", "Leyendo el sitio web", "公式サイトの読み取り", "website reading", "官网读取", "lectura del sitio web"]];
+  let JL = null, JD = null; const ait = () => (typeof AIT !== "undefined" && AIT && Array.isArray(AIT.items) ? AIT.items : []);
+  V.jobOf = (q, o) => {
+    const t = String(q || ""), s = String((o && o.task) || "") + "¦" + String((o && o.sys) || "").slice(0, 700).replace(/¦/g, "") + "¦" + t.slice(0, 1500) + (t.length > 1500 ? "\n" + t.slice(-700) : "");
+    return (o && o.label ? null : JB.find((x) => x[0].test(s))) || null;
+  };
+  const jobNow = () => { const L = ait(), x = L[L.length - 1]; return (on("job") && x && x.u26j) || null; };
+
+
+  function chatMark(it, q) {
+    if (it.v119aiw || it.v120aiw) return; const A = W.V119AIW, B = W.V120AIW, D = B && B.dw;
+    const d = D && Array.isArray(D.L) && D.think && B.on && B.on("think") ? D.L.filter((x) => !x.aiEnd && x.q0 && q.indexOf(x.q0) >= 0).pop() : null;
+    if (d) { D.think.set(it.id, d); (d.think = d.think || []).push(it.id); it.v120aiw = 1; it.v119aiw = 1; it.v68k = "chat"; if (B.thinkHide) B.thinkHide(); cnt("jobC"); return; }
+    const e = A && A.on && A.on("think") && A.chatIds && typeof A.matchQ === "function" ? A.matchQ(q, true)[0] : null;
+    if (e) { A.chatIds.set(it.id, e); (e.think = e.think || []).push(it.id); it.v119aiw = 1; it.v68k = "chat"; if (A.thinkHide) A.thinkHide(); cnt("jobC"); }
+  }
+  function jobWrap() {
+    const l0 = W.aiThinkLabel, s0 = W.aiThinkStart, e0 = W.aiThinkEnd; if ([l0, s0, e0].some((f) => typeof f !== "function") || l0.__u26job) return;
+    const l = function (q, o) { const r = l0.apply(this, arguments); try { JL = { q: String(q || ""), l: String(r), j: V.jobOf(q, o) }; } catch (e) { JL = null; err("jobL", e); } return r; };
+    const s = function (t) {
+      const id = s0.apply(this, arguments);
+      try {
+        const n = JL; JL = null; const it = on("job") ? ait().find((x) => x && x.id === id) : null; if (it && n && n.l === String(t)) chatMark(it, n.q); const j = it ? (it.v119aiw || /^ご質問の答えを準備しています/.test(String(t || "")) ? JC : n && n.l === String(t) ? n.j : null) : null;
+        if (j) { it.u26j = j; it.label = j[1]; cnt("job"); if (typeof W.aiThinkPaint === "function") W.aiThinkPaint(); }
+        [60, 700].forEach((ms) => setTimeout(progs, ms));
+      } catch (e) { err("jobS", e); }
+      return id;
+    };
+    const e = function (id) {
+      try { const it = ait().find((x) => x && x.id === id); if (it && Date.now() - (it.v68at || it.at || Date.now()) >= ((W.V107AI && W.V107AI.DONE_MIN) || 20000) && it.v68k !== "deck") JD = it.u26j || null; } catch (x) { err("jobE", x); }
+      return e0.apply(this, arguments);
+    };
+    [[l0, l], [s0, s], [e0, e]].forEach((x) => { copyKeys(x[0], x[1]); x[1].__u26job = 1; }); W.aiThinkLabel = l; W.aiThinkStart = s; W.aiThinkEnd = e;
+  }
+
+
+
+  const PRT = [/(?:数秒|\d+(?:秒|分)?)[〜～]\d+(?:秒|分半|分)/, /\d+(?:\.\d+)?(?:\s?(?:s|sec|seconds|min|minutes))?\s?[–-]\s?\d+(?:\.\d+)?\s?(?:seconds|sec|s|minutes|min)\b/, /(?:数秒|几秒|\d+(?:秒|分钟|分)?)[〜～–-]\d+(?:秒|分半钟|分半|分钟|分)/, /\d+(?:,\d+)?(?:\s?(?:s|min))?\s?[–-]\s?\d+(?:,\d+)?\s?(?:s|min|segundos|minutos)\b/];
+  function progs() {
+    if (!on("prog")) return;
+    try {
+      $$("#well .spin, #pn .spin").forEach((s) => {
+        const p = s.parentElement; if (!p || p.closest(".v97td, button")) return; if (p.classList.contains("nn") && !p.dataset.kqn) { p.dataset.kqn = "1"; cnt("prog"); }
+        const L = ait(), it = L[L.length - 1]; if (p.__u26pt || !it || !it.v68k || it.v68k === "deck" || typeof W.v68tRange !== "function" || !W.V107AI || typeof W.V107AI.est !== "function") return;
+        if (rep(p, PRT[LI()], () => M("目安 ", "usually ", "预计 ", "normalmente ") + W.v68tRange(W.V107AI.est(it.v68k)))) p.__u26pt = 1;
+      });
+    } catch (e) { err("prog", e); }
+  }
+  { const R = W.RDX, o = R && R.after; if (typeof o === "function" && !o.__u26prog) { const f = function () { progs(); return o.apply(this, arguments); }; copyKeys(o, f); f.__u26prog = 1; R.after = f; } }
+
+  const TDN = [/本日のAI調査はまだありません/, /No AI research yet today/, /今日尚无AI调查/, /Aún no hay investigación de IA hoy/];
+  function tdBusy(w) {
+    const b = $('[data-onclick="todayRefresh()"]', w), run = !!W.__tdBusy; if (!b) return;
+    if (run && b.__u26td == null) { b.__u26td = b.innerHTML; b.innerHTML = ""; b.append(M("調査中…", "Researching…", "调查中…", "Investigando…")); b.setAttribute("data-noi18n", "1"); b.classList.add("u26-tdrun"); b.setAttribute("aria-disabled", "true"); }
+    else if (!run && b.__u26td != null) { b.innerHTML = b.__u26td; b.__u26td = null; b.removeAttribute("data-noi18n"); b.classList.remove("u26-tdrun"); b.removeAttribute("aria-disabled"); }
+    if (run) rep(w, TDN[LI()], () => M("いま、AIが調べています", "The AI is researching now", "AI 正在调查", "La IA está investigando ahora"));
+  }
+  { const o = W.todayRefresh; if (typeof o === "function" && !o.__u26td) { const f = function () { if (on("say") && W.__tdBusy && typeof W.toast === "function") { W.toast(M("いま、AIが調べています。終わるまで、このままお待ちください", "The AI is already researching. Please wait until it finishes", "AI 正在调查，请等待完成", "La IA ya está investigando. Espere a que termine")); return; } return o.apply(this, arguments); }; copyKeys(o, f); f.__u26td = 1; W.todayRefresh = f; } }
   const TL = [[/すべてのタスクを見る（(\d+)件）/, "終わっていないタスクを見る（$1件）"], [/See all tasks \((\d+)\)/, "See unfinished tasks ($1)"], [/查看全部任务（(\d+)件）/, "查看未完成的任务（$1件）"], [/Ver todas las tareas \((\d+)\)/, "Ver las tareas pendientes ($1)"]];
   const GF = [["ギフトの発注は9月上旬が締切です", "ギフトの発注は、まもなく締切です"], ["Gift orders close in early September", "Gift orders close soon"], ["礼品订单截止于9月上旬", "礼品订单即将截止"], ["Los pedidos de regalo cierran a principios de septiembre", "Los pedidos de regalo cierran pronto"]];
   function say(k, w) {
     const i = LI();
     if (k === "task") $$(".k-link", w).forEach((e) => rep(e, TL[i][0], TL[i][1]));
+    if (k === "today") tdBusy(w);
     if (k === "cty" && !i) $$('section.k-card.warm .k-h h2 > [data-z7up^="b8-c8"]', w).forEach((e) => relabel(e, (s) => s.replace(/^STEP 0\d [^：:]+[：:]\s*/, "")));
     if (k === "ops:reg" && !i) $$('div.v54r-hs li span.nn > [data-v118zh="reg-hs-why"]', w).forEach((c) => {
       const n = c.nextSibling; if (!n || (n.nodeType === 1 && n.hasAttribute("data-v118zh"))) return; const b = c.cloneNode(false); c.after(b); while (b.nextSibling) b.append(b.nextSibling);
@@ -422,7 +613,8 @@
       EL = open1(mk("div", "u26-step" + (done ? " u26-okst" : ""))); EL.id = "u26step"; EL.setAttribute("role", "status"); EL.__sig = sig;
       const p = open1(mk("p", "u26-stept"));
       p.appendChild(mk("b", "", "STEP " + pad(f.no) + " " + f.nm));
-      if (done) p.appendChild(mk("span", "", F(M("は、そろっています（{n}項目）。", " is complete ({n} items).", "已齐全（{n} 项）。", " está completo ({n} puntos)."), { n: f.tot })));
+      if (done && ST.i === 4 && W.U26HOME && W.U26HOME.sw !== false && W.U26HOME.opt && W.U26HOME.opt.run5) p.appendChild(mk("span", "", M("　新しいバイヤーを、続けて探せます。", " You can keep looking for new buyers.", " 可以继续寻找新买家。", " Puede seguir buscando compradores.")));
+      else if (done) p.appendChild(mk("span", "", F(M("は、そろっています（{n}項目）。", " is complete ({n} items).", "已齐全（{n} 项）。", " está completo ({n} puntos)."), { n: f.tot })));
       else lackLine(p, first, more, M("。", ". ", "。", ". "));
       if (!done && !mu && far) p.appendChild(mk("span", "u26-steph", F(M("入れる所は「{s}」の画面です。", "Fill it in on “{s}”.", "请在“{s}”页面填写。", "Complételo en «{s}»."), { s: nmOf(g0.k) })));
       else if (!done && !mu && !act1) p.appendChild(mk("span", "u26-steph", here ? M("この画面で入れられます。", "You can fill it in on this screen.", "可在此页面填写。", "Puede completarlo en esta pantalla.")
@@ -651,7 +843,7 @@
     $$("#well .u26-twm").forEach((b) => { const w = b.nextElementSibling; if (!w || !vis(w) || !w.querySelector(":scope > table") || w.scrollWidth <= w.clientWidth + 2) b.remove(); });
     $$("#well :is(.tw,.v56tariff-bench,.v33tw,.v120ana-tw) > table").forEach((t) => {
       const w = t.parentElement, b = t.tBodies[0]; if (!b || b.id === "tbody" || t.rows.length < 2 || !vis(t)) return;
-      const over = () => w.scrollWidth > w.clientWidth + 2, sig = [w.clientWidth, LI(), t.rows.length, txt(t).length].join("|");
+      const over = () => w.scrollWidth > w.clientWidth, sig = [w.clientWidth, LI(), t.rows.length, txt(t).length].join("|");
       const bar = () => !!(w.previousElementSibling && w.previousElementSibling.classList.contains("u26-twm")), st = () => FT.filter((c) => t.classList.contains(c)).length + "|" + over() + "|" + bar(); if (t.__u26o === sig && t.__u26s === st()) return;
       let n = 0; const lv = () => FT.forEach((c, i) => t.classList.toggle(c, i < n)); lv(); while (n < FT.length && over()) { n++; lv(); if (n === 4) chipW(t); }
       t.__u26o = sig; twm(w, t, over()); t.__u26s = st(); if (n) cnt("fitT");
@@ -862,10 +1054,11 @@
   function run() {
     if (busy) return; busy = true;
     try {
-      tog(H, "u26-ui", on()); ["fob", "aa", "gloss", "pi", "form", "dock", "ink", "ji"].forEach((k) => tog(H, "u26-" + k, on(k))); tog(H, "u26-msg", on("dm") && key() === "msg"); tog(H, "u26-team", on("team") && key() === "team"); tog(H, "u26-navz", on("navz") && "currentCSSZoom" in Element.prototype);
-      const P = { loop: () => { guard(); calmTerm(); calmTip(); }, pw: pwKeep, pinm: pinMap, seat, prods, stepw: hookStep, pal, inc: () => { const U = W.V126UI1; if (U && U.sw !== false && typeof U.chipFix === "function") U.chipFix(); }, gloss, pi, txt: texts, exp, tag0, na50, ties, ji: jiPin, nmb: nmbs, stt: stts, newco, tok, qmk };
+      tog(H, "u26-ui", on()); ["fob", "aa", "gloss", "pi", "form", "dock", "ink", "ji", "thk"].forEach((k) => tog(H, "u26-" + k, on(k))); tog(H, "u26-msg", on("dm") && key() === "msg"); tog(H, "u26-team", on("team") && key() === "team"); tog(H, "u26-navz", on("navz") && "currentCSSZoom" in Element.prototype); tog(H, "u26-flg", on("flg")); tog(H, "u26-nofl", on("flg") && WIN);
+      const P = { loop: () => { guard(); calmTerm(); calmTip(); }, pw: pwKeep, pinm: pinMap, seat, prods, stepw: hookStep, pal, inc: () => { const U = W.V126UI1; if (U && U.sw !== false && typeof U.chipFix === "function") U.chipFix(); }, gloss, pi, txt: texts, exp, tag0, na50, ties, ji: jiPin, nmb: nmbs, stt: stts, newco, tok, qmk, flg };
       Object.keys(P).forEach((k) => { try { if (on(k)) P[k](); } catch (e) { err(k, e); } });
       try { fitT(); } catch (e) { err("fitT", e); }
+      try { if (key() === "docs" && V.opt.docGo !== false) D.querySelectorAll("#well small.nn > a[data-v56docslg]").forEach((a) => { const t = a.previousSibling, s = t && t.nodeType === 3 ? t.nodeValue.trimEnd() : ""; if (s.endsWith("・") || s.endsWith("·")) { t.nodeValue = s.slice(0, -1).trimEnd(); a.style.display = "block"; a.style.width = "fit-content"; } }); } catch (e) { err("docGo", e); }
       if (CALM || !H.style.getPropertyValue("--u26side")) try { const r = D.getElementById("rdside"), w = r && vis(r) ? Math.round(r.getBoundingClientRect().right) : 0; if (on("dock") && w > 40) { const t = w + "px"; if (H.style.getPropertyValue("--u26side") !== t) H.style.setProperty("--u26side", t); } } catch (e) { err("side", e); }
       if (ST && EL && ST.k1 && key() !== ST.k1 && Date.now() - ST.at > 3200) stepOff(); else if (EL) { place(); if (CALM) stepAgain(); }
       if (ST && on("step") && !sp() && Date.now() - ST.at < 5000 && !dwOpen()) { const f = facts(); if (f && (!f.lack.length || isMu(f.lack[0]))) headUp(); }
@@ -900,9 +1093,77 @@
       V.pswN = (V.pswN || 0) + 1; W.buildNav(); return 1;
     } catch (e) { err("psw", e); return 0; }
   };
+
+
+
+  let NBR = null, NKY = "", NPU = 0;
+  const NTX = {
+    off: () => M("インターネットにつながっていません", "You are offline", "当前没有网络连接", "Sin conexión a internet"),
+    slow: () => M("つながりにくくなっています", "The connection is not working right now", "当前连接不稳定", "La conexión no funciona ahora"),
+    keep: () => M("書いた内容はこの端末に保存済み。つながったら自動で送ります", "Your changes are saved on this device. They are sent when the connection is back", "填写的内容已保存在此设备上，恢复连接后会自动发送", "Sus cambios están guardados en este dispositivo. Se enviarán al reconectar"),
+    demo: () => M("書いた内容は、この端末に残っています", "Your changes are kept on this device", "填写的内容保留在此设备上", "Sus cambios se conservan en este dispositivo"),
+    go: () => M("もう一度つなぐ", "Try again", "重新连接", "Reintentar"),
+    busy: () => M("つないでいます…", "Connecting…", "正在连接…", "Conectando…"),
+    ok: () => M("つながりました", "You are connected again", "已恢复连接", "Conexión recuperada"),
+    sent: () => M("つながりました。書いた内容を送りました", "Connected again. Your changes were sent", "已恢复连接，填写的内容已发送", "Conexión recuperada. Sus cambios se han enviado"),
+    ng: () => M("まだつながりません。自動で、つなぎ直しを続けます", "Still not connected. We keep trying automatically", "仍未连接，将自动继续重试", "Aún sin conexión. Seguimos intentándolo automáticamente"),
+    solo: () => M("サーバーにつながりませんでした。この端末に保存しながら続けられます", "Could not reach the server. You can go on; changes are saved on this device", "无法连接服务器。可以继续使用，内容会保存在此设备上", "No se pudo conectar con el servidor. Puede continuar: los cambios se guardan en este dispositivo")
+  };
+  const NSAYS = [[/^☁ (同期サーバーにつながりました|Connected to the sync|已连接同步|Conectado al servidor)/, "ok"], [/^☁ (まだつながりません|Still not connected|仍未连接|Aún sin conexión)/, "ng"], [/^☁ 同期サーバーに接続できないため/, "solo"]];
+  function netState() {
+    if (!on("net") || !D.body || D.body.classList.contains("locked") || typeof SYNC === "undefined" || typeof V217 === "undefined") return null;
+    const off = navigator.onLine === false, demo = typeof V57DEMO !== "undefined" && !!(V57DEMO && V57DEMO.on);
+    if (typeof v217Want === "function" && v217Want() && !SYNC.boot) return V217.fail || (V217.busy && Date.now() - V217.at > 8000) ? { k: "open", busy: !!V217.busy, off, demo } : null;
+    if (demo || !SYNC.on || !SYNC.started || !SYNC.dirty || SYNC.kicked || /⚠|他の端末|復号/.test(String(SYNC.err || "")) || (typeof v43PushBlocked === "function" && v43PushBlocked())) return null;
+    return (SYNC.retry || 0) >= (off ? 1 : 2) ? { k: "send", busy: !!NPU, off, demo } : null;
+  }
+  function netPut(b) {
+    const sp = H.classList.contains("v110sp"), jn = D.getElementById("rdjny"), st = $(".app > .main > .stage"), ref = sp ? D.getElementById("v110p-main") : $(".app > .main > .v118j-cont") || jn || st;
+    if (!ref || !ref.parentNode) return false;
+    if (b.nextSibling !== ref) ref.parentNode.insertBefore(b, ref);
+    const al = sp ? null : vis(jn) ? jn : st, g = al && getComputedStyle(al), k = al === jn ? "margin" : "padding"; b.style.marginLeft = g ? g[k + "Left"] : ""; b.style.marginRight = g ? g[k + "Right"] : "";
+    return true;
+  }
+  function net() {
+    const m = netState(), b0 = NBR;
+    if (!m) { if (b0 && !b0.hidden) { const was = NKY; b0.hidden = true; NKY = ""; if (/^send/.test(was) && typeof SYNC !== "undefined" && !SYNC.dirty && typeof W.toast === "function") W.toast(NTX.sent()); } return; }
+    if (!NBR) {
+      NBR = D.createElement("div"); NBR.id = "u26net"; NBR.setAttribute("data-noi18n", ""); NBR.hidden = true;
+      NBR.innerHTML = '<span class="u26-ntx" role="status"><b></b><span></span></span><button type="button" class="btn g"></button>'; NBR.lastChild.addEventListener("click", netGo);
+    }
+    if (!netPut(NBR)) return;
+    const k = [m.k, +m.off, +m.demo, LI()].join(), t = m.busy ? NTX.busy() : NTX.go(), g = NBR.lastChild;
+    if (k !== NKY) { NKY = k; NBR.firstChild.firstChild.textContent = m.off ? NTX.off() : NTX.slow(); NBR.firstChild.lastChild.textContent = m.demo ? NTX.demo() : NTX.keep(); cnt("net"); }
+    if (g.textContent !== t) { g.textContent = t; g.setAttribute("aria-disabled", m.busy ? "true" : "false"); }
+    const first = NBR.hidden; NBR.hidden = false;
+    if (first && typeof W.toast === "function") { const r = NBR.getBoundingClientRect(); if (r.bottom < 60 || r.top > W.innerHeight - 40) W.toast(NBR.firstChild.firstChild.textContent + M("。", ". ", "。", ". ") + NBR.firstChild.lastChild.textContent); }
+  }
+  function netGo() {
+    const m = netState(); if (!m || m.busy) return;
+    if (m.k === "open") { V217.next = 0; if (typeof v217Start === "function") v217Start(true); net(); return; }
+    NPU = 1; net(); clearTimeout(SYNC.timer);
+    Promise.resolve().then(() => (typeof syncPushAcct === "function" ? syncPushAcct() : 0)).then(() => 1, () => 0).then((ok) => { NPU = 0; net(); if (!ok && typeof W.toast === "function") W.toast(NTX.ng()); });
+  }
+  function netWrap() {
+    const o = W.toast; if (typeof o !== "function" || o.__u26net) return;
+    const f = function (s) { const a = Array.from(arguments); try { const x = on("net") && typeof s === "string" && s.charAt(0) === "☁" && NSAYS.find((y) => y[0].test(s)); if (x) a[0] = NTX[x[1]](); } catch (e) { err("netSay", e); } return o.apply(this, a); };
+    copyKeys(o, f); f.__u26net = 1; W.toast = f; H.classList.toggle("u26-net", on("net"));
+    setInterval(() => { try { H.classList.toggle("u26-net", on("net")); net(); } catch (e) { err("net", e); } }, 1000);
+  }
+
+
+  const FLN = { en: ["英語", "English", "英语", "Inglés"], zhCN: ["中国語（簡体字）", "Chinese (Simplified)", "中文（简体）", "Chino simplificado"], zhTW: ["中国語（繁体字）", "Chinese (Traditional)", "中文（繁体）", "Chino tradicional"], es: ["スペイン語", "Spanish", "西班牙语", "Español"], ko: ["韓国語", "Korean", "韩语", "Coreano"],
+    th: ["タイ語", "Thai", "泰语", "Tailandés"], vi: ["ベトナム語", "Vietnamese", "越南语", "Vietnamita"], id: ["インドネシア語", "Indonesian", "印尼语", "Indonesio"], ms: ["マレー語", "Malay", "马来语", "Malayo"], fr: ["フランス語", "French", "法语", "Francés"], de: ["ドイツ語", "German", "德语", "Alemán"] };
+  const WIN = /^win/i.test(String((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ""));
+  function flg() {
+    if (key() !== "deck") return; const i = LI();
+    $$("#dk14 .dk14-tabs button[data-dk14tab]").forEach((b) => { const f = b.querySelector(".ux32flag"), n = FLN[b.getAttribute("data-dk14tab")]; if (f && n && f.getAttribute("data-u26fl") !== n[i]) { f.setAttribute("data-u26fl", n[i]); cnt("flg"); } });
+    $$("#well .dk3-langs > .smp[data-dk3lang]").forEach((b) => { const h = b.querySelector("b"), f = h && h.querySelector(".ux32flag"); tog(b, "u26-fl1", !!f && !Array.from(h.children).some((x) => x !== f && vis(x)) && vis(b.querySelector("span.nn"))); });
+    const p = W.dk14Paint; if (typeof p === "function" && !p.__u26) { const g = function () { const r = p.apply(this, arguments); try { if (on("flg")) flg(); } catch (e) { err("flg", e); } return r; }; copyKeys(p, g); g.__u26 = 1; W.dk14Paint = g; }
+  }
   const once = () => { V.tpl(); V.pswFix(); };
   once(); if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", once, { once: true });
-  let tries = 0; (function wait() { try { exp(); wrapPal(); dmWrap(); payFix(); sortWrap(); sayWrap(); } catch (e) { err("wrap", e); } if (hook()) { later(); return; } if (tries++ < 200) setTimeout(wait, 150); })();
+  let tries = 0; (function wait() { try { exp(); wrapPal(); dmWrap(); payFix(); sortWrap(); sayWrap(); thkWrap(); jobWrap(); netWrap(); } catch (e) { err("wrap", e); } if (hook()) { later(); return; } if (tries++ < 200) setTimeout(wait, 150); })();
 
   try {
     const U = W.V110MUST;
