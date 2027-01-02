@@ -4,6 +4,41 @@
 
 
 
+(function () {
+  "use strict";
+  const W = window, D = document;
+  if (W.U26LIGHT === false || (W.U26LIGHT && W.U26LIGHT.run)) return;
+  const V = (W.U26LIGHT = { ver: "u26 light", n: 0, err: null }), seen = new WeakSet(), kept = [];
+  let stop = false;
+  V.run = function () {
+    if (stop) return;
+    for (const s of D.styleSheets) {
+      if (seen.has(s)) continue;
+      let R; try { R = s.cssRules; } catch (e) { seen.add(s); continue; }
+      if (!R) continue;
+      seen.add(s);
+      try {
+        for (const r of R) {
+          if (!r.media || !/prefers-color-scheme\s*:\s*dark/.test(r.media.mediaText)) continue;
+          kept.push([r, r.media.mediaText]); r.media.mediaText = "not all"; V.n++;
+        }
+      } catch (e) { V.err = String((e && e.message) || e).slice(0, 200); }
+    }
+  };
+  V.off = function () { stop = true; for (const [r, t] of kept.splice(0)) r.media.mediaText = t; V.n = 0; };
+  V.run();
+  D.addEventListener("DOMContentLoaded", V.run);
+  W.addEventListener("load", V.run);
+  D.addEventListener("load", (e) => { if (e.target && e.target.tagName === "LINK") V.run(); }, true);
+
+  if (D.head) new MutationObserver(V.run).observe(D.head, { childList: true, subtree: true });
+})();
+
+
+
+
+
+
 
 
 
